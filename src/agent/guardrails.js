@@ -148,6 +148,7 @@ export function enforceGrounding(guide, officialDomain) {
 
   // Checklist: an answer the agent could not back with a quote becomes "not stated".
   for (const c of guide.checklist || []) {
+    if (c.answer === "not stated" && !c.cite?.quote) c.detail = "Not stated on the official pages the agent read.";
     if (c.answer !== "not stated" && !CONFIRMED.has(c.ev) && c.ev !== "unofficial") {
       c.answer = "not stated";
       c.detail = "The agent could not confirm this on official pages.";

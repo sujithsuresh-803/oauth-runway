@@ -77,6 +77,8 @@ function evBadge(item, sources) {
 async function getJSON(url) {
   const r = await fetch(url, { headers: { Accept: "application/json" } });
   if (!r.ok) throw new Error(r.status === 404 ? "Guide not found" : `HTTP ${r.status}`);
+  // Unknown paths fall back to the app page (HTML), so a wrong guide link is "not found", not a JSON error.
+  if (!(r.headers.get("content-type") || "").includes("json")) throw new Error("Guide not found");
   return r.json();
 }
 

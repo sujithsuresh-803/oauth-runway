@@ -11,7 +11,7 @@ const json = (data, status = 200) =>
 
 const WEEK = 60 * 60 * 24 * 7;
 // Bump when the agent changes, so guides cached by an older agent are not reused.
-const AGENT_VERSION = "v10";
+const AGENT_VERSION = "v11";
 
 async function rateLimited(env, ip) {
   if (!env.GUIDES) return false;
