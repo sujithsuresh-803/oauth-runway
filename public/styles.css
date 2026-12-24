@@ -166,3 +166,6 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0; }
 .back-nav { margin-bottom: 14px; }
 .back-nav { gap: 8px; }
 .back-nav .btn:hover { border-color: var(--accent); }
+.quota { margin-top: 10px; }
+.quota b { color: var(--ink); }
+.quota-warn { color: #f0a050; }

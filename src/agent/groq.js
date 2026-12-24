@@ -8,6 +8,20 @@ const URL = "https://api.groq.com/openai/v1/chat/completions";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Latest rate-limit headers per model, read from Groq's own responses (no extra calls).
+const limits = {};
+export const lastLimits = () => limits;
+function noteLimits(model, res) {
+  const h = (n) => res.headers.get(`x-ratelimit-${n}`);
+  if (h("limit-requests") == null) return;
+  limits[model] = {
+    requests_left: Number(h("remaining-requests")), requests_limit: Number(h("limit-requests")),
+    requests_full_in: h("reset-requests"),
+    tokens_left_this_minute: Number(h("remaining-tokens")), tokens_per_minute: Number(h("limit-tokens")),
+    at: new Date().toISOString(), limited: res.status === 429,
+  };
+}
+
 // schema: optional JSON Schema. When given, Groq enforces it (strict structured
 // output, supported by gpt-oss). If strict mode fails twice we fall back to
 // plain JSON mode; normalize.js still coerces the shape either way.
@@ -34,6 +48,7 @@ export async function chatJSON({ system, user, key, model, fallbackModel, maxTok
           ],
         }),
       });
+      noteLimits(m, res);
       if (res.status === 429) {
         limited++;
         const body429 = await res.clone().text().catch(() => "");

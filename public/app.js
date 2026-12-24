@@ -93,6 +93,7 @@ async function pageHome() {
         <button type="submit">Generate guide</button>
       </form>
       <div class="hint">The agent searches the provider's docs, writes the guide, tests the OAuth endpoints live, and checks every quote against the source page. Takes about 10 seconds.</div>
+      <div class="quota small muted" id="quota"></div>
     </section>
     <div class="row"><h2 style="margin:0">Guide library</h2><span class="spacer"></span>
       <div class="filters" id="filters">
@@ -109,6 +110,7 @@ async function pageHome() {
     const v = document.getElementById("live-input").value.trim();
     if (v) location.hash = `#/live/${encodeURIComponent(v)}`;
   });
+  showQuota();
   if (sessionStorage.getItem("focusSearch")) {
     sessionStorage.removeItem("focusSearch");
     const inp = document.getElementById("live-input"); inp.scrollIntoView({ block: "center" }); inp.focus();
@@ -453,3 +455,28 @@ route();
 document.addEventListener("click", (e) => {
   if (e.target.closest("[data-focus-search]")) sessionStorage.setItem("focusSearch", "1");
 });
+
+// What is left: the visitor's live runs this hour, and the AI model's limits as Groq last reported them.
+function ago(iso) {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  return m < 1 ? "just now" : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`;
+}
+async function showQuota() {
+  const el = document.getElementById("quota");
+  if (!el) return;
+  let q;
+  try { q = await getJSON("/api/quota"); } catch { return; }
+  const parts = [`<b>${q.you.runs_left_this_hour} of ${q.you.runs_per_hour}</b> live runs left for you this hour`];
+  // Main model first (the larger one); the backup model's figures are in the tooltip.
+  const size = (n) => Number((n.match(/(\d+)b\b/i) || [])[1] || 0);
+  const models = Object.entries(q.model || {}).sort(([a], [b]) => size(b) - size(a));
+  if (models.length) {
+    const [name, m] = models[0];
+    const anyLimited = models.some(([, x]) => x.limited || x.requests_left <= 0);
+    parts.push(anyLimited
+      ? `<span class="quota-warn">AI model at its usage limit</span> (as of ${ago(m.at)}); library guides still work`
+      : `AI model (${esc(name.replace("openai/", ""))}): <b>${m.requests_left} of ${m.requests_limit}</b> requests left today, as of ${ago(m.at)}`);
+  }
+  const detail = models.map(([n, m]) => `${n.replace("openai/", "")}: ${m.requests_left}/${m.requests_limit} requests left today (full again in ${m.requests_full_in}), ${m.tokens_left_this_minute}/${m.tokens_per_minute} tokens this minute`).join("\n");
+  el.innerHTML = parts.join(" &middot; ") + ` <span title="${esc(q.note + (detail ? "\n\n" + detail : ""))}" style="cursor:help">&#9432;</span>`;
+}

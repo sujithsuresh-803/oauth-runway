@@ -2,9 +2,11 @@
 //   POST /api/generate  {app, fresh?}  -> NDJSON stream of steps, then {type:"guide"}
 //   GET  /api/guide/:id                -> saved guide JSON (share links)
 //   GET  /api/recent                   -> recently generated guides
+//   GET  /api/quota                    -> runs left for this visitor + model limits left
 // Secrets (never in the repo): TAVILY_API_KEY, GROQ_API_KEY  (wrangler secret put ...)
 
 import { generateGuide, parseInput, slugify } from "./agent/pipeline.js";
+import { lastLimits } from "./agent/groq.js";
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -13,9 +15,24 @@ const WEEK = 60 * 60 * 24 * 7;
 // Bump when the agent changes, so guides cached by an older agent are not reused.
 const AGENT_VERSION = "v11";
 
+const rlKey = (ip) => `rl:${ip}:${new Date().toISOString().slice(0, 13)}`; // per IP per clock hour
+
+// What is left: this visitor's runs this hour, and the model's limits as Groq last reported them.
+async function quota(env, ip) {
+  const limit = Number(env.HOURLY_LIMIT || 12);
+  const used = env.GUIDES ? Number((await env.GUIDES.get(rlKey(ip))) || 0) : 0;
+  const now = new Date();
+  const model = env.GUIDES ? await env.GUIDES.get("quota:groq", "json") : null;
+  return {
+    you: { runs_left_this_hour: Math.max(0, limit - used), runs_per_hour: limit, resets_in_min: 60 - now.getUTCMinutes() },
+    model, // null until the first live run; values are as of model[*].at
+    note: "Model figures come from Groq's rate-limit headers on the latest run. Cached and library guides use no model calls.",
+  };
+}
+
 async function rateLimited(env, ip) {
   if (!env.GUIDES) return false;
-  const key = `rl:${ip}:${new Date().toISOString().slice(0, 13)}`; // per IP per hour
+  const key = rlKey(ip);
   const n = Number((await env.GUIDES.get(key)) || 0);
   if (n >= Number(env.HOURLY_LIMIT || 12)) return true;
   await env.GUIDES.put(key, String(n + 1), { expirationTtl: 3700 });
@@ -60,6 +77,12 @@ function handleGenerate(request, env, ctx) {
     } catch (e) {
       await send({ type: "error", message: e.message || String(e) });
     } finally {
+      // Keep the model's latest limits so the site can show what is left.
+      const l = lastLimits();
+      if (env.GUIDES && Object.keys(l).length) {
+        const prev = (await env.GUIDES.get("quota:groq", "json")) || {};
+        await env.GUIDES.put("quota:groq", JSON.stringify({ ...prev, ...l })).catch(() => {});
+      }
       await writer.close().catch(() => {});
     }
   };
@@ -76,6 +99,7 @@ export default {
       const g = env.GUIDES && (await env.GUIDES.get(`g:${id}`, "json"));
       return g ? json(g) : json({ error: "Guide not found" }, 404);
     }
+    if (url.pathname === "/api/quota") return json(await quota(env, request.headers.get("CF-Connecting-IP") || "local"));
     if (url.pathname === "/api/recent") {
       if (!env.GUIDES) return json([]);
       const list = await env.GUIDES.list({ prefix: "g:", limit: 100 });
