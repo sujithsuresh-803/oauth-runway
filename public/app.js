@@ -191,7 +191,7 @@ async function pageLive(input) {
     // After a refusal: go back, or try again with a website (prefilled with a guess).
     const guess = /\./.test(input) ? input : `${input.toLowerCase().replace(/\s+/g, "")}.com`;
     document.getElementById("live-out").innerHTML = `<div class="error-box" style="margin-top:12px">${esc(e.message)}</div>
-      <form class="row retry" id="retry-form" style="margin-top:12px;gap:8px;flex-wrap:wrap">
+      <form class="live row retry" id="retry-form" style="margin-top:12px;gap:8px;flex-wrap:wrap">
         <input id="retry-input" value="${esc(guess)}" aria-label="App name or website" style="flex:1;min-width:220px">
         <button type="submit">Try again</button>
         <a class="btn ghost" href="#/">Back to the library</a>
