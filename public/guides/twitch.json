@@ -1,0 +1,365 @@
+{
+  "slug": "twitch",
+  "app": "Twitch",
+  "website": "twitch.tv",
+  "kind": "auto",
+  "generated_at": "2026-12-24T11:29:55.715Z",
+  "duration_s": 7,
+  "found": true,
+  "found_reason": "Sources 1-5 are official Twitch developer pages describing OAuth app registration and token flows for Twitch",
+  "summary": "Easy. Approval wait: None. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (chat:read, chat:edit, user:read:email, channel:manage:polls).",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "None",
+    "notes": "All steps can be completed by the developer without waiting for Twitch approval",
+    "cite": {
+      "s": 2,
+      "quote": "Log in to the developer console using your Twitch account."
+    },
+    "ev": "sourced",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://id.twitch.tv/oauth2/authorize",
+    "token_url": "https://id.twitch.tv/oauth2/token",
+    "cite": {
+      "s": 4,
+      "quote": "navigate the user to `https://id.twitch.tv/oauth2/authorize`."
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read or edit chat, create polls, get user email, etc.",
+      "scopes": [
+        "chat:read",
+        "chat:edit",
+        "user:read:email",
+        "channel:manage:polls"
+      ],
+      "tier": "basic",
+      "effect": "No special review; scopes are granted per user consent",
+      "cite": {
+        "s": 5,
+        "quote": "APIs that require the user’s permission to access resources use user access tokens. Twitch uses scopes to identify the resources"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "You can test with any Twitch account you control; no review needed",
+      "steps": [
+        {
+          "title": "Register the app",
+          "detail": "Log in to the Twitch developer console, click “Create Application”, give a unique name, set OAuth Redirect URL, choose a category, complete the captcha and create.",
+          "owner": "you",
+          "url": "https://dev.twitch.tv/docs/authentication/register-app.md",
+          "cite": {
+            "s": 2,
+            "quote": "Log in to the developer console using your Twitch account."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Generate a user access token",
+          "detail": "Direct the user (or bot account) to the authorize URL with client_id, redirect_uri, response_type=code and required scopes, then exchange the code for a token at the token endpoint.",
+          "owner": "you",
+          "url": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth.md",
+          "cite": {
+            "s": 4,
+            "quote": "`https://id.twitch.tv/oauth2/authorize`... response_type=code... scope"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Validate the token (optional but recommended)",
+          "detail": "Call https://id.twitch.tv/oauth2/validate with the token to confirm it is still valid and see its expiry and scopes.",
+          "owner": "agent",
+          "url": "https://dev.twitch.tv/docs/authentication/validate-tokens",
+          "cite": {
+            "s": 3,
+            "quote": "The Twitch authorization service provides the `https://id.twitch.tv/oauth2/validate` endpoint"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Add production redirect URL",
+          "detail": "In the app settings, add the real production callback URL and save.",
+          "owner": "you",
+          "url": "https://dev.twitch.tv/docs/authentication/register-app.md",
+          "cite": {
+            "s": 2,
+            "quote": "Set \"OAuth Redirect URLs\" to the callback URL that your app uses for authorizations."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Deploy and monitor token validation",
+          "detail": "Ensure your production service calls the /validate endpoint on startup and at least hourly.",
+          "owner": "agent",
+          "url": "https://dev.twitch.tv/docs/authentication/validate-tokens",
+          "cite": {
+            "s": 3,
+            "quote": "Your app must validate the OAuth token when it starts and on an hourly basis thereafter."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "OAuth Redirect URL(s) must be registered",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Set **OAuth Redirect URLs** to http://localhost:3000."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Client ID (public) and Client Secret (private) must be stored securely",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 5,
+        "quote": "Treat access tokens, refresh tokens, and client secrets like a password and safeguard them."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "App name must be unique across all Twitch applications",
+      "fix": "Choose a name that is not already used; the console will reject duplicates.",
+      "cite": {
+        "s": 1,
+        "quote": "Set Name to any name you’d like, it just needs to be unique amongst all Twitch applications."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Missing or mismatched redirect URI",
+      "fix": "Add the exact redirect URI used by your app in the OAuth Redirect URLs list.",
+      "cite": {
+        "s": 2,
+        "quote": "Set \"OAuth Redirect URLs\" to the callback URL that your app uses for authorizations."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "no",
+      "detail": "Creating a Twitch OAuth app is free; no paid plan is required.",
+      "cite": {
+        "s": 2,
+        "quote": "Log in to the developer console using your Twitch account."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "no",
+      "detail": "You can test with any Twitch account you control; there is no special test‑user limit.",
+      "cite": {
+        "s": 2,
+        "quote": "Log in to the developer console using your Twitch account."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "not stated",
+      "detail": "The agent could not confirm this on official pages."
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Access tokens include an expires_in field indicating seconds until expiration.",
+      "cite": {
+        "s": 3,
+        "quote": "expires_in | Int | The amount of seconds from now in which the token will expire."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "no",
+      "detail": "No provider review is required to go live with a standard Twitch OAuth app.",
+      "cite": {
+        "s": 2,
+        "quote": "Log in to the developer console using your Twitch account."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "uncertain": [
+    "Exact duration of token expiry for different grant types",
+    "Whether a refresh token is always returned for the Authorization Code Grant",
+    "Any rate‑limit details for OAuth token requests",
+    "If Twitch requires a privacy‑policy URL for public apps"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 10,
+    "unofficial": 0,
+    "unverified": 2
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Copy Client ID and generate Secret",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Implement token refresh",
+      "why": "Quote is real but does not mention this claim"
+    }
+  ],
+  "confirmed": 10,
+  "confirmed_scopes": [
+    "chat:read",
+    "chat:edit",
+    "user:read:email",
+    "channel:manage:polls"
+  ],
+  "guardrails": {
+    "exact_name": "Twitch",
+    "official_domain": "twitch.tv",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_TWITCH_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_TWITCH_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes",
+        "value": "chat:read,chat:edit,user:read:email,channel:manage:polls"
+      }
+    ],
+    "scope_justification": "The AI agent needs to read and send chat messages to interact with viewers, edit chat content for moderation or automated responses, access the user's email to verify identity and provide personalized experiences, and manage polls to engage the audience. These scopes enable the agent to fully utilize Twitch’s chat and channel features while respecting user privacy.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how user data (chat logs, email, poll data) is stored and protected",
+      "Describe retention periods and deletion options",
+      "Clarify that data is used only for the AI agent’s functionality and not shared with third parties",
+      "Provide contact information for privacy inquiries"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://twitch.tv/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-24T11:29:54.393Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://id.twitch.tv/oauth2/authorize",
+      "ok": true,
+      "result": "HTTP 400: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-24T11:29:55.010Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://id.twitch.tv/oauth2/token",
+      "ok": true,
+      "at": "2026-12-24T11:29:55.004Z",
+      "result": "HTTP 400 (endpoint is live)"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://dev.twitch.tv/docs/api/get-started",
+      "title": "Get Started | Twitch Developers",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://dev.twitch.tv/docs/authentication/register-app.md",
+      "title": "https://dev.twitch.tv/docs/authentication/register-app.md",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://dev.twitch.tv/docs/authentication/validate-tokens",
+      "title": "Validating Tokens | Twitch Developers",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth.md",
+      "title": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth.md",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://dev.twitch.tv/docs/authentication",
+      "title": "Authentication | Twitch Developers",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://docs.spacebot.sh/twitch-setup",
+      "title": "Twitch Setup",
+      "official": false
+    }
+  ]
+}

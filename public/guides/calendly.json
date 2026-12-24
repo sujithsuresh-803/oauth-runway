@@ -1,0 +1,409 @@
+{
+  "slug": "calendly",
+  "app": "Calendly",
+  "website": "calendly.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T20:55:13.610Z",
+  "duration_s": 8,
+  "found": true,
+  "found_reason": "Sources 1-5 describe creating and using an OAuth app for Calendly",
+  "summary": "Medium. Approval wait: None. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (users:read); the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "30-45 min",
+    "approval_wait": "None",
+    "notes": "All steps are self‑service; no waiting for Calendly approval",
+    "cite": {
+      "s": 1,
+      "quote": "Create an OAuth app to access Calendly data on behalf of other Calendly users."
+    },
+    "ev": "sourced",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://auth.calendly.com/oauth/authorize",
+    "token_url": "https://auth.calendly.com/oauth/token",
+    "console_url": "https://developer.calendly.com",
+    "cite": {
+      "s": 2,
+      "quote": "http https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID &response_type=code"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read user information",
+      "scopes": [
+        "users:read"
+      ],
+      "tier": "basic",
+      "effect": "Allows read‑only access to user data",
+      "cite": {
+        "s": 3,
+        "quote": "`users:read` | Retrieve user information. | `GET /users/{uuid}`"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Create or delete webhook subscriptions",
+      "scopes": [
+        "webhooks:write"
+      ],
+      "tier": "basic",
+      "effect": "Allows managing webhook subscriptions",
+      "cite": {
+        "s": 3,
+        "quote": "`webhooks:write` | Create or delete webhook subscriptions."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Read meeting recaps",
+      "scopes": [
+        "meeting_recaps:read"
+      ],
+      "tier": "basic",
+      "effect": "Allows reading recap summaries",
+      "cite": {
+        "s": 3,
+        "quote": "`meeting_recaps:read` | Retrieve recap summaries, action items, discussions, and transcripts."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Works for sandbox/testing with a single redirect URI and localhost HTTP",
+      "steps": [
+        {
+          "title": "Create Calendly developer account",
+          "detail": "Sign up at Calendly and open the Developer tools page.",
+          "owner": "you",
+          "url": "https://developer.calendly.com/create-a-developer-account",
+          "cite": {
+            "s": 5,
+            "quote": "Create a Calendly developer account"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Create OAuth app (Sandbox)",
+          "detail": "Enter app name, one redirect URI, select Sandbox environment, choose needed scopes, and click Create.",
+          "owner": "you",
+          "url": "https://developer.calendly.com/creating-an-oauth-app",
+          "cite": {
+            "s": 1,
+            "quote": "Environment type: select Sandbox for development and testing"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Copy client ID, secret, and webhook signing key",
+          "detail": "Store these values securely; they cannot be viewed again.",
+          "owner": "you",
+          "url": "https://developer.calendly.com/creating-an-oauth-app",
+          "cite": {
+            "s": 1,
+            "quote": "Copy all three values and store them securely before you leave this screen."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Implement authorization request",
+          "detail": "Redirect user to https://auth.calendly.com/oauth/authorize with client_id, response_type=code, redirect_uri, code_challenge_method=S256, and code_challenge.",
+          "owner": "agent",
+          "cite": {
+            "s": 2,
+            "quote": "http https://auth.calendly.com/oauth/authorize?client_id=CLIENT_ID &response_type=code &redirect_uri=REDIRECT_URI &code_challenge_method=S256 &code_challenge=CODE_CHALLENGE"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Exchange code for access token",
+          "detail": "POST to https://auth.calendly.com/oauth/token with grant_type=authorization_code, code, redirect_uri, client_id, and code_verifier (and client secret if server‑side).",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "Send a POST request to Get Access Token at https://auth.calendly.com/oauth/token."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Submit app for public use (optional)",
+          "detail": "If you plan to list the app publicly, provide privacy policy URL and wait for Calendly review (not required for private use).",
+          "owner": "provider",
+          "cite": {
+            "s": 1,
+            "quote": "Create an OAuth app to access Calendly data on behalf of other Calendly users."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Test token flow with production credentials",
+          "detail": "Run the same authorization and token exchange steps using the production client ID/secret.",
+          "owner": "agent",
+          "cite": {
+            "s": 4,
+            "quote": "To retrieve the access token, make a POST request to Get Access Token endpoint."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Monitor token expiration",
+          "detail": "Access tokens expire after 2 hours; use refresh tokens (which do not expire until used) to obtain new access tokens.",
+          "owner": "agent",
+          "cite": {
+            "s": 5,
+            "quote": "Access tokens expire after 2 hours. Use a refresh token to get a new access token."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Deploy to users",
+          "detail": "Integrate the OAuth flow into your production app and let users authorize Calendly.",
+          "owner": "you",
+          "cite": {
+            "s": 5,
+            "quote": "Once the Calendly user grants access, their browser is redirected to your application's specified redirect_uri."
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Redirect URI (exactly one)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Redirect URI: the URL where Calendly sends users after they authorize your app. Enter exactly one URI."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "At least one scope selected",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 2,
+        "quote": "Select the scopes that your app needs. Select at least one scope."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "HTTPS redirect URI for Production",
+      "when": "Production",
+      "cite": {
+        "s": 4,
+        "quote": "For the Production environment, this must be HTTPS"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Client secret and webhook signing key cannot be viewed again after creation",
+      "fix": "Copy and store them securely immediately after creating the app",
+      "cite": {
+        "s": 1,
+        "quote": "You cannot view the client secret or the webhook signing key again."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Production redirect URI must be HTTPS; HTTP will be rejected",
+      "fix": "Use an HTTPS URL for the redirect URI when creating a Production app",
+      "cite": {
+        "s": 4,
+        "quote": "For the Production environment, this must be HTTPS"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact steps or timeline for Calendly's optional public app review",
+    "Any paid tier or partner requirements for higher‑privilege scopes",
+    "Specific console URL for managing OAuth apps (developer portal URL inferred)",
+    "Docs-derived authorize URL (https://auth.calendly.com/oauth/authorize) differs from the discovery document (https://calendly.com/oauth/authorize)."
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 17,
+    "unofficial": 0,
+    "unverified": 3
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Create OAuth app (Production)",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Requirement",
+      "text": "Client ID and Client Secret (copy immediately)",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Requirement",
+      "text": "Privacy policy URL (if publishing publicly)",
+      "why": "Quote is real but does not mention this claim"
+    }
+  ],
+  "confirmed": 17,
+  "confirmed_scopes": [
+    "users:read",
+    "webhooks:write",
+    "meeting_recaps:read"
+  ],
+  "guardrails": {
+    "exact_name": "Calendly",
+    "official_domain": "calendly.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "client_id",
+        "value": "YOUR_CALENDLY_CLIENT_ID"
+      },
+      {
+        "field": "client_secret",
+        "value": "YOUR_CALENDLY_CLIENT_SECRET"
+      },
+      {
+        "field": "redirect_uri",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "scopes",
+        "value": "users:read webhooks:write meeting_recaps:read"
+      }
+    ],
+    "scope_justification": "The \"users:read\" scope lets the AI agent identify who is scheduling meetings, enabling personalized responses. \"webhooks:write\" allows the agent to create webhooks that trigger actions when new meetings are booked or updated. \"meeting_recaps:read\" gives access to meeting summaries so the agent can generate follow‑up content or insights. Together, these scopes provide the minimal permissions needed for the agent to act on Calendly data while keeping user privacy intact.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain what Calendly data the app will access and how it will be used",
+      "Describe how the data will be stored, protected, and for how long",
+      "State whether the data will be shared with third parties or retained by the provider",
+      "Provide a link to the full privacy policy and contact information for privacy questions"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://calendly.com/.well-known/openid-configuration",
+      "ok": true,
+      "at": "2026-12-23T20:55:11.528Z",
+      "result": "Found. authorization_endpoint=https://calendly.com/oauth/authorize"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://auth.calendly.com/oauth/authorize",
+      "ok": true,
+      "result": "HTTP 301: redirects to calendly.com (endpoint is live)",
+      "at": "2026-12-23T20:55:11.526Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://auth.calendly.com/oauth/token",
+      "ok": true,
+      "at": "2026-12-23T20:55:11.528Z",
+      "result": "HTTP 400: OAuth error \"invalid_request\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://developer.calendly.com",
+      "ok": true,
+      "at": "2026-12-23T20:55:12.631Z",
+      "result": "HTTP 307: redirects to a login page (login needed)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://calendly.com/oauth/authorize",
+      "ok": true,
+      "result": "HTTP 302: redirects to calendly.com (endpoint is live)",
+      "at": "2026-12-23T20:55:12.889Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developer.calendly.com/creating-an-oauth-app",
+      "title": "Creating an OAuth app | Calendly | Developer Documentation",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app.md",
+      "title": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app.md",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developer.calendly.com/docs/authentication/scopes.md",
+      "title": "https://developer.calendly.com/docs/authentication/scopes.md",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://developer.calendly.com/create-a-developer-account",
+      "title": "How to authenticate Calendly API via OAuth",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://developer.calendly.com/how-to-access-calendly-data-on-behalf-of-authenticated-users",
+      "title": "How to access Calendly data on behalf of authenticated users",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://metorial.com/docs/integrations/calendly",
+      "title": "Set up Calendly in Metorial for Claude, ChatGPT and Cursor | Metorial Docs",
+      "official": false
+    }
+  ]
+}

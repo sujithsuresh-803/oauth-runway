@@ -1,0 +1,402 @@
+{
+  "slug": "asana",
+  "app": "Asana",
+  "website": "asana.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T20:58:46.254Z",
+  "duration_s": 7,
+  "found": true,
+  "found_reason": "Sources 1-6 are official Asana developer pages describing OAuth registration, scopes, and app publishing.",
+  "summary": "Medium. Approval wait: Not stated in docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is sensitive (timesheet_approval_statuses:read, timesheet_approval_statuses:write); the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "30-45 min",
+    "approval_wait": "Not stated in docs",
+    "notes": "Review time varies; Asana does not publish a specific timeline.",
+    "cite": {
+      "s": 2,
+      "quote": "You will receive an email notification that your app is ready to publish."
+    },
+    "ev": "sourced",
+    "ev_match": "partial",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://app.asana.com/-/oauth_authorize",
+    "token_url": "https://app.asana.com/-/oauth_token",
+    "console_url": "https://app.asana.com/0/my-apps",
+    "cite": {
+      "s": 6,
+      "quote": "Authorization URL  https://app.asana.com/-/oauth_authorize"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read/write timesheet approval statuses",
+      "scopes": [
+        "timesheet_approval_statuses:read",
+        "timesheet_approval_statuses:write"
+      ],
+      "tier": "sensitive",
+      "effect": "Write scope may trigger additional security review for production publishing.",
+      "cite": {
+        "s": 1,
+        "quote": "`timesheet_approval_statuses:write` | PUT /timesheet_approval_statuses/{timesheet_approval_status_gid}"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "You can create an OAuth app and obtain tokens for your own workspace without any review.",
+      "steps": [
+        {
+          "title": "Create new OAuth app",
+          "detail": "Enter App name, redirect URI (https URL or urn:ietf:wg:oauth:2.0:oob for native apps), and save to receive client ID and secret.",
+          "owner": "you",
+          "url": "https://app.asana.com/0/my-apps",
+          "cite": {
+            "s": 3,
+            "quote": "You must supply your new application with three key details: App name... redirect_uri (required) The URI to redirect to on success or error."
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Configure scopes for testing",
+          "detail": "Select the minimal scopes needed (e.g., jobs:read) in the app settings.",
+          "owner": "you",
+          "url": "https://developers.asana.com/docs/oauth-scopes",
+          "cite": {
+            "s": 1,
+            "quote": "The following tables show the currently available set of OAuth scopes"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Perform OAuth authorization flow",
+          "detail": "Direct a test user to the authorize URL, capture the code, exchange it for an access token at the token URL.",
+          "owner": "agent",
+          "cite": {
+            "s": 6,
+            "quote": "Authorization URL  https://app.asana.com/-/oauth_authorize"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Submit app for review",
+          "detail": "In the developer console, select Submit for review and fill out the submission form.",
+          "owner": "you",
+          "url": "https://app.asana.com/0/my-apps",
+          "cite": {
+            "s": 2,
+            "quote": "Select Submit for review in the sidebar to access the app submission form"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Provide required documentation",
+          "detail": "Supply privacy policy URL, terms of service, and describe data usage as required by Asana.",
+          "owner": "you",
+          "cite": {
+            "s": 2,
+            "quote": "If your app submission passes requirements, you'll receive an email notification"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Await provider review",
+          "detail": "Asana reviews the submission; wait for approval email.",
+          "owner": "provider",
+          "cite": {
+            "s": 2,
+            "quote": "You will receive an email notification that your app is ready to publish"
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Publish the app",
+          "detail": "After approval, click Publish app in the console to list it in the Asana App Directory.",
+          "owner": "you",
+          "url": "https://app.asana.com/0/my-apps",
+          "cite": {
+            "s": 2,
+            "quote": "Select the Publish app button in the developer console to share your app"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Update OAuth redirect URLs for public distribution",
+          "detail": "Change the app distribution setting to allow any organization or specific ones as needed.",
+          "owner": "you",
+          "cite": {
+            "s": 4,
+            "quote": "All OAuth apps are created privately by default. You will need to change the app distribution setting to either share the app with just a specific organization or to anyone with the OAuth redirect URL."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "App name",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 3,
+        "quote": "The name for your application."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Redirect URI (HTTPS for web apps, urn:ietf:wg:oauth:2.0:oob for native)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 3,
+        "quote": "Native or command line applications should use the special redirect URL `urn:ietf:wg:oauth:2.0:oob`. For security reasons, non-native applications must supply a \"https\" URL"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Client ID and Client Secret",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 3,
+        "quote": "You must first register your application with Asana to receive a client ID and client secret."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Privacy policy URL (required for public listing)",
+      "when": "Production",
+      "cite": {
+        "s": 2,
+        "quote": "If your app submission passes requirements, you'll receive an email notification that your app is ready to publish."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Selected OAuth scopes",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "The following tables show the currently available set of OAuth scopes"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Missing HTTPS redirect URI for web apps",
+      "fix": "Provide a valid https URL in the app settings; native apps may use urn:ietf:wg:oauth:2.0:oob.",
+      "cite": {
+        "s": 3,
+        "quote": "For security reasons, non-native applications must supply a \"https\" URL"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Attempting to publish without completing the review submission",
+      "fix": "Use the Submit for review form in the developer console and wait for Asana approval before publishing.",
+      "cite": {
+        "s": 2,
+        "quote": "Select Submit for review in the sidebar to access the app submission form"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Using write scopes without a reviewed app",
+      "fix": "Limit testing to read‑only scopes or ensure the app is approved before requesting write permissions in production.",
+      "cite": {
+        "s": 1,
+        "quote": "`timesheet_approval_statuses:write`"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact approval timeline after submitting for review",
+    "Whether Asana imposes a paid tier for certain high‑sensitivity scopes",
+    "Specific format or content required for the privacy policy URL"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 16,
+    "unofficial": 1,
+    "unverified": 3
+  },
+  "unconfirmed": [
+    {
+      "kind": "Scope",
+      "text": "Read jobs data",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Step",
+      "text": "Open Asana developer console",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Make API calls with the token",
+      "why": "Quote is real but does not mention this claim"
+    }
+  ],
+  "confirmed": 16,
+  "confirmed_scopes": [
+    "timesheet_approval_statuses:read",
+    "timesheet_approval_statuses:write"
+  ],
+  "guardrails": {
+    "exact_name": "Asana",
+    "official_domain": "asana.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "App name",
+        "value": "Composio AI Agent"
+      },
+      {
+        "field": "Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Client ID",
+        "value": "<YOUR_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_CLIENT_SECRET>"
+      },
+      {
+        "field": "Privacy policy URL",
+        "value": "https://composio.dev/privacy"
+      },
+      {
+        "field": "Selected OAuth scopes",
+        "value": "timesheet_approval_statuses:read, timesheet_approval_statuses:write"
+      }
+    ],
+    "scope_justification": "The AI agent needs to read timesheet approval statuses to understand which tasks are pending or approved, and write access to update or modify these statuses when the agent completes or reassigns tasks. This allows the agent to act on behalf of the user while keeping data usage transparent.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain what user data is accessed and why",
+      "Describe how data is stored, protected, and for how long",
+      "Detail user rights to access, modify, and delete their data",
+      "Outline any third‑party sharing or data processing",
+      "Provide contact information for privacy inquiries"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://asana.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T20:58:45.806Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://app.asana.com/-/oauth_authorize",
+      "ok": true,
+      "result": "HTTP 200: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-23T20:58:44.899Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://app.asana.com/-/oauth_token",
+      "ok": true,
+      "at": "2026-12-23T20:58:44.894Z",
+      "result": "HTTP 400: OAuth error \"invalid_grant\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://app.asana.com/0/my-apps",
+      "ok": true,
+      "at": "2026-12-23T20:58:44.666Z",
+      "result": "HTTP 302: redirects to a login page (login needed)"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.asana.com/docs/oauth-scopes",
+      "title": "OAuth scopes",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developers.asana.com/docs/publish-your-app",
+      "title": "Publish your app",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developers.asana.com/docs/oauth.md",
+      "title": "https://developers.asana.com/docs/oauth.md",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://developers.asana.com/docs",
+      "title": "Build an app with Asana",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://developers.apideck.com/apis/issue-tracking/asana/configuration",
+      "title": "Asana Issue Tracking configuration - Apideck",
+      "official": false
+    },
+    {
+      "id": 6,
+      "url": "https://apis.io/scopes/asana/asana-scopes",
+      "title": "Asana OAuth Scopes | APIs.io",
+      "official": false
+    }
+  ]
+}

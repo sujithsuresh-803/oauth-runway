@@ -1,0 +1,352 @@
+{
+  "slug": "zoom",
+  "app": "Zoom",
+  "website": "zoom.us",
+  "kind": "auto",
+  "generated_at": "2026-12-24T09:16:41.168Z",
+  "duration_s": 9,
+  "found": true,
+  "found_reason": "Sources 1-6 are official Zoom developer pages describing OAuth app creation, PKCE, scopes, and review process for Zoom",
+  "summary": "Medium. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (phone:read:list_call_logs:admin); a confirmed quote mentions verification or review.",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 1,
+      "quote": "If you’re making metadata‑only updates, those typically get approved quickly."
+    },
+    "ev": "unverified",
+    "ev_why": "Quote not found on any fetched page",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://zoom.us/oauth/authorize",
+    "token_url": "https://zoom.us/oauth/token",
+    "cite": {
+      "s": 5,
+      "quote": "https://zoom.us/oauth/authorize?response_type=code&client_id=ZOOM_CLIENT_ID&redirect_uri=REDIRECT_URI"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Access Zoom Phone call logs",
+      "scopes": [
+        "phone:read:list_call_logs:admin"
+      ],
+      "tier": "basic",
+      "effect": "Basic scopes are approved without extra review unless unnecessary",
+      "cite": {
+        "s": 4,
+        "quote": "\"scope\": \"phone:read:list_call_logs:admin\""
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Can test with development credentials and internal users only",
+      "steps": [
+        {
+          "title": "Create a new OAuth app in Zoom Marketplace",
+          "detail": "Log in to the Zoom Marketplace and select to build a general (OAuth) app.",
+          "owner": "you",
+          "url": "https://developers.zoom.us/docs/zoom-apps/guides/zoom-apps-for-zoom-phone",
+          "cite": {
+            "s": 6,
+            "quote": "Log in to the Zoom Marketplace and select to build a general (OAuth) app."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Enter basic app information and OAuth redirect URLs",
+          "detail": "Provide app name, access type, and required OAuth redirect URL(s) in the OAuth Information section.",
+          "owner": "you",
+          "url": "https://developers.zoom.us/docs/integrations/create",
+          "cite": {
+            "s": 2,
+            "quote": "OAuth redirect URL (required): Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Add required scopes",
+          "detail": "Select the Zoom API methods (scopes) your app needs, e.g., phone:read:list_call_logs:admin.",
+          "owner": "you",
+          "url": "https://developers.zoom.us/docs/zoom-apps/guides/zoom-apps-for-zoom-phone",
+          "cite": {
+            "s": 6,
+            "quote": "When you add a scope, you indicate that your app needs access to specific data for Zoom users who install it."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Save and test with internal users",
+          "detail": "Use development credentials to install the app to your own Zoom account and verify the OAuth flow.",
+          "owner": "you",
+          "url": "https://developers.zoom.us/docs/integrations/create",
+          "cite": {
+            "s": 2,
+            "quote": "Use development credentials while you are building and testing your app."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Switch to production credentials",
+          "detail": "Replace development credentials with production ones in the app settings.",
+          "owner": "you",
+          "url": "https://developers.zoom.us/docs/integrations/create",
+          "cite": {
+            "s": 2,
+            "quote": "Use production credentials once you are ready to publish your app on the Marketplace."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Submit app for Zoom Security Review",
+          "detail": "Provide required information (privacy policy, screenshots, etc.) and click Submit for Review.",
+          "owner": "you",
+          "url": "https://developers.zoom.us/docs/zoom-apps/guides/zoom-apps-for-zoom-phone/docs/distribute/app-submission/submit-apps-review",
+          "cite": {
+            "s": 6,
+            "quote": "If you request to publish your app on the Zoom Marketplace, the Zoom Security Review team evaluates your application."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Address review feedback (if any)",
+          "detail": "Make any required changes such as removing unnecessary scopes or adding missing documentation.",
+          "owner": "you",
+          "cite": {
+            "s": 6,
+            "quote": "Note that the team might reject an unnecessary scope request."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "OAuth redirect URL(s) registered in the app",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 2,
+        "quote": "OAuth redirect URL (required): Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "At least one OAuth scope matching needed functionality",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 6,
+        "quote": "When you add a scope, you indicate that your app needs access to specific data for Zoom users who install it."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Requesting unnecessary or overly sensitive scopes",
+      "fix": "Remove unused scopes; only request the minimum needed for your app’s functionality",
+      "cite": {
+        "s": 6,
+        "quote": "the team might reject an unnecessary scope request."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Missing required OAuth redirect URL or mismatch",
+      "fix": "Ensure the redirect URI exactly matches one of the URLs in the OAuth allow list",
+      "cite": {
+        "s": 2,
+        "quote": "Only allow the redirects that exactly match the valid OAuth redirect URLs."
+      },
+      "ev": "sourced",
+      "ev_match": "partial"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "not stated",
+      "detail": "Docs do not mention any fees for creating or publishing an OAuth app"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "yes",
+      "detail": "You can only test with development credentials and internal users until the app is approved",
+      "cite": {
+        "s": 2,
+        "quote": "Use development credentials while you are building and testing your app."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "not stated",
+      "detail": "Docs do not specify whether a customer admin must approve the app installation"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Access tokens expire in 3600 seconds (1 hour)",
+      "cite": {
+        "s": 4,
+        "quote": "\"expires_in\": 3600"
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "not stated",
+      "detail": "Specific items like privacy policy URL or demo video are not listed in the provided sources"
+    }
+  ],
+  "uncertain": [
+    "Exact console URL for managing the app in Zoom Marketplace",
+    "Any monetary cost or paid plan requirement for publishing",
+    "Whether a customer's admin must grant consent for the app",
+    "Exact list of documents (privacy policy, video, domain verification) required for review"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 12,
+    "unofficial": 0,
+    "unverified": 1
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Publish the app",
+      "why": "Quote not found on any fetched page"
+    }
+  ],
+  "confirmed": 12,
+  "confirmed_scopes": [
+    "phone:read:list_call_logs:admin"
+  ],
+  "guardrails": {
+    "exact_name": "Zoom",
+    "official_domain": "zoom.us",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "callback_url",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      }
+    ],
+    "scope_justification": "We request the phone:read:list_call_logs:admin scope to access the user’s call logs, which is essential for the AI agent to analyze call data and provide insights. This scope allows the agent to read call logs in an administrative context, ensuring it can retrieve all relevant records for the user’s account.",
+    "demo_script": "1. Open the Zoom OAuth consent screen and log in with your Zoom account.\n2. The consent screen lists the requested scopes: phone:read:list_call_logs:admin.\n3. Click \"Allow\" to grant access.\n4. The application receives an authorization code and exchanges it for an access token.\n5. The AI agent uses the access token to fetch call logs and demonstrates a sample analysis on the dashboard.",
+    "privacy_checklist": [
+      "Explain what Zoom data (call logs) is accessed and how it is used.\nDescribe how the data is stored, protected, and for how long.\nState that the data is not shared with third parties.\nProvide a link to"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://zoom.us/.well-known/openid-configuration",
+      "ok": true,
+      "at": "2026-12-24T09:16:39.770Z",
+      "result": "Found. authorization_endpoint=https://zoom.us/oauth/authorize"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://zoom.us/oauth/authorize",
+      "ok": true,
+      "result": "HTTP 302: redirects to zoom.us (endpoint is live)",
+      "at": "2026-12-24T09:16:39.844Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://zoom.us/oauth/token",
+      "ok": true,
+      "at": "2026-12-24T09:16:40.460Z",
+      "result": "HTTP 400: OAuth error \"invalid_client\" (endpoint is live)"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://devforum.zoom.us/t/oauth-related-changes-during-app-review/133411",
+      "title": "OAuth-related changes during app review - App Marketplace - Zoom Developer Forum",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developers.zoom.us/docs/integrations/create",
+      "title": "Create an OAuth app - Integrations - Zoom Developer Docs",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developers.zoom.us/docs/integrations/PKCE",
+      "title": "Using Proof Key for Code Exchange (PKCE) - Integrations - Zoom Developer Docs",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://developers.zoom.us/docs/phone/first-app",
+      "title": "Authenticate and call Zoom Phone API - Phone - Zoom Developer Docs",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://developers.zoom.us/docs/integrations/oauth",
+      "title": "OAuth 2.0 - Integrations - Zoom Developer Docs",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://developers.zoom.us/docs/zoom-apps/guides/zoom-apps-for-zoom-phone",
+      "title": "Zoom Apps for Zoom Phone - Zoom Apps - Zoom Developer Docs",
+      "official": true
+    }
+  ]
+}

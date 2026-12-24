@@ -1,0 +1,345 @@
+{
+  "slug": "google-calendar",
+  "app": "Google Calendar",
+  "website": "google.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T20:50:29.790Z",
+  "duration_s": 6,
+  "found": true,
+  "found_reason": "Source 6 describes creating OAuth client IDs for a Google Calendar app, and Source 1 discusses Calendar API scopes.",
+  "summary": "Medium. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (https://www.googleapis.com/auth/calendar); the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 6,
+      "quote": "To authenticate end users and access user data in your app, you need to create one or more OAuth 2.0 Client IDs."
+    },
+    "ev": "unverified",
+    "ev_why": "Quote is real but does not mention this claim",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
+    "console_url": "https://console.cloud.google.com/apis/credentials",
+    "cite": {
+      "s": 6,
+      "quote": "If you're using a new Google Cloud project to complete this quickstart, configure the OAuth consent screen."
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Full calendar access",
+      "scopes": [
+        "https://www.googleapis.com/auth/calendar"
+      ],
+      "tier": "basic",
+      "effect": "May require verification if app is published publicly.",
+      "cite": {
+        "s": 5,
+        "quote": "`https://www.googleapis.com/auth/calendar`"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Testing with your own Google Cloud project and test users; no verification needed.",
+      "steps": [
+        {
+          "title": "Create Google Cloud project",
+          "detail": "Open Google Cloud Console and create a new project for the Calendar integration.",
+          "owner": "you",
+          "url": "https://console.cloud.google.com/",
+          "cite": {
+            "s": 6,
+            "quote": "If you're using a new Google Cloud project to complete this quickstart, configure the OAuth consent screen."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Configure OAuth consent screen",
+          "detail": "In the APIs & Services > OAuth consent screen, fill required fields and add Calendar scopes.",
+          "owner": "you",
+          "url": "https://console.cloud.google.com/apis/credentials/consent",
+          "cite": {
+            "s": 6,
+            "quote": "If you're using a new Google Cloud project to complete this quickstart, configure the OAuth consent screen."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Create OAuth client ID",
+          "detail": "Add a new OAuth 2.0 Client ID (Web, Android, iOS, etc.) and set Authorized redirect URIs or JavaScript origins.",
+          "owner": "you",
+          "url": "https://console.cloud.google.com/apis/credentials",
+          "cite": {
+            "s": 6,
+            "quote": "To authenticate end users and access user data in your app, you need to create one or more OAuth 2.0 Client IDs."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Enable AI‑agent flag (optional)",
+          "detail": "Select “Use this client for an AI‑powered agent” if the app will act on behalf of users.",
+          "owner": "you",
+          "url": "https://console.cloud.google.com/apis/credentials",
+          "cite": {
+            "s": 6,
+            "quote": "Optional: If your app is an AI agent that takes actions on behalf of users, select Use this client for an AI-powered agent."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Save client ID and secret",
+          "detail": "Record the client ID (and secret for server‑side apps) for use in your code.",
+          "owner": "you",
+          "cite": {
+            "s": 6,
+            "quote": "Save the client ID for use later in this quickstart."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Submit app for verification (if needed)",
+          "detail": "If requesting sensitive scopes or publishing publicly, submit the OAuth consent screen for Google review.",
+          "owner": "provider",
+          "url": "https://support.google.com/cloud/answer/9110914",
+          "cite": {
+            "s": 1,
+            "quote": "Configure the OAuth consent screen and choose scopes ... and register your app so that you can publish it later."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Maintain privacy policy URL",
+          "detail": "Ensure a publicly accessible privacy policy is listed in the consent screen.",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "Configure the OAuth consent screen and choose scopes ... and register your app so that you can publish it later."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "OAuth consent screen information (app name, logo, privacy policy URL)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Configure the OAuth consent screen and choose scopes ... and register your app so that you can publish it later."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Client ID (and secret for server‑side apps)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 6,
+        "quote": "Save the client ID for use later in this quickstart."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Using a sensitive scope without verification",
+      "fix": "Limit scopes to non‑sensitive ones (e.g., calendar.readonly) or submit the app for Google verification.",
+      "cite": {
+        "s": 2,
+        "quote": "The current documentation uses ... the general calendar scope ... which gives access to everything and differs from the limited scopes."
+      },
+      "ev": "sourced",
+      "ev_match": "partial"
+    },
+    {
+      "problem": "Missing privacy policy URL on consent screen",
+      "fix": "Add a publicly accessible privacy policy URL before publishing.",
+      "cite": {
+        "s": 1,
+        "quote": "Configure the OAuth consent screen and choose scopes ... and register your app so that you can publish it later."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact authorization endpoint URL (e.g., https://accounts.google.com/o/oauth2/v2/auth)",
+    "Exact token endpoint URL (e.g., https://oauth2.googleapis.com/token)",
+    "Any mandatory wait time for provider review (not stated in sources)",
+    "Detailed tier classification beyond basic for each scope"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 12,
+    "unofficial": 0,
+    "unverified": 5
+  },
+  "unconfirmed": [
+    {
+      "kind": "Scope",
+      "text": "Read user calendar events",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Add production redirect URIs",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Test end‑to‑end flow",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Monitor usage and renew tokens",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Requirement",
+      "text": "Authorized redirect URIs or JavaScript origins",
+      "why": "Quote not found on any fetched page"
+    }
+  ],
+  "confirmed": 12,
+  "confirmed_scopes": [
+    "https://www.googleapis.com/auth/calendar"
+  ],
+  "guardrails": {
+    "exact_name": "Google Calendar",
+    "official_domain": "google.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "client_id",
+        "value": "YOUR_CLIENT_ID"
+      },
+      {
+        "field": "client_secret",
+        "value": "YOUR_CLIENT_SECRET"
+      },
+      {
+        "field": "redirect_uri",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "scope",
+        "value": "https://www.googleapis.com/auth/calendar"
+      }
+    ],
+    "scope_justification": "The app needs the full calendar scope to read, create, update, and delete events so the AI agent can schedule, modify, and manage appointments on behalf of the user. This scope allows the agent to access all calendar data, which is essential for providing accurate scheduling assistance and ensuring the user’s calendar stays up to date.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how calendar data is accessed and used",
+      "Describe data retention and deletion policies",
+      "Detail user control over data sharing and revocation",
+      "Outline security measures protecting calendar information",
+      "Provide a link to the privacy policy"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://accounts.google.com/.well-known/openid-configuration",
+      "ok": true,
+      "at": "2026-12-23T20:50:28.922Z",
+      "result": "Found. authorization_endpoint=https://accounts.google.com/o/oauth2/v2/auth"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "ok": true,
+      "at": "2026-12-23T20:50:28.821Z",
+      "result": "HTTP 302: redirects to accounts.google.com (login needed)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://accounts.google.com/o/oauth2/v2/auth",
+      "ok": true,
+      "result": "HTTP 302: redirects to accounts.google.com (endpoint is live)",
+      "at": "2026-12-23T20:50:29.055Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.google.com/calendar/caldav/v2/auth",
+      "title": "Choose Google Calendar API scopes | Google for Developers",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://issuetracker.google.com/issues/229997305",
+      "title": "Limit the scopes of the calendar API endpoint documentation to the bare minimum [229997305]",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developers.google.com/identity/protocols/oauth2/resources/granular-permissions.md.txt",
+      "title": "https://developers.google.com/identity/protocols/oauth2/resources/granular-permissions.md.txt",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://cloud.google.com/service-usage/docs/reference/rest/Shared.Types/Authentication",
+      "title": "Authentication | Service Usage | Google Cloud Documentation",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://developers.google.com/workspace/calendar/api/v3/reference/acl/list",
+      "title": "Acl: list | Google Calendar | Google for Developers",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://developers.google.com/google-apps/calendar/quickstart/php",
+      "title": "JavaScript quickstart | Google Calendar | Google for Developers",
+      "official": true
+    }
+  ]
+}

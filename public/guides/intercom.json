@@ -1,0 +1,408 @@
+{
+  "slug": "intercom",
+  "app": "Intercom",
+  "website": "intercom.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T21:02:19.873Z",
+  "duration_s": 6,
+  "found": true,
+  "found_reason": "Sources 1-4, 6 describe Intercom OAuth setup and review process for the Intercom app",
+  "summary": "Medium. Approval wait: Not stated in docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (read_conversations); the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "30-60 min",
+    "approval_wait": "Not stated in docs",
+    "notes": "Approval time varies; developers should plan for a few days to a couple of weeks",
+    "cite": {
+      "s": 2,
+      "quote": "Once you've finished developing your public app and have successfully set up OAuth, you can submit your app for review"
+    },
+    "ev": "sourced",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://app.intercom.com/oauth",
+    "console_url": "https://app.intercom.com/a/apps/_/developer-hub",
+    "cite": {
+      "s": 4,
+      "quote": "https://app.intercom.com/oauth?client_id=___&state=___"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read conversations",
+      "scopes": [
+        "read_conversations"
+      ],
+      "tier": "basic",
+      "effect": "Allows reading conversation data; reviewed during app submission",
+      "cite": {
+        "s": 1,
+        "quote": "Read conversations and Write conversations scopes do not on their own give your app access to every conversation"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Write conversations",
+      "scopes": [
+        "write_conversations"
+      ],
+      "tier": "basic",
+      "effect": "Allows creating or updating conversations; may trigger additional review scrutiny",
+      "cite": {
+        "s": 1,
+        "quote": "Read conversations and Write conversations scopes do not on their own give your app access to every conversation"
+      },
+      "ev": "sourced",
+      "ev_match": "exact",
+      "tier_note": "Model said \"sensitive\", but its quote does not mention review or access limits; shown as basic."
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Only your own workspace or test users can install the app while it is private",
+      "steps": [
+        {
+          "title": "Create app in Developer Hub",
+          "detail": "Log into Intercom, go to the Developer Hub and click “Create app”. Fill basic info.",
+          "owner": "you",
+          "url": "https://app.intercom.com/a/apps/_/developer-hub",
+          "cite": {
+            "s": 1,
+            "quote": "You select OAuth scopes when you are configuring OAuth in your Developer Hub"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Enable OAuth and set redirect URLs",
+          "detail": "On the Authentication page, tick “Use OAuth” and add at least one HTTPS redirect URL.",
+          "owner": "you",
+          "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth.md",
+          "cite": {
+            "s": 4,
+            "quote": "Redirect URLs must use HTTPS"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Add required scopes",
+          "detail": "Select only the scopes your app needs (e.g., read_conversations, write_conversations).",
+          "owner": "you",
+          "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes",
+          "cite": {
+            "s": 3,
+            "quote": "You should only specify the scopes you definitely need for your use case"
+          },
+          "ev": "sourced",
+          "ev_why": "Model cited source 1; quote found on source 3 (citation corrected)",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Test OAuth flow locally",
+          "detail": "Redirect a test user to the region‑specific authorize URL, exchange the code for a token, and call a simple endpoint.",
+          "owner": "agent",
+          "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth.md",
+          "cite": {
+            "s": 4,
+            "quote": "Match the authorization host to the customer's region"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Use token to call API",
+          "detail": "Make a request to a protected endpoint (e.g., GET https://api.intercom.io/me) to verify the token works.",
+          "owner": "agent",
+          "cite": {
+            "s": 6,
+            "quote": "Access tokens are long-lived bearer tokens; Intercom does not currently rotate them"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Submit app for review",
+          "detail": "In the Developer Hub, go to the Test and publish section and submit the app for Intercom team review.",
+          "owner": "you",
+          "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app.md",
+          "cite": {
+            "s": 2,
+            "quote": "Review required for all public apps Both unlisted and listed apps must be submitted for review"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Address review feedback",
+          "detail": "If the Intercom team requests changes (e.g., scope reduction), update the app and resubmit.",
+          "owner": "you",
+          "cite": {
+            "s": 6,
+            "quote": "Plan for revisions if you ask for write scopes beyond your stated use case"
+          },
+          "ev": "unofficial",
+          "ev_why": "Model cited source 2; quote found on source 6 (citation corrected)",
+          "ev_match": "exact"
+        },
+        {
+          "title": "App becomes public unlisted",
+          "detail": "After approval, the app is public but unlisted; you can share the install link with customers.",
+          "owner": "provider",
+          "cite": {
+            "s": 2,
+            "quote": "When your app is approved, it will become a public unlisted app"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Add production redirect URLs",
+          "detail": "Update the Developer Hub with the production HTTPS redirect URLs and save.",
+          "owner": "you",
+          "cite": {
+            "s": 3,
+            "quote": "After approval, you can choose which URL to use when you're initiating the OAuth flow via the redirect_uri parameter"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Monitor and rotate tokens as needed",
+          "detail": "Handle token revocation (e.g., user uninstalls) and re‑authorize when 401 responses are received.",
+          "owner": "agent",
+          "cite": {
+            "s": 5,
+            "quote": "Token revoked User uninstalled app Handle gracefully, notify admin"
+          },
+          "ev": "unofficial",
+          "ev_why": "Model cited source 6; quote found on source 5 (citation corrected)",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "HTTPS redirect URL(s)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 4,
+        "quote": "Redirect URLs must use HTTPS"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Client ID and Client Secret from Developer Hub",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 4,
+        "quote": "client_id: Your app's Client ID (see above)"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "At least one OAuth scope selected",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 3,
+        "quote": "You should only specify the scopes you definitely need for your use case"
+      },
+      "ev": "sourced",
+      "ev_why": "Model cited source 1; quote found on source 3 (citation corrected)",
+      "ev_match": "exact"
+    },
+    {
+      "item": "App review submission for public distribution",
+      "when": "Production",
+      "cite": {
+        "s": 2,
+        "quote": "Review required for all public apps"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Missing or non‑HTTPS redirect URL",
+      "fix": "Add a valid HTTPS URL in the Developer Hub Authentication settings",
+      "cite": {
+        "s": 4,
+        "quote": "Redirect URLs must use HTTPS"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "App not approved for public use",
+      "fix": "Submit the app for review and address any scope or policy feedback from Intercom",
+      "cite": {
+        "s": 2,
+        "quote": "Review required for all public apps Both unlisted and listed apps must be submitted for review"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Insufficient scopes for required actions",
+      "fix": "Add the necessary scopes in the Developer Hub and have the installing user re‑authorize",
+      "cite": {
+        "s": 5,
+        "quote": "Missing OAuth scope Add scope, user must re-authorize"
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact approval wait time for Intercom app review",
+    "Whether a privacy policy URL is mandatory for submission",
+    "Maximum number of redirect URLs allowed"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 15,
+    "unofficial": 4,
+    "unverified": 0
+  },
+  "unconfirmed": [],
+  "confirmed": 15,
+  "confirmed_scopes": [
+    "read_conversations",
+    "write_conversations"
+  ],
+  "guardrails": {
+    "exact_name": "Intercom",
+    "official_domain": "intercom.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "client_id",
+        "value": "YOUR_CLIENT_ID"
+      },
+      {
+        "field": "client_secret",
+        "value": "YOUR_CLIENT_SECRET"
+      },
+      {
+        "field": "redirect_uri",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "scopes",
+        "value": "read_conversations write_conversations"
+      }
+    ],
+    "scope_justification": "The AI agent needs read_conversations to access user messages and context, and write_conversations to send replies or updates on behalf of the user. These scopes enable the agent to provide intelligent, context-aware responses while respecting user privacy and data integrity.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how user data from Intercom is stored and protected",
+      "Describe the purpose of accessing conversations and how the data is used by the AI agent",
+      "Outline user consent and revocation options",
+      "Detail data retention periods and deletion procedures",
+      "Provide contact information for privacy inquiries"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://intercom.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T21:02:18.502Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://app.intercom.com/oauth",
+      "ok": true,
+      "result": "HTTP 302: redirects to app.intercom.com (endpoint is live)",
+      "at": "2026-12-23T21:02:19.086Z"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://app.intercom.com/a/apps/_/developer-hub",
+      "ok": true,
+      "at": "2026-12-23T21:02:19.463Z",
+      "result": "HTTP 200: page loads"
+    },
+    {
+      "what": "Skipped token URL",
+      "url": "https://api.intercom.io/auth/eagle/token",
+      "ok": null,
+      "at": "2026-12-23T21:02:18.238Z",
+      "result": "Not on the provider's official domain, so it was not called"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes",
+      "title": "OAuth Scopes | Intercom and Fin Developer Platform",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app.md",
+      "title": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app.md",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developers.intercom.com/building-apps/docs/setting-up-oauth",
+      "title": "Setting up OAuth | Intercom and Fin Developer Platform",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth.md",
+      "title": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth.md",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://www.skillsdirectory.com/skills/jeremylongshore-intercom-enterprise-rbac",
+      "title": "Intercom Enterprise Rbac (Grade A) - Claude Skill | Skills Directory",
+      "official": false
+    },
+    {
+      "id": 6,
+      "url": "https://docs.opensteward.dev/integrate/customer-support/intercom",
+      "title": "Integrating Intercom | OpenSteward Docs",
+      "official": false
+    }
+  ]
+}

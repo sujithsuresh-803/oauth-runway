@@ -1,0 +1,305 @@
+{
+  "slug": "microsoft-teams",
+  "app": "Microsoft Teams",
+  "website": "microsoft.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T21:06:52.763Z",
+  "duration_s": 24,
+  "found": true,
+  "found_reason": "Source 1, 5 describe OAuth for Microsoft Teams agents and bots",
+  "summary": "Easy. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (User.Read).",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 1,
+      "quote": "Open Microsoft Entra ID in the Azure portal"
+    },
+    "ev": "unverified",
+    "ev_why": "Quote is real but does not mention this claim",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize",
+    "token_url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
+    "console_url": "https://portal.azure.com",
+    "cite": {
+      "s": 1,
+      "quote": "For Redirect URI, select Web and enter https://token.botframework.com/.auth/web/redirect"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read signed‑in user profile",
+      "scopes": [
+        "User.Read"
+      ],
+      "tier": "basic",
+      "effect": "No admin consent required",
+      "cite": {
+        "s": 1,
+        "quote": "For example, use `User.Read` to read the signed-in user's profile."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Access Microsoft Graph APIs on behalf of user",
+      "scopes": [
+        "access_as_user"
+      ],
+      "tier": "basic",
+      "effect": "Requires admin consent",
+      "cite": {
+        "s": 2,
+        "quote": "Enter `access_as_user` as the Scope name."
+      },
+      "ev": "sourced",
+      "ev_match": "exact",
+      "tier_note": "Model said \"sensitive\", but its quote does not mention review or access limits; shown as basic."
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Test with your own Azure AD tenant and bot resource; no store listing needed",
+      "steps": [
+        {
+          "title": "Register Azure AD app",
+          "detail": "Create a new registration, set Redirect URI to https://token.botframework.com/.auth/web/redirect",
+          "owner": "you",
+          "url": "https://portal.azure.com",
+          "cite": {
+            "s": 1,
+            "quote": "Select **App registrations** &gt; **New registration**."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Create client secret",
+          "detail": "Generate a client secret and copy its value",
+          "owner": "you",
+          "url": "https://portal.azure.com",
+          "cite": {
+            "s": 1,
+            "quote": "Select **Certificates & secrets** &gt; **Client secrets** &gt; **New client secret**."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Add Microsoft Graph permissions",
+          "detail": "Add delegated permissions such as User.Read",
+          "owner": "you",
+          "url": "https://portal.azure.com",
+          "cite": {
+            "s": 1,
+            "quote": "Select **API permissions** &gt; **Add a permission** &gt; **Microsoft Graph** &gt; **Delegated permissions**."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Configure OAuth connection in Bot resource",
+          "detail": "Link the Azure AD app to the Azure Bot resource",
+          "owner": "you",
+          "url": "https://portal.azure.com",
+          "cite": {
+            "s": 5,
+            "quote": "Add an OAuth connection to the Azure Bot resource"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Prepare Teams Store listing",
+          "detail": "Create Partner Center account and submit app",
+          "owner": "you",
+          "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-publish",
+          "cite": {
+            "s": 6,
+            "quote": "Create a Partner Center developer account"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Submit for review",
+          "detail": "Submit the app package via Partner Center",
+          "owner": "you",
+          "url": "https://learn.microsoft.com/en-us/office/dev/store/add-in-submission-guide",
+          "cite": {
+            "s": 6,
+            "quote": "Submit your app through Partner Center."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [],
+  "blockers": [
+    {
+      "problem": "Missing admin consent for required scopes",
+      "fix": "Grant admin consent in Azure AD or request tenant admin approval",
+      "cite": {
+        "s": 1,
+        "quote": "Arrange admin consent if the permission or tenant policy requires it."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact format of the OAuth connection configuration in the Azure Bot resource",
+    "How to handle multi‑tenant redirect URIs"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 9,
+    "unofficial": 0,
+    "unverified": 1
+  },
+  "unconfirmed": [
+    {
+      "kind": "Requirement",
+      "text": "Privacy policy URL",
+      "why": "Quote is real but does not mention this claim"
+    }
+  ],
+  "confirmed": 9,
+  "confirmed_scopes": [
+    "User.Read",
+    "access_as_user"
+  ],
+  "guardrails": {
+    "exact_name": "Microsoft Teams",
+    "official_domain": "microsoft.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes",
+        "value": "User.Read access_as_user"
+      }
+    ],
+    "scope_justification": "The \"User.Read\" scope allows the AI agent to retrieve basic profile information about the user, which is necessary to personalize the experience and display the user’s name or avatar within the Teams interface. The \"access_as_user\" scope grants the agent permission to act on behalf of the user, enabling it to read and write Teams data such as messages, channels, and files, which is essential for the agent’s core functionality of interacting with Teams content.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain what Teams data the agent will access and how it will be used.",
+      "Describe how the data will be stored, protected, and for how long.",
+      "Clarify that the user can revoke access at any time and that the agent will delete data upon revocation.",
+      "State compliance with Microsoft’s data handling policies and any relevant privacy regulations."
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://microsoft.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T21:06:51.902Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize",
+      "ok": null,
+      "result": "HTTP 200: responds with a page (login or error; not conclusive)",
+      "at": "2026-12-23T21:06:51.891Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
+      "ok": true,
+      "at": "2026-12-23T21:06:51.844Z",
+      "result": "HTTP 400: OAuth error \"invalid_grant\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://portal.azure.com",
+      "ok": true,
+      "at": "2026-12-23T21:06:51.953Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/authentication/configure-oauth",
+      "title": "Configure OAuth authentication for Teams agents and bots - Teams | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://learn.microsoft.com/en-us/samples/officedev/microsoft-teams-samples/officedev-microsoft-teams-samples-msgext-link-unfurling-meeting-csharp",
+      "title": "Link unfurling meeting sample - Code Samples | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://devblogs.microsoft.com/microsoft365dev/building-a-windows-presentation-foundation-wpf-microsoft-teams-app",
+      "title": "Building a Windows Presentation Foundation (WPF) Microsoft Teams App - Microsoft 365 Developer Blog",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://learn.microsoft.com/en-us/samples/officedev/microsoft-teams-samples/officedev-microsoft-teams-samples-bot-sso-adaptivecard-nodejs",
+      "title": "SSO for your Adaptive Cards - Code Samples | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://learn.microsoft.com/en-au/microsoftteams/platform/bots/how-to/authentication/configure-oauth",
+      "title": "Configure OAuth authentication for Teams agents and bots - Teams | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-publish",
+      "title": "Publish App on Teams Store - Teams | Microsoft Learn",
+      "official": true
+    }
+  ]
+}

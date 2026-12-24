@@ -1,0 +1,14 @@
+{
+  "name": "oauth-runway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "generate": "node scripts/generate.mjs",
+    "probe": "node scripts/probe.mjs",
+    "build:library": "node scripts/build-reviewed.mjs && node scripts/build-index.mjs",
+    "test": "node --test tests/verify.test.mjs tests/guardrails.test.mjs"
+  }
+}

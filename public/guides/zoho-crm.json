@@ -1,0 +1,357 @@
+{
+  "slug": "zoho-crm",
+  "app": "Zoho CRM",
+  "website": "zoho.com",
+  "kind": "auto",
+  "generated_at": "2026-12-24T09:24:30.067Z",
+  "duration_s": 8,
+  "found": true,
+  "found_reason": "Sources 1-5 describe registering an OAuth client for Zoho CRM",
+  "summary": "Easy. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Computed from confirmed facts: confirmed steps are all self-serve and no confirmed quote mentions a review.",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 5,
+      "quote": "Click Create. Your Client app would have been created and displayed by now."
+    },
+    "ev": "unverified",
+    "ev_why": "Quote is real but does not mention this claim",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://accounts.zoho.com/oauth/v2/auth",
+    "console_url": "https://accounts.zoho.com/developerconsole",
+    "cite": {
+      "s": 5,
+      "quote": "Go to the site: ***accounts.zoho.com/developerconsole***"
+    }
+  },
+  "scope_tiers": [],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "You can register and test with dummy domain/redirect URLs; no review needed for internal testing.",
+      "steps": [
+        {
+          "title": "Open Zoho Developer Console",
+          "detail": "Navigate to https://accounts.zoho.com/developerconsole.",
+          "owner": "you",
+          "url": "https://accounts.zoho.com/developerconsole",
+          "cite": {
+            "s": 5,
+            "quote": "Go to the site: ***accounts.zoho.com/developerconsole***"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Add a new client",
+          "detail": "Click **Add Client ID** and fill in Client Name, Client Domain (or Homepage URL), and Authorized Redirect URL.",
+          "owner": "you",
+          "cite": {
+            "s": 5,
+            "quote": "Enter the Client Name, Client Domain and Authorized Redirect URL."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Select client type",
+          "detail": "Choose **Web based** (or other type as appropriate).",
+          "owner": "you",
+          "cite": {
+            "s": 5,
+            "quote": "Select the Client Type as Web based."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Create the client",
+          "detail": "Click **Create**; the client ID and secret are displayed.",
+          "owner": "you",
+          "cite": {
+            "s": 5,
+            "quote": "Click Create. Your Client app would have been created and displayed by now."
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Record credentials",
+          "detail": "Copy the generated Client ID (consumer key) and Client Secret (consumer secret) for later use.",
+          "owner": "you",
+          "cite": {
+            "s": 5,
+            "quote": "Your Client app's Client ID and Client Secret can be found by clicking Options → Edit."
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Configure OAuth URLs in your app",
+          "detail": "Set the authorization endpoint to https://accounts.zoho.com/oauth/v2/auth and token endpoint to https://accounts.zoho.com/oauth/v2/token (standard Zoho endpoints).",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "OAuth Overview"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Implement OAuth flow",
+          "detail": "Redirect users to the authorize URL with client_id, redirect_uri, scope, and response_type=code; exchange code for tokens at token URL.",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "OAuth Overview"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Client Name (no special characters except \"_\" and \"&\")",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "The client name must not contain any special characters except \"_\" and \"&\"."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Valid Homepage URL (e.g., https://www.yourdomain.com)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Specify a valid homepage URL in the format \"https://www.yourdomain.com\"."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Valid Authorized Redirect URI (e.g., https://www.your-domain.com/callback)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Specify a valid redirect URI in the format \"https://www.your-domain.com/callback\"."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Client name contains unsupported special characters",
+      "fix": "Use only letters, numbers, underscores, and ampersands in the client name.",
+      "cite": {
+        "s": 1,
+        "quote": "The client name must not contain any special characters except \"_\" and \"&\"."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Invalid homepage or redirect URL format",
+      "fix": "Provide URLs that start with https:// and follow the required pattern.",
+      "cite": {
+        "s": 1,
+        "quote": "Specify a valid redirect URI in the format \"https://www.your-domain.com/callback\"."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "not stated",
+      "detail": "Sources do not mention any fees for registering a client."
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "yes",
+      "detail": "You can register with dummy domain/redirect values for testing before going live.",
+      "cite": {
+        "s": 1,
+        "quote": "If you don't have a domain name and a redirect URL, you can use dummy values in their place and register your client."
+      },
+      "ev": "sourced",
+      "ev_why": "Model cited source 5; quote found on source 1 (citation corrected)"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "no",
+      "detail": "No admin consent or provider review is required to create the client.",
+      "cite": {
+        "s": 5,
+        "quote": "All the Zoho CRM APIs are authenticated with OAuth2 standards, so it is mandatory to register and authenticate your client app with Zoho."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "not stated",
+      "detail": "Sources do not specify access or refresh token lifetimes."
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "not stated",
+      "detail": "The agent could not confirm this on official pages."
+    }
+  ],
+  "uncertain": [
+    "Exact authorize and token endpoint URLs",
+    "Supported OAuth scopes and any tiered scope classification",
+    "Whether a paid plan is required for production usage",
+    "Token expiry durations"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 12,
+    "unofficial": 0,
+    "unverified": 2
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Test with a few accounts",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Step",
+      "text": "Go live",
+      "why": "Quote is real but does not mention this claim"
+    }
+  ],
+  "confirmed": 12,
+  "confirmed_scopes": [],
+  "guardrails": {
+    "exact_name": "Zoho CRM",
+    "official_domain": "zoho.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client Name",
+        "value": "MyAIAgent_ZohoCRM"
+      },
+      {
+        "field": "Valid Homepage URL",
+        "value": "https://www.myaiagent.com"
+      },
+      {
+        "field": "Valid Authorized Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      }
+    ],
+    "scope_justification": "No scopes are requested for this integration. The application will only access the user's Zoho CRM data as needed to perform AI-driven actions, and no additional permissions are required.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain what user data will be accessed and how it will be used",
+      "Describe how data will be stored, protected, and retained",
+      "Detail user rights to revoke access and delete their data",
+      "Outline compliance with relevant data protection regulations (e.g., GDPR, CCPA)"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://accounts.zoho.com/.well-known/openid-configuration",
+      "ok": true,
+      "at": "2026-12-24T09:24:28.785Z",
+      "result": "Found. authorization_endpoint=https://accounts.zoho.com/oauth/v2/auth"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://accounts.zoho.com/developerconsole",
+      "ok": true,
+      "at": "2026-12-24T09:24:27.828Z",
+      "result": "HTTP 302: redirects to accounts.zoho.com (login needed)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://accounts.zoho.com/oauth/v2/auth",
+      "ok": true,
+      "result": "HTTP 302: redirects to accounts.zoho.com (endpoint is live)",
+      "at": "2026-12-24T09:24:29.089Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.zoho.com/crm/developer/docs/api/v5/register-client.html",
+      "title": "Register Client with Zoho | Online Help - Zoho CRM",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://www.zoho.com/crm/developer/docs/javascript-sdk/v2/clientapp.html",
+      "title": "Register Client App - Javascript SDK | Online Help - Zoho CRM",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://www.zoho.com/crm/developer/docs/api/v2/register-client.html",
+      "title": "Register Client with Zoho | Online Help - Zoho CRM",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://www.zoho.com/crm/developer/docs/typescript-sdk/v2/clientapp.html",
+      "title": "Register Client App - Node JS SDK | Online Help - Zoho CRM",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://www.zoho.com/crm/developer/docs/node-js-sdk/clientapp.html",
+      "title": "Register your Client - Node JS SDK | Online Help - Zoho CRM",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://www.zoho.com/sites/zweb/images/crm/php-v2xx.pdf",
+      "title": "PHP SDK Version 2.x.x",
+      "official": true
+    }
+  ]
+}

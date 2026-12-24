@@ -1,0 +1,364 @@
+{
+  "slug": "todoist",
+  "app": "Todoist",
+  "website": "todoist.com",
+  "kind": "auto",
+  "generated_at": "2026-12-24T09:19:25.293Z",
+  "duration_s": 11,
+  "found": true,
+  "found_reason": "Source 1 describes the OAuth flow for Todoist, the exact app name.",
+  "summary": "Easy. Approval wait: None. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Computed from confirmed facts: confirmed steps are all self-serve and no confirmed quote mentions a review.",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "None",
+    "notes": "",
+    "cite": {
+      "s": 1,
+      "quote": "This procedure is comprised of 3 steps."
+    },
+    "ev": "sourced",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://app.todoist.com/oauth/authorize",
+    "token_url": "https://api.todoist.com/oauth/access_token",
+    "console_url": "https://app.todoist.com/app/settings/integrations/app-management",
+    "cite": {
+      "s": 1,
+      "quote": "Redirect users to the authorization URL at the endpoint `https://app.todoist.com/oauth/authorize`"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read tasks, projects, labels, etc.",
+      "scopes": [
+        "data:read"
+      ],
+      "tier": "basic",
+      "effect": "Allows read‑only access; no special review needed.",
+      "cite": {
+        "s": 3,
+        "quote": "`data:read` | Read-only access to application data."
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Create, modify, delete tasks and projects.",
+      "scopes": [
+        "data:read_write",
+        "data:delete"
+      ],
+      "tier": "basic",
+      "effect": "Provides write/delete capabilities; still self‑serve.",
+      "cite": {
+        "s": 3,
+        "quote": "`data:read_write` | Read and write access to application data."
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Works for any developer account; no review needed for testing.",
+      "steps": [
+        {
+          "title": "Create Todoist app in console",
+          "detail": "Log into the App Management Console and click “Create New App”, fill name, description, and set a redirect URI.",
+          "owner": "you",
+          "url": "https://app.todoist.com/app/settings/integrations/app-management",
+          "cite": {
+            "s": 4,
+            "quote": "Navigate to the Todoist Developer Console... Click on \"Create New App\" and fill in the required details such as the app name and description."
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Record Client ID and Secret",
+          "detail": "After creation, copy the generated Client ID and Client Secret for later use.",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "A registered Todoist application is assigned a unique `Client ID` and `Client Secret` which are needed for the OAuth2 flow."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Exchange code for token",
+          "detail": "POST to https://api.todoist.com/oauth/access_token with client_id, client_secret, code, and redirect_uri to receive access_token (and expires_in).",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "$ curl \"https://api.todoist.com/oauth/access_token\" \\ -d \"client_id=0123456789abcdef\" \\ -d \"client_secret=secret\" \\ -d \"code=abcdef\" \\ -d \"redirect_uri=https://example.com\""
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Create production Todoist app",
+          "detail": "In the App Management Console, create a new app for production with the final redirect URI and proper app name.",
+          "owner": "you",
+          "url": "https://app.todoist.com/app/settings/integrations/app-management",
+          "cite": {
+            "s": 4,
+            "quote": "Click on \"Create New App\" and fill in the required details such as the app name and description."
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Submit integration for evaluation (optional marketing)",
+          "detail": "If you want to list the integration on Todoist’s official integrations page, submit it for evaluation via the Marketing your integration page.",
+          "owner": "you",
+          "url": "https://www.todoist.com/help/articles/marketing-your-todoist-integration-B6C5sCKkn",
+          "cite": {
+            "s": 2,
+            "quote": "Once done, they can also be submitted for evaluation and inclusion in our official integrations list."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Go live",
+          "detail": "Deploy the app; users can now authorize via Todoist and your service will receive access tokens.",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "On success, Todoist returns HTTP 200 with the token in JSON object format."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Client ID and Client Secret",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "A registered Todoist application is assigned a unique `Client ID` and `Client Secret`"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "One or more valid OAuth2 redirect URLs",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "configure one or more valid OAuth2 redirect URLs"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Missing or mismatched redirect URI",
+      "fix": "Ensure the redirect URI used in the authorization request exactly matches one configured in the app console.",
+      "cite": {
+        "s": 1,
+        "quote": "configure one or more valid OAuth2 redirect URLs"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "not stated",
+      "detail": "Do you need a paid plan or pay fees?"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "not stated",
+      "detail": "The agent could not confirm this on official pages."
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "not stated",
+      "detail": "Can a customer's admin block it or need to approve it?"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Do access or refresh tokens expire? For how long?",
+      "cite": {
+        "s": 1,
+        "quote": "the response also includes `expires_in`"
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "not stated",
+      "detail": "The agent could not confirm this on official pages."
+    }
+  ],
+  "uncertain": [
+    "Whether a paid Todoist plan is required for production apps",
+    "Any specific admin‑consent requirements for enterprise Todoist accounts",
+    "Exact token refresh flow details beyond expires_in",
+    "Docs-derived authorize URL (https://app.todoist.com/oauth/authorize) differs from the discovery document (https://todoist.com/oauth/authorize)."
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 7,
+    "unofficial": 4,
+    "unverified": 3
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Build authorization URL",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Implement OAuth flow in production code",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Blocker",
+      "text": "Using an invalid scope",
+      "why": "Quote is real but does not mention this claim"
+    }
+  ],
+  "confirmed": 7,
+  "confirmed_scopes": [
+    "data:read",
+    "data:read_write",
+    "data:delete"
+  ],
+  "guardrails": {
+    "exact_name": "Todoist",
+    "official_domain": "todoist.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_TODOIST_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_TODOIST_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      }
+    ],
+    "scope_justification": "The AI agent requires read access (data:read) to display the user’s tasks and projects. Write access (data:read_write) is needed to create, update, or reorder tasks based on the agent’s suggestions. Delete access (data:delete) allows the agent to remove tasks that are completed or no longer relevant, ensuring the user’s Todoist remains clean and up-to-date.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how user data is stored and protected",
+      "Describe the purpose of accessing Todoist data and how it is used by the AI agent",
+      "Outline user rights to revoke access and delete their data",
+      "Detail any third‑party services that may receive the data and how they comply with privacy regulations"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://todoist.com/.well-known/openid-configuration",
+      "ok": true,
+      "at": "2026-12-24T09:19:24.003Z",
+      "result": "Found. authorization_endpoint=https://todoist.com/oauth/authorize"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://app.todoist.com/oauth/authorize",
+      "ok": true,
+      "result": "HTTP 400: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-24T09:19:24.302Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://api.todoist.com/oauth/access_token",
+      "ok": true,
+      "at": "2026-12-24T09:19:24.026Z",
+      "result": "HTTP 400: OAuth error \"invalid_client\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://app.todoist.com/app/settings/integrations/app-management",
+      "ok": true,
+      "at": "2026-12-24T09:19:24.341Z",
+      "result": "HTTP 200: page loads"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://todoist.com/oauth/authorize",
+      "ok": true,
+      "result": "HTTP 400: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-24T09:19:24.567Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developer.todoist.com/api/v1/authorization.md",
+      "title": "https://developer.todoist.com/api/v1/authorization.md",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developer.todoist.com/guides",
+      "title": "Todoist API",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://github.com/AhmedZaki99/todoist-net-oauth",
+      "title": "GitHub - AhmedZaki99/todoist-net-oauth: An unofficial library that you can use in your ASP.NET Core application to support OAuth with Todoist. · GitHub",
+      "official": false
+    },
+    {
+      "id": 4,
+      "url": "https://endgrate.com/blog/using-the-todoist-api-to-create-tasks-(with-php-examples)",
+      "title": "Using the Todoist API to Create Tasks (with PHP examples) | Endgrate",
+      "official": false
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "slug": "dropbox",
+  "app": "Dropbox",
+  "website": "dropboxapi.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T20:59:57.892Z",
+  "duration_s": 7,
+  "found": true,
+  "found_reason": "Source 1 and Source 2 describe Dropbox OAuth setup in the Dropbox developer console.",
+  "summary": "Medium. Approval wait: Not stated in docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in docs",
+    "notes": "Testing can be done immediately after creating the app; production review wait time varies.",
+    "cite": {
+      "s": 2,
+      "quote": "If your app is denied, feedback will be provided so that you can correct any issues and resubmit for production review."
+    },
+    "ev": "sourced",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "token_url": "https://api.dropboxapi.com/oauth2/token",
+    "cite": {
+      "s": 1,
+      "quote": "Your Authorization URL should look like: `https://www.dropbox.com/oauth2/authorize?client_id=MY_CLIENT_ID&redirect_uri=MY_REDIRECT_URI&response_type=code`"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read/write files in user’s Dropbox",
+      "scopes": [
+        "files.metadata.read",
+        "files.content.read",
+        "files.content.write"
+      ],
+      "tier": "basic",
+      "effect": "No extra review needed for testing; production may require justification of scopes.",
+      "cite": {
+        "s": 4,
+        "quote": "On the **Permissions** tab, enable the following scopes under **Individual Scopes**, and click **Submit**."
+      },
+      "ev": "unofficial",
+      "ev_match": "partial"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Only the developer (and optionally a few enabled test users) can authorize the app.",
+      "steps": [
+        {
+          "title": "Create Dropbox app",
+          "detail": "Open the Dropbox Developer Console and click **Create app**, choose Scoped access and desired permission level.",
+          "owner": "you",
+          "cite": {
+            "s": 4,
+            "quote": "In the Dropbox App Console, click **Create app**. Select **Scoped access**, then **Full Dropbox**, enter a name..."
+          },
+          "ev": "unofficial",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Record app credentials",
+          "detail": "Copy the App key (client_id) and App secret (client_secret) from the Settings tab.",
+          "owner": "you",
+          "cite": {
+            "s": 4,
+            "quote": "On the Settings tab, copy the **App key**, and click **Show** next to **App secret** to copy it."
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Configure redirect URIs",
+          "detail": "Add your application's redirect URI(s) in the OAuth 2 section of the console.",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "You'll need to register the exact redirect URI(s) your app may use in the Developer Console for your application."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Generate a test access token (optional)",
+          "detail": "Click **Generate access token** to obtain a token for immediate testing.",
+          "owner": "you",
+          "cite": {
+            "s": 2,
+            "quote": "Click **Generate access token** to automatically complete app authorization against your Dropbox account and get an access token you can start using immediately for testing."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Build authorization URL",
+          "detail": "Construct `https://www.dropbox.com/oauth2/authorize?client_id=YOUR_KEY&redirect_uri=YOUR_URI&response_type=code` and redirect users to it.",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "Your Authorization URL should look like: `https://www.dropbox.com/oauth2/authorize?client_id=...&redirect_uri=...&response_type=code`"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Enable additional users for testing",
+          "detail": "In the console, click **Enable additional users** to allow a limited set of testers.",
+          "owner": "you",
+          "cite": {
+            "s": 2,
+            "quote": "Clicking ‘Enable additional users’ will allow a limited number of additional users to link to your application for testing or internal use."
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Apply for production review",
+          "detail": "Click **Apply for production**; Dropbox will review your app, its scopes, and compliance.",
+          "owner": "you",
+          "cite": {
+            "s": 2,
+            "quote": "When you’re ready to release your app publicly, you can request a review by clicking the **Apply for production** button."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Wait for provider approval",
+          "detail": "Dropbox reviews the submission; timeline not specified.",
+          "owner": "provider",
+          "cite": {
+            "s": 2,
+            "quote": "Your app will undergo a production readiness review by Dropbox and will either be approved or denied."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Monitor token usage and refresh",
+          "detail": "Implement token refresh handling and revocation monitoring as described in Dropbox token governance.",
+          "owner": "agent",
+          "cite": {
+            "s": 3,
+            "quote": "Monitoring token refreshes and revocations. Unattended jobs must refresh short-lived access tokens before the expiry time Dropbox returns."
+          },
+          "ev": "unofficial",
+          "ev_match": "partial"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "App key (client_id) and App secret (client_secret)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 4,
+        "quote": "On the Settings tab, copy the **App key**, and click **Show** next to **App secret** to copy it."
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Redirect URI(s) registered in the console",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "You'll need to register the exact redirect URI(s) your app may use in the Developer Console for your application."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Selected OAuth scopes matching needed functionality",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 4,
+        "quote": "On the **Permissions** tab, enable the following scopes under **Individual Scopes**, and click **Submit**."
+      },
+      "ev": "unofficial",
+      "ev_match": "partial"
+    },
+    {
+      "item": "Production review approval for public launch",
+      "when": "Production",
+      "cite": {
+        "s": 2,
+        "quote": "Your app will undergo a production readiness review by Dropbox and will either be approved or denied."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "App not approved for production, limiting usage to developer only.",
+      "fix": "Submit the app for production review via the **Apply for production** button and address any feedback.",
+      "cite": {
+        "s": 2,
+        "quote": "If your app is denied, feedback will be provided so that you can correct any issues and resubmit for production review."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Missing required redirect URI registration causes OAuth failures.",
+      "fix": "Add the exact redirect URI(s) in the OAuth 2 section of the Dropbox App Console.",
+      "cite": {
+        "s": 1,
+        "quote": "You'll need to register the exact redirect URI(s) your app may use in the Developer Console for your application."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Using team scopes without being a team admin disables token generation.",
+      "fix": "Ensure a team admin creates the app or enable token generation after admin consent.",
+      "cite": {
+        "s": 1,
+        "quote": "If your app uses team scopes and you are not a team admin, **Generate access token** is disabled."
+      },
+      "ev": "sourced",
+      "ev_why": "Model cited source 3; quote found on source 1 (citation corrected)",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact approval wait time for production review (not specified in sources).",
+    "Whether a privacy policy URL is required for production (not mentioned).",
+    "Pricing or quota limits for Dropbox API usage."
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 11,
+    "unofficial": 6,
+    "unverified": 1
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Publish app to all users",
+      "why": "Quote is real but does not mention this claim"
+    }
+  ],
+  "confirmed": 11,
+  "confirmed_scopes": [
+    "files.metadata.read",
+    "files.content.read",
+    "files.content.write"
+  ],
+  "guardrails": {
+    "exact_name": "Dropbox",
+    "official_domain": "dropboxapi.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "client_id",
+        "value": "YOUR_DROPBOX_APP_KEY"
+      },
+      {
+        "field": "client_secret",
+        "value": "YOUR_DROPBOX_APP_SECRET"
+      },
+      {
+        "field": "redirect_uri",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "scopes",
+        "value": "files.metadata.read files.content.read files.content.write"
+      }
+    ],
+    "scope_justification": "The AI agent needs to read file metadata to identify relevant documents, read file content to analyze and generate insights, and write file content to save updated or new files created by the agent. These scopes collectively enable the agent to perform its core functionality while respecting the principle of least privilege.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how user data is accessed and stored",
+      "Describe the purpose of data collection and how it is used by the AI agent",
+      "Outline data retention periods and deletion procedures",
+      "Detail security measures protecting user data during transit and at rest",
+      "Provide opt‑out options and user control over data sharing"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://dropboxapi.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T20:59:57.146Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://api.dropboxapi.com/oauth2/token",
+      "ok": true,
+      "at": "2026-12-23T20:59:57.215Z",
+      "result": "HTTP 400: OAuth error \"invalid_client: Invalid client_id or cli\" (endpoint is live)"
+    },
+    {
+      "what": "Skipped authorize URL",
+      "url": "https://www.dropbox.com/oauth2/authorize",
+      "ok": null,
+      "at": "2026-12-23T20:59:56.598Z",
+      "result": "Not on the provider's official domain, so it was not called"
+    },
+    {
+      "what": "Skipped console URL",
+      "url": "https://www.dropbox.com/developers/console/apps",
+      "ok": null,
+      "at": "2026-12-23T20:59:56.598Z",
+      "result": "Not on the provider's official domain, so it was not called"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth.md",
+      "title": "https://docs.dropboxapi.com/dropbox-api/docs/oauth.md",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/tutorial/app-console",
+      "title": "Developer Console | Dropbox API Documentation",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://fast.io/resources/dropbox-api-oauth",
+      "title": "Dropbox API OAuth: Scopes, Refresh Tokens, and Governance | Fastio",
+      "official": false
+    },
+    {
+      "id": 4,
+      "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/dropbox",
+      "title": "Dropbox integration",
+      "official": false
+    }
+  ]
+}

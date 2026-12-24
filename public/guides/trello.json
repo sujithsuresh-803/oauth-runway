@@ -1,0 +1,348 @@
+{
+  "slug": "trello",
+  "app": "Trello",
+  "website": "atlassian.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T20:56:24.917Z",
+  "duration_s": 6,
+  "found": true,
+  "found_reason": "Sources 1-5 are official Atlassian developer pages describing Trello OAuth 2.0 client configuration and usage",
+  "summary": "Easy. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (read:board:trello).",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 1,
+      "quote": "You must set the callback URLs your OAuth 2.0 client uses for authorization."
+    },
+    "ev": "unverified",
+    "ev_why": "Quote is real but does not mention this claim",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "console_url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-client-configuration",
+    "cite": {
+      "s": 1,
+      "quote": "You must set the callback URLs your OAuth 2.0 client uses for authorization."
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read board data",
+      "scopes": [
+        "read:board:trello"
+      ],
+      "tier": "basic",
+      "effect": "Allows read‑only access to board resources without extra review",
+      "cite": {
+        "s": 4,
+        "quote": "\"read:board:trello\""
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Write board data",
+      "scopes": [
+        "write:board:trello"
+      ],
+      "tier": "basic",
+      "effect": "Allows write access; still self‑serve",
+      "cite": {
+        "s": 5,
+        "quote": "\"write:board:trello\""
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Refresh tokens for long‑term access",
+      "scopes": [
+        "offline_access"
+      ],
+      "tier": "basic",
+      "effect": "Requires inclusion of offline_access to receive refresh token",
+      "cite": {
+        "s": 1,
+        "quote": "The special scope `offline_access` does not appear in the client configuration, but must be passed in"
+      },
+      "ev": "sourced",
+      "ev_match": "exact",
+      "tier_note": "Model said \"sensitive\", but its quote does not mention review or access limits; shown as basic."
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Works for your own testing accounts and any users you add as test users; no review needed",
+      "steps": [
+        {
+          "title": "Create OAuth client in Atlassian developer console",
+          "detail": "Log in to developer.atlassian.com, create a new Trello OAuth 2.0 client, choose Public or Confidential, and set a callback URL under your domain.",
+          "owner": "you",
+          "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-client-configuration",
+          "cite": {
+            "s": 1,
+            "quote": "You must set the callback URLs your OAuth 2.0 client uses for authorization."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Define required scopes",
+          "detail": "Add scopes such as read:board:trello, write:board:trello, and include offline_access if you need refresh tokens.",
+          "owner": "you",
+          "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage",
+          "cite": {
+            "s": 4,
+            "quote": "\"read:member:trello read:board:trello offline_access\""
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Exchange authorization code for access and refresh tokens",
+          "detail": "POST to the token endpoint (not explicitly listed) with code, client_id, client_secret (if Confidential), code_verifier, and grant_type=authorization_code.",
+          "owner": "agent",
+          "cite": {
+            "s": 4,
+            "quote": "Again, here is how the endpoint the example app uses to refresh tokens"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Monitor token usage and handle refresh",
+          "detail": "Use the OAuth 2.0 API client (Power‑Ups) or your own backend to refresh tokens before expiry.",
+          "owner": "agent",
+          "url": "https://developer.atlassian.com/cloud/trello/power-ups/oauth-2-api-client",
+          "cite": {
+            "s": 5,
+            "quote": "`client.authorize()` kicks off the authorization flow"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Launch to users",
+          "detail": "Provide the authorization link or embed the Power‑Up; users will consent and your app will receive tokens.",
+          "owner": "you",
+          "cite": {
+            "s": 5,
+            "quote": "The user must click \"allow\" in the consent screen to proceed."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Callback URL(s) under a domain you control",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "All callback URLs should be pages under a domain you control"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Requested scopes matching configuration (including offline_access if refresh needed)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 4,
+        "quote": "You must pass in `offline_access` to receive a refresh token"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Missing offline_access scope prevents receiving a refresh token",
+      "fix": "Add `offline_access` to the scope list when building the authorization URL",
+      "cite": {
+        "s": 1,
+        "quote": "The special scope `offline_access` ... must be passed in when manually hitting the authorization endpoint"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Using a Public client when a secret is required for backend token exchange",
+      "fix": "Switch to a Confidential client type and store the client secret securely",
+      "cite": {
+        "s": 1,
+        "quote": "Confidential OAuth 2.0 clients ... must pass that secret in when authorizing or refreshing tokens"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact token endpoint URL for exchanging authorization code",
+    "Exact authorization endpoint base URL (only auth.atlassian.com/authorize is mentioned)",
+    "Whether Atlassian requires a formal app review for public Marketplace listing"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 12,
+    "unofficial": 0,
+    "unverified": 6
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Select security type and record client_id (and secret if Confidential)",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Build authorization URL and test flow",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Review and finalize scopes",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Add privacy policy and terms URLs (if required by Atlassian)",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Step",
+      "text": "Submit app for public listing (optional)",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Requirement",
+      "text": "Client ID (and secret for Confidential clients)",
+      "why": "Quote not found on any fetched page"
+    }
+  ],
+  "confirmed": 12,
+  "confirmed_scopes": [
+    "read:board:trello",
+    "write:board:trello",
+    "offline_access"
+  ],
+  "guardrails": {
+    "exact_name": "Trello",
+    "official_domain": "atlassian.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_TRELLO_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_TRELLO_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes",
+        "value": "read:board:trello write:board:trello offline_access"
+      }
+    ],
+    "scope_justification": "The AI agent needs read access to boards to analyze user workflows and write access to update cards or create new ones based on user instructions. The offline_access scope allows the agent to refresh tokens and continue operating even when the user is not actively connected, ensuring uninterrupted service.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain what Trello data the agent will access and how it will be used",
+      "Describe how long data will be stored and the retention policy",
+      "Detail the security measures protecting stored data (encryption, access controls)",
+      "Provide opt‑out and revocation instructions for users",
+      "State compliance with relevant privacy regulations (e.g., GDPR, CCPA)"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://atlassian.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T20:56:23.690Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-client-configuration",
+      "ok": true,
+      "at": "2026-12-23T20:56:24.287Z",
+      "result": "HTTP 301: redirects to a login page (login needed)"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-client-configuration",
+      "title": "OAuth 2.0 Client Configuration",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-for-existing-apps",
+      "title": "OAuth 2.0 For Existing Apps",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization",
+      "title": "Authorization",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage",
+      "title": "OAuth 2.0 Confidential Client Usage",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://developer.atlassian.com/cloud/trello/power-ups/oauth-2-api-client",
+      "title": "OAuth 2.0 API Client",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://developer.atlassian.com/cloud/trello/changelog",
+      "title": "Trello Developer Changelog",
+      "official": true
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "slug": "notion",
+  "app": "Notion",
+  "website": "https://www.notion.so",
+  "kind": "reviewed",
+  "reviewed_by": "Sujith",
+  "reviewed_on": "2026-12-24",
+  "review_note": "Checked on 24 Dec 2026: the rating and the key claim behind it, against the official pages listed under Sources.",
+  "checked_on": "2026-12-23",
+  "summary": "Easy. Public OAuth connections work in any workspace without a Notion review. Review is only for an optional Marketplace listing.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Public OAuth connections work in any workspace without a Notion review. Review is only for an optional Marketplace listing."
+  },
+  "time": {
+    "hands_on": "15 min",
+    "hands_on_is_estimate": true,
+    "approval_wait": "None (optional Marketplace listing: 5-10 business days)",
+    "notes": "Setup effort is our estimate for filling in the forms; approval wait is what the provider's docs state."
+  },
+  "scope_tiers": [
+    {
+      "need": "Read pages and databases the user shares",
+      "scopes": [
+        "Read content"
+      ],
+      "tier": "basic",
+      "effect": "No review. Notion calls these capabilities, not scopes.",
+      "cite": {
+        "s": 4,
+        "quote": "All connections and personal access tokens have associated capabilities which enforce what they can do and see in a Notion workspace."
+      },
+      "ev": "sourced"
+    },
+    {
+      "need": "Create or edit pages",
+      "scopes": [
+        "Insert content",
+        "Update content"
+      ],
+      "tier": "basic",
+      "effect": "No review. Changing capabilities later makes users re-authenticate.",
+      "cite": {
+        "s": 4,
+        "quote": "will need to re-authenticate with a connection if the capabilities are changed"
+      },
+      "ev": "sourced"
+    },
+    {
+      "need": "Read user emails",
+      "scopes": [
+        "User information with email addresses"
+      ],
+      "tier": "basic",
+      "effect": "No review",
+      "ev": "advice"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "A public connection can be installed in any workspace immediately. The users choose which pages it can see.",
+      "steps": [
+        {
+          "title": "Create a public connection",
+          "owner": "you",
+          "url": "https://www.notion.so/profile/integrations",
+          "detail": "In the developer portal: name it, choose OAuth, add your redirect URI, set Installable in to Any workspace. Installation scope cannot be changed later.",
+          "cite": {
+            "s": 2,
+            "quote": "A public integration is an OAuth integration that users can install in any Notion workspace."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Pick capabilities",
+          "owner": "you",
+          "detail": "Tick only the content, comment and user-info capabilities your agent needs.",
+          "ev": "advice"
+        },
+        {
+          "title": "Copy client ID and secret from the Configuration tab",
+          "owner": "you",
+          "detail": "Paste them into Composio's auth config.",
+          "ev": "advice"
+        },
+        {
+          "title": "Prepare the authorize URL",
+          "owner": "agent",
+          "url": "https://api.notion.com/v1/oauth/authorize",
+          "detail": "Authorize at https://api.notion.com/v1/oauth/authorize with owner=user; exchange the code at https://api.notion.com/v1/oauth/token using HTTP Basic auth.",
+          "ev": "tested",
+          "ev_why": "The live probe of this endpoint passed (see Live tests)."
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Nothing extra to go live",
+          "owner": "agent",
+          "detail": "Any workspace can install the connection now.",
+          "cite": {
+            "s": 1,
+            "quote": "Marketplace submission or review is not required."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Optional: submit a Marketplace listing",
+          "owner": "provider",
+          "wait": "5-10 business days",
+          "detail": "Only if you want to be listed. Requires a Notion security review.",
+          "cite": {
+            "s": 3,
+            "quote": "expect to hear back from our team within 5-10 business days via email."
+          },
+          "ev": "sourced"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Redirect URI registered on the connection",
+      "when": "Testing & Production",
+      "ev": "advice"
+    },
+    {
+      "item": "Installation scope set to Any workspace (cannot be changed after creation)",
+      "when": "Testing & Production",
+      "ev": "advice"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "The agent cannot see a page",
+      "fix": "Users must share pages with the connection in the Notion page picker. Access is per page, not the whole workspace.",
+      "ev": "advice"
+    },
+    {
+      "problem": "Created the connection as single-workspace by mistake",
+      "fix": "Create a new connection with Any workspace; the setting cannot be changed later.",
+      "ev": "advice"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "no",
+      "detail": "Creating a public connection is free.",
+      "ev": "advice"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "no",
+      "detail": "Authorization works as soon as client credentials and the redirect URI are set.",
+      "cite": {
+        "s": 1,
+        "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "yes",
+      "detail": "Workspace admins can control which connections are installed. Asking for fewer capabilities helps.",
+      "cite": {
+        "s": 4,
+        "quote": "The fewer capabilities you request, the more likely a workspace admin will be able to install your connection."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "not stated",
+      "detail": "The docs describe refreshing (each refresh returns a new refresh token) but do not state a lifetime. Store and rotate the refresh token.",
+      "cite": {
+        "s": 1,
+        "quote": "Refreshing an access token will generate a new access token and a new refresh token."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "no",
+      "detail": "Only for an optional Marketplace listing, which needs a Notion security review.",
+      "cite": {
+        "s": 2,
+        "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace"
+      },
+      "ev": "sourced"
+    }
+  ],
+  "uncertain": [
+    "The pages read do not list which public-connection fields (website, privacy policy, support email) are mandatory."
+  ],
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs. Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Redirect / callback URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes that need no review",
+        "value": "Read content Insert content Update content User information with email addresses"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://notion.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T12:20:24.464Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://api.notion.com/v1/oauth/authorize",
+      "ok": true,
+      "result": "HTTP 302: redirects to app.notion.com (endpoint is live)",
+      "at": "2026-12-23T12:20:24.604Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://api.notion.com/v1/oauth/token",
+      "ok": true,
+      "at": "2026-12-23T12:20:24.590Z",
+      "result": "HTTP 401: OAuth error \"invalid_client\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page loads (not a test of registration)",
+      "url": "https://www.notion.so/profile/integrations",
+      "ok": true,
+      "at": "2026-12-23T12:20:24.367Z",
+      "result": "HTTP 307: redirects to app.notion.com (login needed)"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.notion.com/docs/authorization",
+      "title": "Authorization",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 2,
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "title": "Public integrations overview",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 3,
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "title": "Marketplace listing",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 4,
+      "url": "https://developers.notion.com/reference/capabilities",
+      "title": "Capabilities",
+      "official": true,
+      "fetched": true
+    }
+  ],
+  "evidence_counts": {
+    "sourced": 9,
+    "advice": 8,
+    "tested": 1
+  },
+  "quote_check": {
+    "cited": 9,
+    "found": 9
+  },
+  "agent_draft": {
+    "level": "hard",
+    "approval_wait": "Not stated in docs",
+    "removed": 2,
+    "confirmed": 11,
+    "sources": 6,
+    "generated_at": "2026-12-23T12:15:55.707Z"
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "slug": "mailchimp",
+  "app": "Mailchimp",
+  "website": "mailchimp.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T21:03:50.571Z",
+  "duration_s": 26,
+  "found": true,
+  "found_reason": "Sources 1-5 describe setting up an OAuth app for Mailchimp",
+  "summary": "Easy. Approval wait: None. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Computed from confirmed facts: confirmed steps are all self-serve and no confirmed quote mentions a review.",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "None",
+    "notes": "",
+    "cite": {
+      "s": 1,
+      "quote": "Navigate to the **Registered Apps page** in your Mailchimp account"
+    },
+    "ev": "sourced",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://login.mailchimp.com/oauth2/authorize",
+    "token_url": "https://login.mailchimp.com/oauth2/token",
+    "console_url": "https://us1.admin.mailchimp.com/account/oauth2/",
+    "cite": {
+      "s": 1,
+      "quote": "`https://login.mailchimp.com/oauth2/authorize?...` and `https://login.mailchimp.com/oauth2/token`"
+    }
+  },
+  "scope_tiers": [],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Can test with your own Mailchimp account and localhost redirect URI",
+      "steps": [
+        {
+          "title": "Create a new OAuth app",
+          "detail": "Click to add a new app, provide a name, and set the Redirect URI (e.g., http://127.0.0.1:3000/callback)",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "A **redirect URI** for your application, the URL Mailchimp sends users back to after they authorize your application"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Record Client ID and Secret",
+          "detail": "After saving, note the client_id and client_secret; store them in environment variables",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "store your client id and secret in environment variables for security"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Implement Authorization Redirect",
+          "detail": "Redirect users to https://login.mailchimp.com/oauth2/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "Redirect the user to `https://login.mailchimp.com/oauth2/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI`"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Exchange code for access token",
+          "detail": "POST the received code to https://login.mailchimp.com/oauth2/token and store the returned access_token",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "Exchange the returned `code` with a POST to `https://login.mailchimp.com/oauth2/token`"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Update Redirect URI for production domain",
+          "detail": "Edit the registered app to set the live HTTPS redirect URI",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "A **redirect URI** for your application, the URL Mailchimp sends users back to after they authorize your application"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Test end‑to‑end with a real Mailchimp user",
+          "detail": "Have a non‑admin user authorize the app and verify you receive a valid access token",
+          "owner": "you",
+          "cite": {
+            "s": 3,
+            "quote": "When a user indicates that they allow you to authenticate... Mailchimp will then redirect the user back to your server with a query string parameter named `code`"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Mailchimp account",
+      "when": "Testing|Production",
+      "cite": {
+        "s": 1,
+        "quote": "* A Mailchimp account"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Redirect URI (must be reachable by user’s browser)",
+      "when": "Testing|Production",
+      "cite": {
+        "s": 1,
+        "quote": "* A **redirect URI** for your application, the URL Mailchimp sends users back to after they authorize your application"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Client ID and Client Secret from Registered Apps",
+      "when": "Testing|Production",
+      "cite": {
+        "s": 1,
+        "quote": "store your client id and secret in environment variables"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Missing or unreachable Redirect URI",
+      "fix": "Provide a valid HTTPS URL (or localhost for dev) that Mailchimp can redirect to",
+      "cite": {
+        "s": 1,
+        "quote": "It must be reachable by the user’s browser, but for local development `http://127.0.0.1:3000/...` is fine"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "No Mailchimp account to create the app",
+      "fix": "Sign up for a Mailchimp account before starting the OAuth app registration",
+      "cite": {
+        "s": 1,
+        "quote": "* A Mailchimp account"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact list of OAuth scopes required for specific Marketing API endpoints",
+    "Whether any additional compliance (e.g., GDPR) documentation is needed for public distribution"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 11,
+    "unofficial": 0,
+    "unverified": 3
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Log into Mailchimp and open Registered Apps",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Ensure privacy policy URL is available (if required by your app store)",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Step",
+      "text": "Deploy code handling the OAuth flow to production",
+      "why": "Quote not found on any fetched page"
+    }
+  ],
+  "confirmed": 11,
+  "confirmed_scopes": [],
+  "guardrails": {
+    "exact_name": "Mailchimp",
+    "official_domain": "mailchimp.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      }
+    ],
+    "scope_justification": "Mailchimp’s OAuth flow does not expose any specific scopes for this integration. The application will request the default access granted by the user, which allows the AI agent to read and manage the user’s Mailchimp data as needed for its functionality.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how the AI agent accesses and uses Mailchimp data",
+      "Describe data retention periods and deletion options",
+      "Detail user consent for data usage",
+      "Outline security measures for protecting stored credentials and data"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://mailchimp.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T21:03:50.042Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://login.mailchimp.com/oauth2/authorize",
+      "ok": false,
+      "result": "HTTP 404: unexpected (endpoint may be wrong or blocked)",
+      "at": "2026-12-23T21:03:49.506Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://login.mailchimp.com/oauth2/token",
+      "ok": true,
+      "at": "2026-12-23T21:03:49.545Z",
+      "result": "HTTP 400: OAuth error \"invalid_client\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://us1.admin.mailchimp.com/account/oauth2/",
+      "ok": true,
+      "at": "2026-12-23T21:03:49.368Z",
+      "result": "HTTP 302: redirects to login.mailchimp.com (login needed)"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://mailchimp.com/developer/marketing/docs/integrations",
+      "title": "Set up an OAuth app | Mailchimp | Developer",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+      "title": "Set up an OAuth app | Mailchimp | Developer",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://mailchimp.com/developer/guides/access-user-data-with-oauth-2",
+      "title": "Access Data on Behalf of Other Users with OAuth 2 Guide | Mailchimp Developer",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://mailchimp.com/help/request-a-testimonial",
+      "title": "Request a Review from Your Client | Mailchimp",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://developer.mailchimp.com/documentation/mailchimp/guides/how-to-use-oauth2",
+      "title": "Set up an OAuth app | Mailchimp | Developer",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://mailchimp.com/help/about-authorized-applications",
+      "title": "About Authorized Applications | Mailchimp",
+      "official": true
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "slug": "slack",
+  "app": "Slack",
+  "website": "https://slack.com",
+  "kind": "reviewed",
+  "reviewed_by": "Sujith",
+  "reviewed_on": "2026-12-24",
+  "review_note": "Checked on 24 Dec 2026: the rating and the key claim behind it, against the official pages listed under Sources.",
+  "checked_on": "2026-12-23",
+  "summary": "Medium. Any workspace can install an unlisted app with no review, but since May 2025 unlisted apps get 1 request per minute on message history. Lifting that needs Marketplace approval: 10 active installs and up to 10 weeks of review.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Any workspace can install an unlisted app with no review, but since May 2025 unlisted apps get 1 request per minute on message history. Lifting that needs Marketplace approval: 10 active installs and up to 10 weeks of review."
+  },
+  "time": {
+    "hands_on": "20-30 min",
+    "hands_on_is_estimate": true,
+    "approval_wait": "None to install; Marketplace review up to 10 business days + up to 10 weeks",
+    "notes": "Setup effort is our estimate for filling in the forms; approval wait is what the provider's docs state."
+  },
+  "scope_tiers": [
+    {
+      "need": "Post messages as a bot",
+      "scopes": [
+        "chat:write"
+      ],
+      "tier": "basic",
+      "effect": "No review",
+      "ev": "advice"
+    },
+    {
+      "need": "Read channel history",
+      "scopes": [
+        "channels:history"
+      ],
+      "tier": "sensitive",
+      "effect": "Works, but unlisted apps created after 29 May 2025 are limited to 1 request/minute and 15 messages per call",
+      "cite": {
+        "s": 4,
+        "quote": "Tier 1 instead of Tier 3, allowing 1 request per minute."
+      },
+      "ev": "sourced"
+    },
+    {
+      "need": "Act as the user",
+      "scopes": [
+        "user_scope=..."
+      ],
+      "tier": "basic",
+      "effect": "Requested separately from bot scopes",
+      "cite": {
+        "s": 1,
+        "quote": "Bot scopes should be added as ... and user scopes should be added as"
+      },
+      "ev": "sourced"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "A new app lives in one workspace until you activate public distribution.",
+      "steps": [
+        {
+          "title": "Create the app",
+          "owner": "you",
+          "url": "https://api.slack.com/apps",
+          "detail": "Create an app from scratch in your own workspace.",
+          "cite": {
+            "s": 2,
+            "quote": "When you create a Slack app, it resides in one workspace."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Add scopes and the HTTPS redirect URL",
+          "owner": "you",
+          "detail": "OAuth & Permissions: add bot (and user) scopes and your Composio redirect URI.",
+          "cite": {
+            "s": 1,
+            "quote": "The `redirect_uri` must use HTTPS."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Activate public distribution",
+          "owner": "you",
+          "detail": "Manage Distribution > Share Your App with Other Workspaces > complete the checklist > Activate Public Distribution.",
+          "ev": "advice"
+        },
+        {
+          "title": "Prepare the authorize URL",
+          "owner": "agent",
+          "url": "https://slack.com/oauth/v2/authorize",
+          "detail": "Authorize at https://slack.com/oauth/v2/authorize; exchange the code with oauth.v2.access within ten minutes.",
+          "ev": "tested",
+          "ev_why": "The live probe of this endpoint passed (see Live tests)."
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Get 10 active workspaces",
+          "owner": "you",
+          "detail": "Required before Marketplace submission.",
+          "cite": {
+            "s": 3,
+            "quote": "Your app has been installed on 10 or more active workspaces"
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Submit to the Slack Marketplace",
+          "owner": "you",
+          "detail": "Needs a privacy policy, public landing page, support contact and a demo video.",
+          "ev": "advice"
+        },
+        {
+          "title": "Preliminary review",
+          "owner": "provider",
+          "wait": "up to 10 business days",
+          "cite": {
+            "s": 3,
+            "quote": "Currently, the preliminary part of the review takes up to 10 business days to receive feedback"
+          },
+          "detail": "",
+          "ev": "sourced"
+        },
+        {
+          "title": "Functional review",
+          "owner": "provider",
+          "wait": "up to 10 weeks",
+          "cite": {
+            "s": 3,
+            "quote": "takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes"
+          },
+          "detail": "Once approved, the app keeps full rate limits.",
+          "ev": "sourced"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "HTTPS for redirect and request URLs",
+      "when": "Production",
+      "ev": "advice"
+    },
+    {
+      "item": "Privacy policy, public landing page, support (response within 2 business days)",
+      "when": "Production",
+      "ev": "advice"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Agent reads only 15 messages and hits rate limits",
+      "fix": "This is the 2025 limit for unlisted apps. Get Marketplace approval, or design around it (events API instead of history polling).",
+      "cite": {
+        "s": 4,
+        "quote": "These limits apply to apps created after May 29, 2025, and to new installs of older apps after that date."
+      },
+      "ev": "sourced"
+    },
+    {
+      "problem": "Users cannot install",
+      "fix": "Their workspace requires admin approval for apps; ask the user to request it from their admin.",
+      "cite": {
+        "s": 2,
+        "quote": "Workspaces can also enable admin approval requirements so that users can't directly install apps"
+      },
+      "ev": "sourced"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "no",
+      "detail": "Creating and distributing a Slack app is free.",
+      "ev": "advice"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "yes",
+      "detail": "Unlisted apps created after 29 May 2025 get 1 request per minute on message history until they are approved for the Marketplace.",
+      "cite": {
+        "s": 4,
+        "quote": "These limits apply to apps created after May 29, 2025, and to new installs of older apps after that date."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "yes",
+      "detail": "Workspace admins can require approval before members install apps.",
+      "ev": "advice"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "no",
+      "detail": "Tokens do not expire unless you turn on token rotation.",
+      "cite": {
+        "s": 1,
+        "quote": "OAuth tokens do not expire."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "yes",
+      "detail": "Only for the Marketplace: listing details, a reason for each scope, and a way for Slack to test the app.",
+      "cite": {
+        "s": 3,
+        "quote": "As part of the submission process, you will be asked to review your app listing information, your app’s scopes"
+      },
+      "ev": "sourced"
+    }
+  ],
+  "uncertain": [
+    "The exact items on the public-distribution checklist are not listed on the page read."
+  ],
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs. Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Redirect / callback URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes that need no review",
+        "value": "chat:write user_scope=..."
+      }
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://slack.com/.well-known/openid-configuration",
+      "ok": true,
+      "at": "2026-12-23T12:20:27.146Z",
+      "result": "Found. authorization_endpoint=https://slack.com/openid/connect/authorize"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://slack.com/oauth/v2/authorize",
+      "ok": true,
+      "result": "HTTP 200: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-23T12:20:27.139Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://slack.com/api/oauth.v2.access",
+      "ok": true,
+      "at": "2026-12-23T12:20:27.168Z",
+      "result": "HTTP 200: OAuth error \"invalid_code\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page loads (not a test of registration)",
+      "url": "https://api.slack.com/apps",
+      "ok": true,
+      "at": "2026-12-23T12:20:27.248Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://docs.slack.dev/authentication/installing-with-oauth",
+      "title": "Installing with OAuth",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 2,
+      "url": "https://docs.slack.dev/app-management/distribution",
+      "title": "Distributing your app",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 3,
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+      "title": "Slack Marketplace review guide",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 4,
+      "url": "https://docs.slack.dev/reference/methods/conversations.history",
+      "title": "conversations.history",
+      "official": true,
+      "fetched": true
+    }
+  ],
+  "evidence_counts": {
+    "advice": 7,
+    "sourced": 12,
+    "tested": 1
+  },
+  "quote_check": {
+    "cited": 12,
+    "found": 12
+  },
+  "agent_draft": {
+    "level": "medium",
+    "approval_wait": "Not stated in docs",
+    "removed": 4,
+    "confirmed": 12,
+    "sources": 6,
+    "generated_at": "2026-12-23T12:19:29.333Z"
+  }
+}

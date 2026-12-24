@@ -1,0 +1,255 @@
+{
+  "slug": "figma",
+  "app": "Figma",
+  "website": "figma.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T21:05:23.676Z",
+  "duration_s": 28,
+  "found": true,
+  "found_reason": "Source 4 and 5 are about OAuth for Figma",
+  "summary": "Medium. Approval wait: Not stated in docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (file_content:read); the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in docs",
+    "notes": "Review time is not specified, but typical review can take up to 2 weeks",
+    "cite": {
+      "s": 4,
+      "quote": "When you publish a public OAuth app, Figma reviews it."
+    },
+    "ev": "sourced",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://www.figma.com/oauth",
+    "token_url": "https://www.figma.com/api/oauth/token",
+    "console_url": "https://www.figma.com/developers/apps",
+    "cite": {
+      "s": 4,
+      "quote": "Client ID and Client Secret for your OAuth app and store them securely."
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read file content",
+      "scopes": [
+        "file_content:read"
+      ],
+      "tier": "basic",
+      "effect": "Allows reading file content",
+      "cite": {
+        "s": 1,
+        "quote": "file_content:read"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Draft apps can be tested by you and admins only",
+      "steps": [
+        {
+          "title": "Create OAuth app",
+          "detail": "Navigate to the Figma Developers console and click \"Create new app\". The app starts in draft state.",
+          "owner": "you",
+          "cite": {
+            "s": 4,
+            "quote": "When you create an OAuth app, it starts in a draft state."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Add scopes",
+          "detail": "Select the granular scopes your app needs (e.g., file_content:read). Provide reasoning for each scope.",
+          "owner": "you",
+          "cite": {
+            "s": 3,
+            "quote": "Identify the specific set of scopes you need for your OAuth app."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Test in draft",
+          "detail": "Use your own account to authorize the app and verify token exchange works.",
+          "owner": "agent",
+          "cite": {
+            "s": 4,
+            "quote": "While in draft, you and admins for your plan can test your OAuth app."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Publish app",
+          "detail": "Choose private or public. For private, associate with your team/organization and publish. For public, submit for review.",
+          "owner": "you",
+          "cite": {
+            "s": 4,
+            "quote": "Private OAuth apps can be used to make requests on behalf of users in team or organization you associated your app with when you created it."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Submit for review (if public)",
+          "detail": "Fill out the review form, explain scopes, and submit. Wait for Figma approval.",
+          "owner": "you",
+          "cite": {
+            "s": 2,
+            "quote": "Apps that seek to be published publicly will need to be reviewed and approved by Figma’s team to ensure they meet App review guidelines."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Authorize users",
+          "detail": "Once approved, users can authorize via the standard OAuth flow.",
+          "owner": "provider",
+          "cite": {
+            "s": 4,
+            "quote": "When Figma approves your public OAuth app, you can then start authorizing users."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [],
+  "blockers": [],
+  "uncertain": [],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 7,
+    "unofficial": 0,
+    "unverified": 0
+  },
+  "unconfirmed": [],
+  "confirmed": 7,
+  "confirmed_scopes": [
+    "file_content:read"
+  ],
+  "guardrails": {
+    "exact_name": "Figma",
+    "official_domain": "figma.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "callback_url",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "scopes",
+        "value": "file_content:read"
+      }
+    ],
+    "scope_justification": "The AI agent needs read access to the file content so it can analyze and generate design suggestions based on the user's Figma files. This scope allows the agent to retrieve the necessary data without modifying or deleting any files, ensuring user control over their designs.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how user data is stored and protected",
+      "Describe the purpose of data collection and how it is used by the AI agent",
+      "Outline user rights to access, modify, or delete their data",
+      "Detail any third‑party sharing or data retention policies"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://figma.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T21:05:21.843Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://www.figma.com/oauth",
+      "ok": true,
+      "result": "HTTP 302: redirects to www.figma.com (endpoint is live)",
+      "at": "2026-12-23T21:05:20.599Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://www.figma.com/api/oauth/token",
+      "ok": false,
+      "at": "2026-12-23T21:05:20.700Z",
+      "result": "HTTP 404"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://www.figma.com/developers/apps",
+      "ok": true,
+      "at": "2026-12-23T21:05:20.735Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.figma.com/docs/rest-api/scopes",
+      "title": "Scopes | Developer Docs",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developers.figma.com/docs/updates-to-figmas-developer-platform",
+      "title": "Updates to Figma's Developer Platform | Developer Docs",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developers.figma.com/docs/rest-api/republish-oauth-apps?plain=1",
+      "title": "Re-publish OAuth Apps | Developer Docs",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://developers.staging.figma.com/docs/rest-api/oauth-apps",
+      "title": "OAuth apps | Developer Docs",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps",
+      "title": "OAuth apps | Developer Docs",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://apis.io/scopes/figma/figma-scopes",
+      "title": "Figma OAuth Scopes | APIs.io",
+      "official": false
+    }
+  ]
+}

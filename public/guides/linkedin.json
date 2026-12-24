@@ -1,0 +1,391 @@
+{
+  "slug": "linkedin",
+  "app": "LinkedIn",
+  "website": "linkedin.com",
+  "kind": "auto",
+  "generated_at": "2026-12-24T09:33:50.766Z",
+  "duration_s": 7,
+  "found": true,
+  "found_reason": "Source 1 and Source 4 describe LinkedIn OAuth 2.0 setup for the LinkedIn app",
+  "summary": "Medium. Approval wait: 1-2 minutes for Development tier automatic approval. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (liteprofile, emailaddress); the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "1-2 minutes for Development tier automatic approval",
+    "notes": "Production product approvals may take longer, not specified in sources",
+    "cite": {
+      "s": 5,
+      "quote": "Automatic approval - Refresh page after 1-2 minutes to see status change"
+    },
+    "ev": "sourced",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://www.linkedin.com/oauth/v2/authorization",
+    "token_url": "https://www.linkedin.com/uas/oauth2/accessToken",
+    "console_url": "https://www.linkedin.com/secure/developer",
+    "cite": {
+      "s": 1,
+      "quote": "POST https://www.linkedin.com/uas/oauth2/accessToken"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read basic profile and email",
+      "scopes": [
+        "liteprofile",
+        "emailaddress"
+      ],
+      "tier": "basic",
+      "effect": "No special review needed for these scopes",
+      "cite": {
+        "s": 4,
+        "quote": "GET https://www.linkedin.com/oauth/v2/authorization?...&scope=liteprofile%20emailaddress%20w_member_social"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Post shares on behalf of member",
+      "scopes": [
+        "w_member_social"
+      ],
+      "tier": "basic",
+      "effect": "May require product approval (e.g., Marketing Developer Platform)",
+      "cite": {
+        "s": 4,
+        "quote": "GET https://www.linkedin.com/oauth/v2/authorization?...&scope=liteprofile%20emailaddress%20w_member_social"
+      },
+      "ev": "sourced",
+      "ev_match": "exact",
+      "tier_note": "Model said \"sensitive\", but its quote does not mention review or access limits; shown as basic."
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Can test with own LinkedIn account and Development tier without review",
+      "steps": [
+        {
+          "title": "Configure redirect URI",
+          "detail": "Add a valid OAuth 2.0 redirect URL in the app settings that matches the one used in requests.",
+          "owner": "you",
+          "url": "https://www.linkedin.com/secure/developer",
+          "cite": {
+            "s": 1,
+            "quote": "确保应用的“OAuth 2.0 重定向网址”字段包含一个有效的回调网址"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Select required scopes",
+          "detail": "In the Products tab, enable needed scopes (e.g., r_liteprofile, r_emailaddress, w_member_social).",
+          "owner": "you",
+          "url": "https://www.linkedin.com/developers/apps",
+          "cite": {
+            "s": 4,
+            "quote": "The scopes available to your app depend on which Products or Partner Programs your app has access to."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Verify automatic approval",
+          "detail": "Refresh the app page; Development tier should be approved within 1‑2 minutes.",
+          "owner": "provider",
+          "url": "https://www.linkedin.com/secure/developer",
+          "wait": "1-2 minutes",
+          "cite": {
+            "s": 5,
+            "quote": "Automatic approval - Refresh page after 1-2 minutes to see status change"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Request additional Products",
+          "detail": "Apply for any required LinkedIn Products (e.g., Marketing Developer Platform) to unlock extra scopes.",
+          "owner": "you",
+          "url": "https://www.linkedin.com/developers/apps",
+          "cite": {
+            "s": 4,
+            "quote": "You can apply for new Products under the Products tab. If approved, your app will have access to new scopes."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Submit app for verification (if needed)",
+          "detail": "If using sensitive scopes or associating with LinkedIn Pages, a Page super admin must approve the app.",
+          "owner": "provider",
+          "url": "https://www.linkedin.com/help/sales-navigator/answer/a1669245",
+          "cite": {
+            "s": 2,
+            "quote": "Page super admins can approve or deny an app verification request from a developer"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "OAuth 2.0 redirect URI registered in app",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "确保应用的“OAuth 2.0 重定向网址”字段包含一个有效的回调网址"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Missing required Product approval for sensitive scopes",
+      "fix": "Apply for the needed Product in the LinkedIn Developer Portal and wait for approval.",
+      "cite": {
+        "s": 4,
+        "quote": "You can apply for new Products under the Products tab. If approved, your app will have access to new scopes."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "not stated",
+      "detail": "Sources do not mention any fees for creating or using the LinkedIn OAuth app."
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "yes",
+      "detail": "Development tier is auto‑approved and can be tested with your own account without review.",
+      "cite": {
+        "s": 5,
+        "quote": "Development tier is provisioned automatically. No review required!"
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "yes",
+      "detail": "A Page super admin must approve app verification requests for LinkedIn Page associations.",
+      "cite": {
+        "s": 2,
+        "quote": "Page super admins can approve or deny an app verification request from a developer"
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Access tokens can be refreshed; default lifespan is up to 60 days.",
+      "cite": {
+        "s": 3,
+        "quote": "Is it possible to request an OAuth 2.0 access token that lasts longer than 60 days?"
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "yes",
+      "detail": "Prepare privacy policy URL, request required Products, and possibly obtain Page admin approval before production.",
+      "cite": {
+        "s": 4,
+        "quote": "You can apply for new Products under the Products tab. If approved, your app will have access to new scopes."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "uncertain": [
+    "Exact cost or pricing tiers for premium LinkedIn products",
+    "Exact time for production product approval beyond the automatic Development tier",
+    "Whether a separate security assessment is required for high‑sensitivity scopes"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 9,
+    "unofficial": 0,
+    "unverified": 7
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Create a LinkedIn developer app",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Test the OAuth flow",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Add required legal URLs",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Step",
+      "text": "Go live",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Requirement",
+      "text": "Client ID and Client Secret",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Requirement",
+      "text": "Privacy Policy URL",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Blocker",
+      "text": "Redirect URI mismatch",
+      "why": "Quote not found on any fetched page"
+    }
+  ],
+  "confirmed": 9,
+  "confirmed_scopes": [
+    "liteprofile",
+    "emailaddress",
+    "w_member_social"
+  ],
+  "guardrails": {
+    "exact_name": "LinkedIn",
+    "official_domain": "linkedin.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_LINKEDIN_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_LINKEDIN_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes",
+        "value": "r_liteprofile r_emailaddress w_member_social"
+      }
+    ],
+    "scope_justification": "The \"r_liteprofile\" scope allows the AI agent to read basic profile information such as name, headline, and profile picture, which is essential for personalizing interactions. The \"r_emailaddress\" scope provides the user’s primary email address, enabling the agent to contact the user or associate data with a unique identifier. The \"w_member_social\" scope permits the agent to post, comment, and interact on behalf of the user, allowing the AI to perform actions directly within LinkedIn’s social feed.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain what LinkedIn data is collected and how it is used by the AI agent",
+      "Describe how the data is stored, protected, and for how long it is retained",
+      "Clarify that the user can revoke access at any time and that the app will delete their data upon revocation",
+      "State that the data is not shared with third parties without explicit user consent",
+      "Provide contact information for privacy-related inquiries"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://linkedin.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-24T09:33:49.911Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://www.linkedin.com/oauth/v2/authorization",
+      "ok": true,
+      "result": "HTTP 200: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-24T09:33:49.732Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://www.linkedin.com/uas/oauth2/accessToken",
+      "ok": true,
+      "at": "2026-12-24T09:33:49.718Z",
+      "result": "HTTP 401: OAuth error \"invalid_request\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://www.linkedin.com/secure/developer",
+      "ok": true,
+      "at": "2026-12-24T09:33:49.693Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developer.linkedin.com/content/developer/zh-cn/docs/oauth2",
+      "title": "Authenticating with OAuth 2.0 | LinkedIn Developer Network",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://www.linkedin.com/help/sales-navigator/answer/a1669245",
+      "title": "Approve or deny an app verification request for a LinkedIn Page | Sales Navigator Help",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developer.linkedin.com/support/faq",
+      "title": "Frequently Asked Questions | LinkedIn Developer Network",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow?view=li-lts-2025-04",
+      "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://learn.microsoft.com/en-ca/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart",
+      "title": "Quickstart on Development Tier - LinkedIn | Microsoft Learn",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://www.linkedin.com/pulse/integrating-authentication-oauth-20-dhiraj-patra-t8sfc",
+      "title": "Integrating Authentication OAuth 2.0",
+      "official": false
+    }
+  ]
+}

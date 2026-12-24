@@ -1,0 +1,376 @@
+{
+  "slug": "discord",
+  "app": "Discord",
+  "website": "discord.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T20:52:24.879Z",
+  "duration_s": 6,
+  "found": true,
+  "found_reason": "Sources 1, 2, 3, and 4 describe Discord's OAuth2 flow and developer portal",
+  "summary": "Medium. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is sensitive (bot, applications.commands); the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 2,
+      "quote": "The first step in implementing OAuth2 is registering a developer application and retrieving your client ID and client secret"
+    },
+    "ev": "unverified",
+    "ev_why": "Quote is real but does not mention this claim",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://discord.com/oauth2/authorize",
+    "token_url": "https://discord.com/api/oauth2/token",
+    "console_url": "https://discord.com/developers/applications",
+    "cite": {
+      "s": 2,
+      "quote": "| https://discord.com/oauth2/authorize | Base authorization URL |\n| https://discord.com/api/oauth2/token | Token URL |"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read basic user profile and email",
+      "scopes": [
+        "identify",
+        "email"
+      ],
+      "tier": "basic",
+      "effect": "No special approval needed; works for testing and production",
+      "cite": {
+        "s": 1,
+        "quote": "`identify` | Read the user's basic profile (e.g., id, username, avatar)\n`email` | Read the user's email address"
+      },
+      "ev": "sourced",
+      "ev_match": "partial"
+    },
+    {
+      "need": "Access user's guild list or add user to guild",
+      "scopes": [
+        "guilds",
+        "guilds.join"
+      ],
+      "tier": "basic",
+      "effect": "No special approval needed",
+      "cite": {
+        "s": 1,
+        "quote": "`guilds` | List the guilds the user belongs to\n`guilds.join` | Add the user to a guild"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Add a bot to a server or register slash commands",
+      "scopes": [
+        "bot",
+        "applications.commands"
+      ],
+      "tier": "sensitive",
+      "effect": "Requires Discord approval before production use",
+      "cite": {
+        "s": 2,
+        "quote": "Some scopes require approval from Discord to use."
+      },
+      "ev": "sourced",
+      "ev_match": "exact",
+      "tier_note": "Model said \"restricted\", but its quote only mentions approval; shown as sensitive."
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Only basic scopes (identify, email, guilds, guilds.join) work without Discord review; can be used by test users or in your own workspace",
+      "steps": [
+        {
+          "title": "Create Discord developer application",
+          "detail": "Visit the Discord Developer Portal, click **New Application**, give it a name, and create it.",
+          "owner": "you",
+          "url": "https://discord.com/developers/applications",
+          "cite": {
+            "s": 4,
+            "quote": "Visit Discord Developer Portal and sign in with your Discord account. Click the New Application button to create an application"
+          },
+          "ev": "unofficial",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Record client ID and client secret",
+          "detail": "In the OAuth2 page of the application, note the CLIENT ID and click **Reset Secret** to obtain the CLIENT SECRET.",
+          "owner": "you",
+          "url": "https://discord.com/developers/applications",
+          "cite": {
+            "s": 4,
+            "quote": "Take note of the CLIENT ID and CLIENT SECRET fields"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Add redirect URIs",
+          "detail": "Enter one or more valid redirect URIs (e.g., https://myapp.com/callback) in the OAuth2 settings.",
+          "owner": "you",
+          "url": "https://discord.com/developers/applications",
+          "cite": {
+            "s": 4,
+            "quote": "Add the valid redirects (Ex: http://auth.mycompany.io/callback/${connector_id})"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Exchange code for tokens",
+          "detail": "POST to https://discord.com/api/oauth2/token with client_id, client_secret (or PKCE), code, and grant_type=authorization_code.",
+          "owner": "agent",
+          "cite": {
+            "s": 2,
+            "quote": "Token URL https://discord.com/api/oauth2/token"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Submit privileged scopes for approval (if needed)",
+          "detail": "If your app requires `bot` or `applications.commands` scopes, request approval through Discord's developer support or partner program.",
+          "owner": "provider",
+          "cite": {
+            "s": 2,
+            "quote": "Some scopes require approval from Discord to use."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Client ID",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 2,
+        "quote": "After you create your application with Discord, make sure that you have your client_id and client_secret handy."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Client Secret",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 2,
+        "quote": "After you create your application with Discord, make sure that you have your client_id and client_secret handy."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Redirect URI(s)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 4,
+        "quote": "Add the valid redirects (Ex: http://auth.mycompany.io/callback/${connector_id})"
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Using privileged scopes without Discord approval",
+      "fix": "Submit a request for scope approval via Discord support or become a partner before production",
+      "cite": {
+        "s": 2,
+        "quote": "Some scopes require approval from Discord to use."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Mismatched redirect URI",
+      "fix": "Ensure the exact redirect URI used in the OAuth request is listed in the application's OAuth2 settings",
+      "cite": {
+        "s": 4,
+        "quote": "Add the valid redirects (Ex: http://auth.mycompany.io/callback/${connector_id})"
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Missing PKCE for public clients",
+      "fix": "Include an S256 code_challenge and code_verifier when using client_secret_none",
+      "cite": {
+        "s": 2,
+        "quote": "Any application can use none for an authorization code exchange, as long as the request includes an S256 PKCE code_verifier."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact approval wait time for privileged scopes",
+    "Whether a paid tier is required for high-volume usage",
+    "Specific format or length limits for the privacy policy URL",
+    "Docs-derived authorize URL (https://discord.com/oauth2/authorize) differs from the discovery document (https://discord.com/api/oauth2/authorize)."
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 9,
+    "unofficial": 5,
+    "unverified": 5
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Choose scopes and build authorization URL",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Add privacy policy and terms URLs",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Test OAuth flow with production redirect URIs",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Step",
+      "text": "Launch and monitor usage",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Requirement",
+      "text": "Privacy Policy URL",
+      "why": "Quote not found on any fetched page"
+    }
+  ],
+  "confirmed": 9,
+  "confirmed_scopes": [
+    "identify",
+    "email",
+    "guilds",
+    "guilds.join",
+    "bot",
+    "applications.commands"
+  ],
+  "guardrails": {
+    "exact_name": "Discord",
+    "official_domain": "discord.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URI(s)",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      }
+    ],
+    "scope_justification": "The \"identify\" scope allows the AI agent to retrieve the user’s basic profile information, which is necessary to personalize the experience. \"Email\" provides the user’s email address for account verification and communication. \"Guilds\" and \"guilds.join\" let the agent access the user’s server list and join new servers, enabling it to operate within the appropriate communities. The \"bot\" scope is required to add the AI bot to servers, while \"applications.commands\" allows the agent to register slash commands for user interaction.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how user data (profile, email, server list, bot interactions) is stored and protected.",
+      "Describe the purpose of each data type and how it is used by the AI agent.",
+      "Outline user rights to access, modify, or delete their data.",
+      "Detail any third‑party services that may receive user data and the safeguards in place."
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://discord.com/.well-known/openid-configuration",
+      "ok": true,
+      "at": "2026-12-23T20:52:23.363Z",
+      "result": "Found. authorization_endpoint=https://discord.com/api/oauth2/authorize"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://discord.com/oauth2/authorize",
+      "ok": null,
+      "result": "HTTP 200: responds with a page (login or error; not conclusive)",
+      "at": "2026-12-23T20:52:23.765Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://discord.com/api/oauth2/token",
+      "ok": true,
+      "at": "2026-12-23T20:52:23.758Z",
+      "result": "HTTP 400 (endpoint is live)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://discord.com/developers/applications",
+      "ok": true,
+      "at": "2026-12-23T20:52:23.385Z",
+      "result": "HTTP 200: page loads"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://discord.com/api/oauth2/authorize",
+      "ok": true,
+      "result": "HTTP 400: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-23T20:52:24.161Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://docs.discord.com/developers/platform/oauth2-and-permissions.md",
+      "title": "https://docs.discord.com/developers/platform/oauth2-and-permissions.md",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://discord.com/developers/docs/topics/oauth2.md",
+      "title": "https://discord.com/developers/docs/topics/oauth2.md",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://www.mintlify.com/discord/discord-api-docs/developers/platform/oauth2-and-permissions",
+      "title": "OAuth2 and Permissions - Discord Developer Platform",
+      "official": false
+    },
+    {
+      "id": 4,
+      "url": "https://tutorials.logto.io/how-to/build-discord-sign-in-with-expo-react-native-and-logto",
+      "title": "How to build Discord sign-in with Expo (React Native) | Logto docs",
+      "official": false
+    }
+  ]
+}

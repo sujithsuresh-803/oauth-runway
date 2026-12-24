@@ -1,0 +1,284 @@
+{
+  "slug": "linear",
+  "app": "Linear",
+  "website": "https://linear.app",
+  "kind": "reviewed",
+  "reviewed_by": "Sujith",
+  "reviewed_on": "2026-12-24",
+  "review_note": "Checked on 24 Dec 2026: the rating and the key claim behind it, against the official pages listed under Sources.",
+  "checked_on": "2026-12-23",
+  "summary": "Easy. Self-serve OAuth apps; no Linear review is described before other workspaces authorize. Review is only for the integrations directory.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Self-serve OAuth apps; no Linear review is described before other workspaces authorize. Review is only for the integrations directory."
+  },
+  "time": {
+    "hands_on": "10 min",
+    "hands_on_is_estimate": true,
+    "approval_wait": "None",
+    "notes": "Setup effort is our estimate for filling in the forms; approval wait is what the provider's docs state."
+  },
+  "scope_tiers": [
+    {
+      "need": "Read issues, projects and comments",
+      "scopes": [
+        "read"
+      ],
+      "tier": "basic",
+      "effect": "Always included",
+      "ev": "advice"
+    },
+    {
+      "need": "Create issues and comments",
+      "scopes": [
+        "write",
+        "issues:create",
+        "comments:create"
+      ],
+      "tier": "basic",
+      "effect": "No review",
+      "ev": "advice"
+    },
+    {
+      "need": "Admin-level changes",
+      "scopes": [
+        "admin"
+      ],
+      "tier": "basic",
+      "effect": "No review, but Linear advises against it",
+      "cite": {
+        "s": 1,
+        "quote": "Request it only when needed."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Any Linear workspace can authorize your app right away.",
+      "steps": [
+        {
+          "title": "Create a workspace for managing the app",
+          "owner": "you",
+          "detail": "Linear recommends a dedicated workspace because every admin there can see the app.",
+          "cite": {
+            "s": 1,
+            "quote": "It is highly recommended you create a workspace for the purpose of managing the OAuth2 Application"
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Create the OAuth2 application",
+          "owner": "you",
+          "url": "https://linear.app/settings/api/applications/new",
+          "detail": "Settings > API > OAuth applications. Add your redirect callback URL.",
+          "ev": "advice"
+        },
+        {
+          "title": "Decide: act as the user or as the app",
+          "owner": "agent",
+          "detail": "For agents, add actor=app so issues and comments are created as your app, not the person.",
+          "cite": {
+            "s": 2,
+            "quote": "add `actor=app` parameter to your OAuth authorization URL"
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Handle refresh tokens",
+          "owner": "agent",
+          "detail": "Access tokens last 24 hours; each refresh token expires 30 days after issue and is replaced on refresh.",
+          "cite": {
+            "s": 1,
+            "quote": "Each refresh token expires 30 days after issuance."
+          },
+          "ev": "sourced"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Nothing extra to go live",
+          "owner": "agent",
+          "detail": "No review gate for OAuth authorization is described.",
+          "ev": "advice"
+        },
+        {
+          "title": "Optional: apply for the integrations directory",
+          "owner": "provider",
+          "detail": "Submit the form and assets. No review time is stated.",
+          "cite": {
+            "s": 3,
+            "quote": "We'll accept integrations that we think are useful to the community and are built by formal companies."
+          },
+          "ev": "sourced"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Redirect callback URL",
+      "when": "Testing & Production",
+      "ev": "advice"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Integration stopped working after a month idle",
+      "fix": "Refresh tokens expire 30 days after issue; refresh on a schedule and store the new refresh token each time.",
+      "ev": "advice"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "no",
+      "detail": "OAuth applications are free to create.",
+      "ev": "advice"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "no",
+      "detail": "Other workspaces can authorize right away.",
+      "ev": "advice"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "yes",
+      "detail": "In most workspaces only an admin can install integrations.",
+      "cite": {
+        "s": 3,
+        "quote": "For most integrations, you’ll have to be a workspace admin to install them for your workspace."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Access tokens last 24 hours by default; each refresh token expires 30 days after it is issued.",
+      "cite": {
+        "s": 1,
+        "quote": "Each refresh token expires 30 days after issuance."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "no",
+      "detail": "Review is only for a listing in Linear's integrations directory.",
+      "cite": {
+        "s": 3,
+        "quote": "We'll accept integrations that we think are useful to the community and are built by formal companies."
+      },
+      "ev": "sourced",
+      "ev_why": "Quote found on source [3], not the one first cited."
+    }
+  ],
+  "uncertain": [
+    "No review time is stated for the integrations directory."
+  ],
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs. Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Redirect / callback URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes that need no review",
+        "value": "read write issues:create comments:create admin"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://linear.app/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T12:20:25.576Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://linear.app/oauth/authorize",
+      "ok": null,
+      "result": "HTTP 200: responds with a page (login or error; not conclusive)",
+      "at": "2026-12-23T12:20:24.726Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://api.linear.app/oauth/token",
+      "ok": true,
+      "at": "2026-12-23T12:20:25.968Z",
+      "result": "HTTP 400: OAuth error \"invalid_client\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page loads (not a test of registration)",
+      "url": "https://linear.app/settings/api/applications/new",
+      "ok": true,
+      "at": "2026-12-23T12:20:24.710Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://linear.app/developers/oauth-2-0-authentication",
+      "title": "OAuth 2.0 authentication",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 2,
+      "url": "https://linear.app/developers/oauth-actor-authorization",
+      "title": "OAuth actor authorization",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 3,
+      "url": "https://linear.app/developers/integration-directory",
+      "title": "Integration directory",
+      "official": true,
+      "fetched": true
+    }
+  ],
+  "evidence_counts": {
+    "advice": 8,
+    "sourced": 8
+  },
+  "quote_check": {
+    "cited": 8,
+    "found": 8
+  },
+  "agent_draft": {
+    "level": "medium",
+    "approval_wait": "Not stated in official docs",
+    "removed": 1,
+    "confirmed": 10,
+    "sources": 4,
+    "generated_at": "2026-12-23T12:17:04.899Z"
+  }
+}

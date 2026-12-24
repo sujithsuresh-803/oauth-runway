@@ -1,0 +1,281 @@
+{
+  "slug": "x",
+  "app": "X (Twitter)",
+  "website": "https://x.com",
+  "kind": "reviewed",
+  "reviewed_by": "Sujith",
+  "reviewed_on": "2026-12-24",
+  "review_note": "Checked on 24 Dec 2026: the rating and the key claim behind it, against the official pages listed under Sources.",
+  "checked_on": "2026-12-23",
+  "summary": "Medium. No app review is stated, but every API call is paid (pay-per-use credits), and Composio has no managed X app, so you must bring your own.",
+  "difficulty": {
+    "level": "medium",
+    "why": "No app review is stated, but every API call is paid (pay-per-use credits), and Composio has no managed X app, so you must bring your own."
+  },
+  "time": {
+    "hands_on": "20-30 min",
+    "hands_on_is_estimate": true,
+    "approval_wait": "None stated",
+    "notes": "Setup effort is our estimate for filling in the forms; approval wait is what the provider's docs state."
+  },
+  "scope_tiers": [
+    {
+      "need": "Read posts and users",
+      "scopes": [
+        "tweet.read",
+        "users.read"
+      ],
+      "tier": "paid",
+      "effect": "Billed per resource read",
+      "cite": {
+        "s": 2,
+        "quote": "The X API uses pay-per-usage pricing with no subscriptions."
+      },
+      "ev": "sourced"
+    },
+    {
+      "need": "Post",
+      "scopes": [
+        "tweet.write"
+      ],
+      "tier": "paid",
+      "effect": "Billed per post created",
+      "ev": "advice"
+    },
+    {
+      "need": "Stay connected beyond 2 hours",
+      "scopes": [
+        "offline.access"
+      ],
+      "tier": "basic",
+      "effect": "Needed to get a refresh token",
+      "cite": {
+        "s": 1,
+        "quote": "If this scope is not passed, we will not generate a refresh token."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "You need API credits before calls succeed.",
+      "steps": [
+        {
+          "title": "Create an app in the developer console",
+          "owner": "you",
+          "url": "https://console.x.com",
+          "detail": "Create a project and app; buy credits and set a spending limit.",
+          "ev": "advice"
+        },
+        {
+          "title": "Turn on OAuth 2.0 user authentication",
+          "owner": "you",
+          "detail": "App settings: app type (Web App for a confidential client), callback URI with exact match, website URL.",
+          "cite": {
+            "s": 1,
+            "quote": "To enable OAuth 2.0 in your App, you must enable it in your App's authentication settings found in the App settings section of the Developer Console."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Prepare the authorize URL with PKCE",
+          "owner": "agent",
+          "url": "https://x.com/i/oauth2/authorize",
+          "detail": "Authorize at x.com/i/oauth2/authorize with code_challenge; exchange at api.x.com/2/oauth2/token quickly: the code lasts 30 seconds.",
+          "cite": {
+            "s": 1,
+            "quote": "The auth_code has a time limit of 30 seconds"
+          },
+          "ev": "sourced"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Budget for usage",
+          "owner": "you",
+          "detail": "Reads and posts are billed per resource; set spending limits.",
+          "cite": {
+            "s": 2,
+            "quote": "Pay-per-usage plans are capped at 3 million Post reads per monthly billing cycle."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Bring your own app in Composio",
+          "owner": "you",
+          "detail": "Composio has no managed X app; add your client ID and secret to an auth config.",
+          "ev": "advice"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "API credits (pay-per-use)",
+      "when": "Testing & Production",
+      "ev": "advice"
+    },
+    {
+      "item": "Exact-match callback URI",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Your callback URL. You will need to have exact match validation"
+      },
+      "ev": "sourced"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Token exchange fails with invalid_request",
+      "fix": "The code expires in 30 seconds; exchange it immediately and send the same code_verifier.",
+      "ev": "advice"
+    },
+    {
+      "problem": "Connection drops after 2 hours",
+      "fix": "Request offline.access to get a refresh token.",
+      "ev": "advice"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "yes",
+      "detail": "Every API call is paid (pay-per-use credits).",
+      "cite": {
+        "s": 2,
+        "quote": "The X API uses pay-per-usage pricing with no subscriptions."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "no",
+      "detail": "There is no free test mode; you pay from the first call.",
+      "ev": "advice"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "no",
+      "detail": "X accounts are personal; there is no organization admin to approve apps.",
+      "ev": "advice"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Ask for the offline.access scope, or no refresh token is issued.",
+      "cite": {
+        "s": 1,
+        "quote": "If this scope is not passed, we will not generate a refresh token."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "no",
+      "detail": "No app review is stated. You need a developer account and credits.",
+      "ev": "advice"
+    }
+  ],
+  "uncertain": [
+    "Developer-account signup requirements could not be read (the portal requires login).",
+    "No app review process is stated on the pages read."
+  ],
+  "composio": {
+    "managed": false,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs. Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Redirect / callback URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes that need no review",
+        "value": "offline.access"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://x.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T12:20:33.125Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://x.com/i/oauth2/authorize",
+      "ok": null,
+      "result": "HTTP 200: responds with a page (login or error; not conclusive)",
+      "at": "2026-12-23T12:20:32.322Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://api.x.com/2/oauth2/token",
+      "ok": true,
+      "at": "2026-12-23T12:20:32.264Z",
+      "result": "HTTP 400: OAuth error \"invalid_request\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page loads (not a test of registration)",
+      "url": "https://console.x.com",
+      "ok": true,
+      "at": "2026-12-23T12:20:32.985Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code",
+      "title": "OAuth 2.0 Authorization Code Flow with PKCE",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 2,
+      "url": "https://docs.x.com/x-api/getting-started/pricing",
+      "title": "X API pricing",
+      "official": true,
+      "fetched": true
+    }
+  ],
+  "evidence_counts": {
+    "sourced": 8,
+    "advice": 9
+  },
+  "quote_check": {
+    "cited": 8,
+    "found": 8
+  },
+  "agent_draft": {
+    "level": "medium",
+    "approval_wait": "Not stated in official docs",
+    "removed": 6,
+    "confirmed": 10,
+    "sources": 6,
+    "generated_at": "2026-12-23T12:25:22.154Z"
+  }
+}

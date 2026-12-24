@@ -1,0 +1,331 @@
+{
+  "slug": "github",
+  "app": "GitHub",
+  "website": "https://github.com",
+  "kind": "reviewed",
+  "reviewed_by": "Sujith",
+  "reviewed_on": "2026-12-24",
+  "review_note": "Tested end to end on 24 Dec 2026: registered a new OAuth app, added two callback URLs (localhost and production), and completed a real \"Continue with GitHub\" sign-in on a working app (read:user user:email). No GitHub review, no privacy policy asked, about 10 minutes. Gotchas hit: opened New GitHub App instead of New OAuth App, and a typo in the callback URL.",
+  "checked_on": "2026-12-23",
+  "summary": "Easy. Self-serve: no GitHub review before any user can authorize. Organizations can restrict OAuth apps, and then an org owner must approve yours.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Self-serve: no GitHub review before any user can authorize. Organizations can restrict OAuth apps, and then an org owner must approve yours."
+  },
+  "time": {
+    "hands_on": "10-15 min",
+    "hands_on_is_estimate": true,
+    "approval_wait": "None (org owners may need to approve access to their org)",
+    "notes": "Setup effort is our estimate for filling in the forms; approval wait is what the provider's docs state."
+  },
+  "scope_tiers": [
+    {
+      "need": "Read the user's profile",
+      "scopes": [
+        "read:user"
+      ],
+      "tier": "basic",
+      "effect": "No review",
+      "cite": {
+        "s": 4,
+        "quote": "Grants access to read a user's profile data."
+      },
+      "ev": "sourced"
+    },
+    {
+      "need": "Read the user's email addresses",
+      "scopes": [
+        "user:email"
+      ],
+      "tier": "basic",
+      "effect": "No review",
+      "cite": {
+        "s": 4,
+        "quote": "Grants read access to a user's email addresses."
+      },
+      "ev": "sourced"
+    },
+    {
+      "need": "Read and write code, issues and PRs (public and private repos)",
+      "scopes": [
+        "repo"
+      ],
+      "tier": "basic",
+      "effect": "No review, but org owners with restrictions on must approve the app",
+      "cite": {
+        "s": 4,
+        "quote": "Grants full access to public and private repositories including read and write access to code"
+      },
+      "ev": "sourced"
+    },
+    {
+      "need": "Edit GitHub Actions workflow files",
+      "scopes": [
+        "workflow"
+      ],
+      "tier": "basic",
+      "effect": "No review",
+      "cite": {
+        "s": 4,
+        "quote": "Grants the ability to add and update GitHub Actions workflow files."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Works for any GitHub user right away. Members of organizations that restrict OAuth apps cannot grant access to that org's data until an owner approves.",
+      "steps": [
+        {
+          "title": "Register the OAuth app",
+          "owner": "you",
+          "url": "https://github.com/settings/developers",
+          "detail": "Settings > Developer settings > OAuth apps > New OAuth App. Enter application name, homepage URL and the authorization callback URL (your Composio redirect URI).",
+          "cite": {
+            "s": 1,
+            "quote": "A user or organization can own up to 100 OAuth apps."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Copy the client ID and generate a client secret",
+          "owner": "you",
+          "detail": "Store the secret in your secret manager or paste it into Composio's auth config. Treat it like a password.",
+          "ev": "advice"
+        },
+        {
+          "title": "Prepare the authorize URL and scopes",
+          "owner": "agent",
+          "detail": "Authorize at https://github.com/login/oauth/authorize, exchange the code at https://github.com/login/oauth/access_token. Ask only for the scopes your agent needs.",
+          "url": "https://github.com/login/oauth/authorize",
+          "ev": "tested",
+          "ev_why": "The live probe of this endpoint passed (see Live tests)."
+        },
+        {
+          "title": "Plan for expiring tokens",
+          "owner": "agent",
+          "detail": "New apps registered from 5 January 2027 only get expiring user tokens, so store refresh tokens from day one.",
+          "cite": {
+            "s": 1,
+            "quote": "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps on GitHub.com will only support expiring user access tokens."
+          },
+          "ev": "sourced"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Ask org owners to approve your app (if their org restricts OAuth apps)",
+          "owner": "provider",
+          "detail": "The user requests approval during authorization; an org owner approves it in org settings. No GitHub review is involved.",
+          "cite": {
+            "s": 3,
+            "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Consider a GitHub App instead",
+          "owner": "you",
+          "detail": "GitHub recommends GitHub Apps for fine-grained, per-repository access. Composio's managed GitHub integration works either way.",
+          "cite": {
+            "s": 1,
+            "quote": "Consider building a GitHub App instead of an OAuth app."
+          },
+          "ev": "sourced"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Homepage URL and authorization callback URL (up to 10 callback URLs)",
+      "when": "Testing & Production",
+      "ev": "advice"
+    },
+    {
+      "item": "Refresh-token handling (new apps get 8-hour access tokens)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 2,
+        "quote": "The access token expires after eight hours, and the refresh token expires after six months without use."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Users in a new organization cannot grant access to org repos",
+      "fix": "Restrictions are on by default for new orgs. Ask the user to request owner approval, or ask an owner to approve the app.",
+      "cite": {
+        "s": 3,
+        "quote": "When you create a new organization, OAuth app access restrictions are enabled by default."
+      },
+      "ev": "sourced"
+    },
+    {
+      "problem": "You opened New GitHub App instead of New OAuth App",
+      "fix": "Developer settings lists GitHub Apps first and OAuth Apps right below it, and the forms look alike. A GitHub App asks for webhooks and permissions; an OAuth App asks for just a name, homepage and callback URL. Cancel and pick OAuth Apps (unless you want a GitHub App on purpose).",
+      "ev": "advice"
+    },
+    {
+      "problem": "redirect_uri mismatch error",
+      "fix": "The redirect URI must match one of the registered callback URLs exactly. Copy it from your Composio dashboard.",
+      "ev": "advice"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "no",
+      "detail": "OAuth apps are free to create on any GitHub account.",
+      "ev": "advice"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "no",
+      "detail": "Any GitHub user can authorize the app as soon as it is registered.",
+      "ev": "advice"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "yes",
+      "detail": "Organizations that restrict OAuth apps need an owner to approve yours. Restrictions are on by default for new organizations.",
+      "cite": {
+        "s": 3,
+        "quote": "When you create a new organization, OAuth app access restrictions are enabled by default."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Access tokens last 8 hours; refresh tokens expire after 6 months unused. Apps registered from 5 Jan 2027 must use expiring tokens.",
+      "cite": {
+        "s": 2,
+        "quote": "The access token expires after eight hours, and the refresh token expires after six months without use."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "no",
+      "detail": "Only an app name, homepage URL and callback URL. No privacy policy or review.",
+      "ev": "advice"
+    }
+  ],
+  "uncertain": [
+    "The docs do not say whether the client secret can be viewed again after it is generated; assume it cannot and store it immediately."
+  ],
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs. Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Redirect / callback URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes that need no review",
+        "value": "read:user user:email repo workflow"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://github.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T12:20:24.151Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://github.com/login/oauth/authorize",
+      "ok": true,
+      "result": "HTTP 302: redirects to github.com (endpoint is live)",
+      "at": "2026-12-23T12:20:24.198Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://github.com/login/oauth/access_token",
+      "ok": false,
+      "at": "2026-12-23T12:20:24.244Z",
+      "result": "HTTP 404: OAuth error \"Not Found\""
+    },
+    {
+      "what": "Developer console page loads (not a test of registration)",
+      "url": "https://github.com/settings/developers",
+      "ok": true,
+      "at": "2026-12-23T12:20:24.029Z",
+      "result": "HTTP 302: redirects to github.com (login needed)"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "title": "Creating an OAuth app",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 2,
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "title": "Authorizing OAuth apps",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 3,
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "title": "About OAuth app access restrictions",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 4,
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "title": "Scopes for OAuth apps",
+      "official": true,
+      "fetched": true
+    }
+  ],
+  "evidence_counts": {
+    "sourced": 12,
+    "advice": 7,
+    "tested": 1
+  },
+  "quote_check": {
+    "cited": 12,
+    "found": 12
+  },
+  "agent_draft": {
+    "level": "medium",
+    "approval_wait": "Not stated in official docs",
+    "removed": 8,
+    "confirmed": 12,
+    "sources": 6,
+    "generated_at": "2026-12-23T12:14:46.077Z"
+  }
+}

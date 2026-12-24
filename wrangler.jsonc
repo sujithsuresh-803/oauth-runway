@@ -1,0 +1,17 @@
+{
+  "name": "oauth-runway",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "single-page-application" },
+  "kv_namespaces": [
+    // Created with: npx wrangler kv namespace create GUIDES  (id filled in after creation)
+    { "binding": "GUIDES", "id": "REPLACE_WITH_KV_ID" }
+  ],
+  "vars": {
+    "GROQ_MODEL": "openai/gpt-oss-120b",
+    "GROQ_FALLBACK_MODEL": "openai/gpt-oss-20b",
+    "HOURLY_LIMIT": "12"
+  }
+  // Secrets, set with `npx wrangler secret put <NAME>` (never committed):
+  //   TAVILY_API_KEY, GROQ_API_KEY
+}

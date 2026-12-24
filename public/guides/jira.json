@@ -1,0 +1,329 @@
+{
+  "slug": "jira",
+  "app": "Jira",
+  "website": "atlassian.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T20:57:34.699Z",
+  "duration_s": 5,
+  "found": true,
+  "found_reason": "Source 1 discusses Jira OAuth 2.0 (3LO) scopes, which is about OAuth for the exact app \"Jira\"",
+  "summary": "Medium. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (manage:jira-project, read:jira-work, write:jira-work); the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 1,
+      "quote": "It's recommended that you use less than 50 scopes in an application."
+    },
+    "ev": "unverified",
+    "ev_why": "Quote is real but does not mention this claim",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "cite": {
+      "s": 6,
+      "quote": "Authorization endpoint ... The HTTPS URL where authorization to use OAuth 2.0 is started (pre-filled)."
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Access Jira Cloud REST APIs",
+      "scopes": [
+        "manage:jira-project",
+        "read:jira-work",
+        "write:jira-work"
+      ],
+      "tier": "basic",
+      "effect": "Allows the app to request these permissions on the consent screen",
+      "cite": {
+        "s": 2,
+        "quote": "`manage:jira-project` and other required scopes."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "You can test with your own Atlassian account and up to 50 scopes before any review",
+      "steps": [
+        {
+          "title": "Read Jira OAuth documentation",
+          "detail": "Review the scopes documentation to understand which permissions are needed",
+          "owner": "agent",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps",
+          "cite": {
+            "s": 1,
+            "quote": "Scopes enable an app to request a level of access to an Atlassian product."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Determine required scopes",
+          "detail": "List the operations your app will perform and map them to Jira scopes",
+          "owner": "you",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps",
+          "cite": {
+            "s": 1,
+            "quote": "Consult the Jira Cloud platform REST API documentation to determine the scope needed for each operation"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Create an app in the Atlassian developer console",
+          "detail": "Log in to https://developer.atlassian.com/console/myapps/ and click “Create app”",
+          "owner": "you",
+          "url": "https://developer.atlassian.com/console/myapps/",
+          "cite": {
+            "s": 1,
+            "quote": "When adding scopes in the developer console, a count of the scopes added to your app is displayed."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Add scopes to the app",
+          "detail": "Enter the selected scopes in the console or via the manifest (for Forge apps)",
+          "owner": "you",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps",
+          "cite": {
+            "s": 1,
+            "quote": "Add the scopes required to the app's manifest file while remembering to remove any deprecated scopes."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Configure redirect URL",
+          "detail": "Add the redirect URL of your service in the app settings so Jira can return the auth code",
+          "owner": "you",
+          "url": "https://support.atlassian.com/jira/kb/integrating-oauth-20-for-google-accounts-on-jira",
+          "cite": {
+            "s": 6,
+            "quote": "Redirect URL that must be registered in the external application to obtain its client ID and client secret."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Implement OAuth flow",
+          "detail": "Use the authorization endpoint to start the flow and the token endpoint to exchange the code for tokens",
+          "owner": "agent",
+          "url": "https://support.atlassian.com/jira/kb/integrating-oauth-20-for-google-accounts-on-jira",
+          "cite": {
+            "s": 6,
+            "quote": "Authorization endpoint ... The HTTPS URL where authorization to use OAuth 2.0 is started"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Submit app for public listing (optional)",
+          "detail": "If you plan to distribute the app publicly, provide required assets and wait for Atlassian review",
+          "owner": "provider",
+          "cite": {
+            "s": 1,
+            "quote": "If you are approaching 50 scopes, review your use of scopes..."
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Monitor and rotate secrets",
+          "detail": "Periodically rotate the client secret and update stored credentials",
+          "owner": "you",
+          "cite": {
+            "s": 6,
+            "quote": "Client secret ... ensures the authorization is secure."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Redirect URL registered in the app",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 6,
+        "quote": "Redirect URL that must be registered in the external application to obtain its client ID and client secret."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Exceeding 50 scopes limit",
+      "fix": "Reduce the number of scopes by consolidating permissions or using classic scopes",
+      "cite": {
+        "s": 1,
+        "quote": "It's recommended that you use less than 50 scopes in an application."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Missing redirect URL registration",
+      "fix": "Add the exact redirect URL in the developer console before testing",
+      "cite": {
+        "s": 6,
+        "quote": "Redirect URL that must be registered in the external application"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact authorize_url and token_url values for Jira Cloud",
+    "Step‑by‑step UI navigation in the Atlassian developer console to create the app",
+    "Whether a provider review is required for public distribution",
+    "Any paid tier or partner requirements for sensitive scopes"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 12,
+    "unofficial": 0,
+    "unverified": 4
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Save client ID and secret",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Test end‑to‑end authentication",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Requirement",
+      "text": "Privacy policy URL",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Requirement",
+      "text": "Client ID and client secret",
+      "why": "Quote not found on any fetched page"
+    }
+  ],
+  "confirmed": 12,
+  "confirmed_scopes": [
+    "manage:jira-project",
+    "read:jira-work",
+    "write:jira-work"
+  ],
+  "guardrails": {
+    "exact_name": "Jira",
+    "official_domain": "atlassian.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "client_id",
+        "value": "<YOUR_CLIENT_ID>"
+      },
+      {
+        "field": "client_secret",
+        "value": "<YOUR_CLIENT_SECRET>"
+      },
+      {
+        "field": "redirect_uri",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "scope",
+        "value": "manage:jira-project read:jira-work write:jira-work"
+      }
+    ],
+    "scope_justification": "The AI agent needs to read existing Jira work items to understand context, write to Jira to create or update tasks based on user instructions, and manage Jira projects to organize and modify project settings as requested by the user. These permissions enable the agent to fully interact with the user's Jira data while respecting the principle of least privilege.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how user data will be stored and protected",
+      "Describe the purpose of data collection and how it is used by the AI agent",
+      "Outline user rights to access, modify, or delete their data",
+      "Detail any third‑party sharing or data retention policies"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://atlassian.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T20:57:34.296Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps",
+      "title": "Jira scopes for OAuth 2.0 (3LO) and Forge apps",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-connect-and-oauth-2-3LO-apps",
+      "title": "Jira scopes for OAuth 2.0 (3LO) and Forge apps",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developer.atlassian.com/platform/forge/manifest-reference/scopes-product-jsw",
+      "title": "Jira Software product scopes",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://developer.atlassian.com/cloud/jira/service-desk/scopes-for-oauth-2-3LO-and-forge-apps",
+      "title": "Jira Service Management scopes for OAuth 2.0 (3LO) and Forge apps",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://confluence.atlassian.com/adminjiraserver/oauth-2-0-scopes-for-incoming-links-1115659069.html",
+      "title": "OAuth 2.0 scopes for incoming links | Administering Jira applications Data Center 11.3 | Atlassian Documentation",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://support.atlassian.com/jira/kb/integrating-oauth-20-for-google-accounts-on-jira",
+      "title": "Integrating OAuth 2.0 for Google Accounts on Jira | Jira and Jira Service Management | Atlassian Support",
+      "official": true
+    }
+  ]
+}

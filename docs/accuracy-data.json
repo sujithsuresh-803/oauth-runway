@@ -1,0 +1,162 @@
+{
+  "built_at": "2026-12-24T08:19:37.883Z",
+  "guides": [
+    {
+      "slug": "github",
+      "app": "GitHub",
+      "level": "easy",
+      "agent_level": "medium",
+      "agent_removed": 8,
+      "quotes_cited": 12,
+      "quotes_found": 12,
+      "quotes_missing": [],
+      "counts": {
+        "sourced": 12,
+        "advice": 7,
+        "tested": 1
+      },
+      "unfetched": []
+    },
+    {
+      "slug": "notion",
+      "app": "Notion",
+      "level": "easy",
+      "agent_level": "hard",
+      "agent_removed": 2,
+      "quotes_cited": 9,
+      "quotes_found": 9,
+      "quotes_missing": [],
+      "counts": {
+        "sourced": 9,
+        "advice": 8,
+        "tested": 1
+      },
+      "unfetched": []
+    },
+    {
+      "slug": "linear",
+      "app": "Linear",
+      "level": "easy",
+      "agent_level": "medium",
+      "agent_removed": 1,
+      "quotes_cited": 8,
+      "quotes_found": 8,
+      "quotes_missing": [],
+      "counts": {
+        "advice": 8,
+        "sourced": 8
+      },
+      "unfetched": []
+    },
+    {
+      "slug": "airtable",
+      "app": "Airtable",
+      "level": "easy",
+      "agent_level": "medium",
+      "agent_removed": 1,
+      "quotes_cited": 7,
+      "quotes_found": 7,
+      "quotes_missing": [],
+      "counts": {
+        "advice": 10,
+        "sourced": 7,
+        "tested": 1
+      },
+      "unfetched": []
+    },
+    {
+      "slug": "slack",
+      "app": "Slack",
+      "level": "medium",
+      "agent_level": "medium",
+      "agent_removed": 4,
+      "quotes_cited": 12,
+      "quotes_found": 12,
+      "quotes_missing": [],
+      "counts": {
+        "advice": 7,
+        "sourced": 12,
+        "tested": 1
+      },
+      "unfetched": []
+    },
+    {
+      "slug": "hubspot",
+      "app": "HubSpot",
+      "level": "medium",
+      "agent_level": "medium",
+      "agent_removed": 2,
+      "quotes_cited": 8,
+      "quotes_found": 8,
+      "quotes_missing": [],
+      "counts": {
+        "sourced": 8,
+        "advice": 10,
+        "tested": 1
+      },
+      "unfetched": []
+    },
+    {
+      "slug": "salesforce",
+      "app": "Salesforce",
+      "level": "hard",
+      "agent_level": "medium",
+      "agent_removed": 3,
+      "quotes_cited": 10,
+      "quotes_found": 10,
+      "quotes_missing": [],
+      "counts": {
+        "advice": 8,
+        "sourced": 10,
+        "tested": 1
+      },
+      "unfetched": []
+    },
+    {
+      "slug": "gmail",
+      "app": "Gmail (Google Workspace)",
+      "level": "hard",
+      "agent_level": "hard",
+      "agent_removed": 5,
+      "quotes_cited": 15,
+      "quotes_found": 15,
+      "quotes_missing": [],
+      "counts": {
+        "sourced": 15,
+        "advice": 9,
+        "tested": 1
+      },
+      "unfetched": []
+    },
+    {
+      "slug": "outlook",
+      "app": "Outlook (Microsoft 365)",
+      "level": "medium",
+      "agent_level": "medium",
+      "agent_removed": 2,
+      "quotes_cited": 9,
+      "quotes_found": 9,
+      "quotes_missing": [],
+      "counts": {
+        "advice": 8,
+        "sourced": 9
+      },
+      "unfetched": []
+    },
+    {
+      "slug": "x",
+      "app": "X (Twitter)",
+      "level": "medium",
+      "agent_level": "medium",
+      "agent_removed": 6,
+      "quotes_cited": 8,
+      "quotes_found": 8,
+      "quotes_missing": [],
+      "counts": {
+        "sourced": 8,
+        "advice": 9
+      },
+      "unfetched": []
+    }
+  ]
+}

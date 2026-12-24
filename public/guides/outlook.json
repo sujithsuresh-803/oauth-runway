@@ -1,0 +1,295 @@
+{
+  "slug": "outlook",
+  "app": "Outlook (Microsoft 365)",
+  "website": "https://learn.microsoft.com/en-us/graph/",
+  "kind": "reviewed",
+  "reviewed_by": "Sujith",
+  "reviewed_on": "2026-12-24",
+  "review_note": "Checked on 24 Dec 2026: the rating and the key claim behind it, against the official pages listed under Sources.",
+  "checked_on": "2026-12-23",
+  "summary": "Medium. Registration is self-serve, but many organizations block consent to apps from unverified publishers. Publisher verification is free and fast if you already have a Microsoft AI Cloud Partner Program account; customers' admins may still need to consent.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Registration is self-serve, but many organizations block consent to apps from unverified publishers. Publisher verification is free and fast if you already have a Microsoft AI Cloud Partner Program account; customers' admins may still need to consent."
+  },
+  "time": {
+    "hands_on": "20-30 min (plus partner account setup if needed)",
+    "hands_on_is_estimate": true,
+    "approval_wait": "None from Microsoft; verification takes minutes once requirements are met",
+    "notes": "Setup effort is our estimate for filling in the forms; approval wait is what the provider's docs state."
+  },
+  "scope_tiers": [
+    {
+      "need": "Read the signed-in user's mail (delegated)",
+      "scopes": [
+        "Mail.Read"
+      ],
+      "tier": "basic",
+      "effect": "Users can consent by default, unless their org restricts consent",
+      "ev": "advice"
+    },
+    {
+      "need": "Read all mailboxes (application permission)",
+      "scopes": [
+        "Mail.Read (application)"
+      ],
+      "tier": "partner",
+      "effect": "Only an admin can consent",
+      "cite": {
+        "s": 3,
+        "quote": "a user can consent to allow an app to access their mailbox but can't consent to allow an app unfettered access to read and write to all files in"
+      },
+      "ev": "sourced"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Works for your own tenant and personal accounts immediately.",
+      "steps": [
+        {
+          "title": "Register the app in Microsoft Entra",
+          "owner": "you",
+          "url": "https://entra.microsoft.com/",
+          "detail": "Entra ID > App registrations > New registration.",
+          "cite": {
+            "s": 1,
+            "quote": "Browse to Entra ID > App registrations and select New registration."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Pick the account type",
+          "owner": "you",
+          "detail": "For work and Outlook.com users choose 'Any Entra ID Tenant + Personal Microsoft accounts'.",
+          "ev": "advice"
+        },
+        {
+          "title": "Add the Web redirect URI, a client secret and Graph permissions",
+          "owner": "you",
+          "detail": "Add Mail.Read / Mail.Send delegated permissions as your agent needs.",
+          "ev": "advice"
+        },
+        {
+          "title": "Prepare the authorize URL",
+          "owner": "agent",
+          "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+          "detail": "Use the common tenant to accept both work and personal accounts.",
+          "cite": {
+            "s": 4,
+            "quote": "Valid values are common, organizations, consumers, and tenant identifiers."
+          },
+          "ev": "sourced"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Get publisher verified",
+          "owner": "you",
+          "detail": "Needs a Partner One ID from a verified Microsoft AI Cloud Partner Program account and a verified domain. Apps registered with a personal Microsoft account cannot be verified.",
+          "cite": {
+            "s": 2,
+            "quote": "Developers who have already met these requirements can be verified in minutes."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Customer admins grant consent where required",
+          "owner": "you",
+          "detail": "Orgs that restrict user consent need an admin to approve your app.",
+          "cite": {
+            "s": 3,
+            "quote": "we recommend that you allow user consent only for applications that have been published by a verified publisher."
+          },
+          "ev": "sourced"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Microsoft AI Cloud Partner Program account (for publisher verification)",
+      "when": "Production",
+      "ev": "advice"
+    },
+    {
+      "item": "Verified publisher domain (not *.onmicrosoft.com)",
+      "when": "Production",
+      "ev": "advice"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Users see 'unverified publisher' and cannot consent",
+      "fix": "Get publisher verification.",
+      "cite": {
+        "s": 2,
+        "quote": "users can't consent to most newly registered multitenant apps that aren't publisher verified."
+      },
+      "ev": "sourced"
+    },
+    {
+      "problem": "Need admin approval in a customer tenant",
+      "fix": "Send the admin-consent link to the customer's admin, or reduce to delegated permissions users can grant.",
+      "ev": "advice"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "no",
+      "detail": "App registration and publisher verification are free (you need a free Azure account).",
+      "cite": {
+        "s": 2,
+        "quote": "Microsoft doesn't charge developers for publisher verification."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "no",
+      "detail": "No test-user cap, but many organizations block consent to apps from unverified publishers.",
+      "ev": "advice"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "yes",
+      "detail": "Users can only consent to permissions that don't need an admin; organizations can also restrict user consent.",
+      "cite": {
+        "s": 3,
+        "quote": "By default, all users are allowed to consent to applications for permissions that don't require administrator consent."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Access tokens are short-lived. Request offline_access to get a refresh token.",
+      "ev": "advice"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "yes",
+      "detail": "Publisher verification: a Microsoft partner account and a verified domain. It takes minutes once those exist.",
+      "cite": {
+        "s": 2,
+        "quote": "Developers who have already met these requirements can be verified in minutes."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "uncertain": [
+    "Maximum client secret lifetime was not stated on the pages read.",
+    "Whether delegated Mail.Read needs admin consent depends on each tenant's consent settings."
+  ],
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs. Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Redirect / callback URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes that need no review",
+        "value": "Mail.Read"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration",
+      "ok": true,
+      "at": "2026-12-23T12:20:31.843Z",
+      "result": "Found. authorization_endpoint=https://login.microsoftonline.com/common/oauth2/v2.0/authorize"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+      "ok": null,
+      "result": "HTTP 200: responds with a page (login or error; not conclusive)",
+      "at": "2026-12-23T12:20:31.922Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+      "ok": true,
+      "at": "2026-12-23T12:20:31.929Z",
+      "result": "HTTP 400: OAuth error \"invalid_grant\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page loads (not a test of registration)",
+      "url": "https://entra.microsoft.com/",
+      "ok": true,
+      "at": "2026-12-23T12:20:31.815Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+      "title": "Register an application",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 2,
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "title": "Publisher verification",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 3,
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+      "title": "Configure user consent",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 4,
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+      "title": "Authorization code flow",
+      "official": true,
+      "fetched": true
+    }
+  ],
+  "evidence_counts": {
+    "advice": 8,
+    "sourced": 9
+  },
+  "quote_check": {
+    "cited": 9,
+    "found": 9
+  },
+  "agent_draft": {
+    "level": "medium",
+    "approval_wait": "Not stated in official docs",
+    "removed": 2,
+    "confirmed": 12,
+    "sources": 6,
+    "generated_at": "2026-12-23T12:24:09.966Z"
+  }
+}

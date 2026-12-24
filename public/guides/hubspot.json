@@ -1,0 +1,308 @@
+{
+  "slug": "hubspot",
+  "app": "HubSpot",
+  "website": "https://www.hubspot.com",
+  "kind": "reviewed",
+  "reviewed_by": "Sujith",
+  "reviewed_on": "2026-12-24",
+  "review_note": "Checked on 24 Dec 2026: the rating and the key claim behind it, against the official pages listed under Sources.",
+  "checked_on": "2026-12-23",
+  "summary": "Medium. No review before other accounts install, but legacy public apps can no longer be created: new apps are built as projects with the HubSpot CLI, and only Super Admins (or users with Marketplace access) can install.",
+  "difficulty": {
+    "level": "medium",
+    "why": "No review before other accounts install, but legacy public apps can no longer be created: new apps are built as projects with the HubSpot CLI, and only Super Admins (or users with Marketplace access) can install."
+  },
+  "time": {
+    "hands_on": "30-45 min",
+    "hands_on_is_estimate": true,
+    "approval_wait": "None to install; Marketplace: initial review 10 business days, up to 60 days",
+    "notes": "Setup effort is our estimate for filling in the forms; approval wait is what the provider's docs state."
+  },
+  "scope_tiers": [
+    {
+      "need": "Read contacts",
+      "scopes": [
+        "crm.objects.contacts.read"
+      ],
+      "tier": "basic",
+      "effect": "No review. Scopes ticked in Auth settings are required at install.",
+      "cite": {
+        "s": 2,
+        "quote": "Any scopes that you've checked off in your app's Auth settings will be treated as required"
+      },
+      "ev": "sourced"
+    },
+    {
+      "need": "Write contacts",
+      "scopes": [
+        "crm.objects.contacts.write"
+      ],
+      "tier": "basic",
+      "effect": "No review",
+      "ev": "advice"
+    },
+    {
+      "need": "Nice-to-have access",
+      "scopes": [
+        "optional_scope=..."
+      ],
+      "tier": "basic",
+      "effect": "Optional scopes do not block install if the account lacks them",
+      "ev": "advice"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Installable by a Super Admin of any HubSpot account; unverified apps show a warning banner.",
+      "steps": [
+        {
+          "title": "Install the HubSpot CLI and create a project app",
+          "owner": "you",
+          "detail": "hs project create, choose OAuth distribution. Legacy public apps can no longer be created.",
+          "cite": {
+            "s": 4,
+            "quote": "As of June 23, 2026, legacy public apps can no longer be created."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Set required and optional scopes and the redirect URL",
+          "owner": "agent",
+          "detail": "Draft the app config: requiredScopes, optional scopes, redirect URL (https in production).",
+          "ev": "advice"
+        },
+        {
+          "title": "Upload the project and copy client ID and secret",
+          "owner": "you",
+          "detail": "Paste them into Composio's auth config.",
+          "ev": "advice"
+        },
+        {
+          "title": "Prepare the authorize URL",
+          "owner": "agent",
+          "url": "https://app.hubspot.com/oauth/authorize",
+          "detail": "Authorize at https://app.hubspot.com/oauth/authorize; exchange the code at /oauth/v3/token.",
+          "ev": "tested",
+          "ev_why": "The live probe of this endpoint passed (see Live tests)."
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Get 3 active installs",
+          "owner": "you",
+          "detail": "Needed before a Marketplace listing.",
+          "cite": {
+            "s": 3,
+            "quote": "your app must have at least three active, unique installs."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Submit the listing",
+          "owner": "you",
+          "detail": "OAuth must be the only auth method; add support contact and privacy links. One app in review at a time.",
+          "ev": "advice"
+        },
+        {
+          "title": "Marketplace review",
+          "owner": "provider",
+          "wait": "10 business days initial; up to 60 days",
+          "detail": "Optional: listing removes the unverified warning and adds discovery.",
+          "cite": {
+            "s": 3,
+            "quote": "the HubSpot Ecosystem Quality team will complete an initial review within 10 business days."
+          },
+          "ev": "sourced"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "HTTPS redirect URL",
+      "when": "Production",
+      "cite": {
+        "s": 2,
+        "quote": "this URL must use `https` in production."
+      },
+      "ev": "sourced"
+    },
+    {
+      "item": "Installer is a Super Admin or has Marketplace Access permissions",
+      "when": "Testing & Production",
+      "ev": "advice"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Install fails because the account lacks a required scope's product",
+      "fix": "Move non-essential scopes to optional_scope.",
+      "ev": "advice"
+    },
+    {
+      "problem": "Following an old tutorial for 'public apps' in the developer account UI",
+      "fix": "Since June 2026 new apps are created as projects with the CLI.",
+      "ev": "advice"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "not stated",
+      "detail": "The pages checked do not mention a fee for building or distributing an app.",
+      "ev": "advice"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "yes",
+      "detail": "Not a hard limit: until the app is verified, installers must tick a box to accept an unverified app.",
+      "cite": {
+        "s": 1,
+        "quote": "select the checkbox to authorize installing an unverified app"
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "yes",
+      "detail": "Only Super Admins, or users with App Marketplace access, can install apps in a HubSpot account.",
+      "ev": "advice"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Access tokens expire; use the refresh token to get a new one.",
+      "cite": {
+        "s": 2,
+        "quote": "Once the access_token expires, use the refresh_token to generate a new access_token."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "yes",
+      "detail": "Only for the Marketplace: live terms of service and privacy policy, at least three installs, then review.",
+      "cite": {
+        "s": 3,
+        "quote": "URLs for your app’s Terms of Service and Privacy Policy must be live and up-to-date."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "uncertain": [
+    "Access-token lifetime was not stated on the pages read.",
+    "No install cap for unlisted apps is stated."
+  ],
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs. Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Redirect / callback URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes that need no review",
+        "value": "crm.objects.contacts.read crm.objects.contacts.write optional_scope=..."
+      }
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://hubspot.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T12:20:27.424Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://app.hubspot.com/oauth/authorize",
+      "ok": true,
+      "result": "HTTP 200: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-23T12:20:27.608Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://api.hubapi.com/oauth/v3/token",
+      "ok": true,
+      "at": "2026-12-23T12:20:27.630Z",
+      "result": "HTTP 400: OAuth error \"invalid_request\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page loads (not a test of registration)",
+      "url": "https://developers.hubspot.com/",
+      "ok": true,
+      "at": "2026-12-23T12:20:27.416Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+      "title": "Create an app",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 2,
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+      "title": "Working with OAuth",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 3,
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "title": "App Marketplace listing requirements",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 4,
+      "url": "https://developers.hubspot.com/docs/api/creating-an-app",
+      "title": "Creating an app (legacy public apps)",
+      "official": true,
+      "fetched": true
+    }
+  ],
+  "evidence_counts": {
+    "sourced": 8,
+    "advice": 10,
+    "tested": 1
+  },
+  "quote_check": {
+    "cited": 8,
+    "found": 8
+  },
+  "agent_draft": {
+    "level": "medium",
+    "approval_wait": "Not stated in official docs",
+    "removed": 2,
+    "confirmed": 14,
+    "sources": 6,
+    "generated_at": "2026-12-23T12:20:38.548Z"
+  }
+}

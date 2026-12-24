@@ -1,0 +1,388 @@
+{
+  "slug": "spotify",
+  "app": "Spotify",
+  "website": "spotify.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T20:48:07.898Z",
+  "duration_s": 5,
+  "found": true,
+  "found_reason": "Sources 1-6 are official Spotify developer pages describing OAuth scopes, flows, and URLs",
+  "summary": "Medium. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (user-read-email, user-read-private, playlist-read-private, playlist-modify-public, ...); the docs confirm a provider review or approval step.",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "Not stated",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 3,
+      "quote": "All three flows follow the same pattern: 1. Your app requests authorization... 2. Spotify validates the request and issues an access token."
+    },
+    "ev": "unverified",
+    "ev_why": "Quote is real but does not mention this claim",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://accounts.spotify.com/authorize",
+    "token_url": "https://accounts.spotify.com/api/token",
+    "cite": {
+      "s": 6,
+      "quote": "Authorization URL  https://accounts.spotify.com/authorize"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Access Spotify Web API data (e.g., read user profile, playlists)",
+      "scopes": [
+        "user-read-email",
+        "user-read-private",
+        "playlist-read-private",
+        "playlist-modify-public",
+        "..."
+      ],
+      "tier": "basic",
+      "effect": "No special review; can be requested by any app",
+      "cite": {
+        "s": 2,
+        "quote": "Web API scopes: any app that calls the Web API can request these."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Use Spotify Playback SDKs",
+      "scopes": [
+        "app-remote-control",
+        "streaming"
+      ],
+      "tier": "basic",
+      "effect": "Requires SDK usage but still no provider review",
+      "cite": {
+        "s": 2,
+        "quote": "SDK scopes: for apps that use the iOS, Android or Web Playback SDK."
+      },
+      "ev": "sourced",
+      "ev_match": "exact",
+      "tier_note": "Model said \"sensitive\", but its quote does not mention review or access limits; shown as basic."
+    },
+    {
+      "need": "Open Access partner features",
+      "scopes": [
+        "user-soa-link",
+        "soa-manage-partner"
+      ],
+      "tier": "partner",
+      "effect": "Only available to approved Open Access partners",
+      "cite": {
+        "s": 2,
+        "quote": "Open Access partner scopes: only for Spotify Open Access partners."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "You can test with your own Spotify account and any registered redirect URI; no review needed",
+      "steps": [
+        {
+          "title": "Create Spotify developer app",
+          "detail": "Log in to the Spotify Developer Dashboard and create a new app to obtain Client ID and Secret.",
+          "owner": "you",
+          "url": "https://developer.spotify.com/dashboard/applications",
+          "cite": {
+            "s": 5,
+            "quote": "Apps — how to create an app and get your Client ID and Secret"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Configure redirect URIs",
+          "detail": "Add the URLs where Spotify will send users after authorization.",
+          "owner": "you",
+          "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri",
+          "cite": {
+            "s": 5,
+            "quote": "Redirect URIs — URI format and validation rules"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Select required scopes",
+          "detail": "Choose only the scopes your app truly needs, per compliance guidance.",
+          "owner": "you",
+          "url": "https://developer.spotify.com/compliance-tips",
+          "cite": {
+            "s": 4,
+            "quote": "Make sure that your app isn’t requesting any OAuth scopes that it does not need."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Implement Authorization Code flow (or PKCE)",
+          "detail": "Redirect users to https://accounts.spotify.com/authorize, handle the callback, exchange code for tokens.",
+          "owner": "agent",
+          "url": "https://developer.spotify.com/documentation/general/guides/authorization",
+          "cite": {
+            "s": 5,
+            "quote": "For the authorization code flows, the user is redirected to Spotify's authorization page, approves the requested permissions, and is redirected back to your app with an authorization code."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Store and use access/refresh tokens",
+          "detail": "Include the access token in the Authorization header for API calls; refresh as needed.",
+          "owner": "agent",
+          "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/access-token",
+          "cite": {
+            "s": 5,
+            "quote": "Your app includes the access token in the `Authorization` header of every API request."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Review scope usage",
+          "detail": "Ensure scopes match the documented functionality and privacy policy.",
+          "owner": "you",
+          "url": "https://developer.spotify.com/compliance-tips",
+          "cite": {
+            "s": 4,
+            "quote": "Make it clear to the user why your app is asking for the scopes that it does."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Publish app (optional)",
+          "detail": "If you want to list your app publicly, submit it for Spotify’s optional review; otherwise, you can continue using it privately.",
+          "owner": "provider",
+          "cite": {
+            "s": 3,
+            "quote": "If your app… Use Authorization Code – Needs to act on behalf of a Spotify user and has a server that can keep a Client Secret private"
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Monitor compliance",
+          "detail": "Periodically check that your app still complies with Spotify’s policies and update scopes if needed.",
+          "owner": "you",
+          "url": "https://developer.spotify.com/compliance-tips",
+          "cite": {
+            "s": 4,
+            "quote": "If some scopes are only required by a subset of your app’s users, then consider customizing the scope request to each user."
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Client ID and Secret from Spotify Dashboard",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 5,
+        "quote": "Apps — how to create an app and get your Client ID and Secret"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Redirect URI(s) registered in the app settings",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 5,
+        "quote": "Redirect URIs — URI format and validation rules"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Privacy policy URL explaining scope usage",
+      "when": "Production",
+      "cite": {
+        "s": 4,
+        "quote": "You can write a privacy policy or help document for users who want to better understand your app’s usage of their data"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Requesting scopes not needed for the app",
+      "fix": "Remove unnecessary scopes and update the consent screen to match required data",
+      "cite": {
+        "s": 4,
+        "quote": "Make sure that your app isn’t requesting any OAuth scopes that it does not need."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Missing or mismatched redirect URI",
+      "fix": "Add the exact redirect URI in the Spotify app settings and ensure it matches the one used in the OAuth request",
+      "cite": {
+        "s": 5,
+        "quote": "Spotify validates the request and issues an access token."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact console/dashboard URL for creating the app (not directly quoted)",
+    "Estimated hands‑on time for setup",
+    "Any provider‑imposed approval wait time for public listing",
+    "Docs-derived authorize URL (https://accounts.spotify.com/authorize) differs from the discovery document (https://accounts.spotify.com/oauth2/v2/auth)."
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 16,
+    "unofficial": 0,
+    "unverified": 0
+  },
+  "unconfirmed": [],
+  "confirmed": 16,
+  "confirmed_scopes": [
+    "user-read-email",
+    "user-read-private",
+    "playlist-read-private",
+    "playlist-modify-public",
+    "...",
+    "app-remote-control",
+    "streaming",
+    "user-soa-link",
+    "soa-manage-partner"
+  ],
+  "guardrails": {
+    "exact_name": "Spotify",
+    "official_domain": "spotify.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": false,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_SPOTIFY_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_SPOTIFY_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      }
+    ],
+    "scope_justification": "We request the following scopes to enable the AI agent to read the user’s email and private profile information, access and modify their private playlists, control playback, and manage partner links. These permissions are essential for the agent to personalize music recommendations, create and update playlists on the user’s behalf, and integrate with Spotify’s remote control and streaming features.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how user data (email, profile, playlists, playback history) will be accessed and used.",
+      "Describe data retention periods and deletion procedures.",
+      "Detail security measures for storing and transmitting sensitive data.",
+      "Clarify that the app will not share user data with third parties without explicit consent.",
+      "Provide a link to the full privacy policy and terms of service."
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://accounts.spotify.com/.well-known/openid-configuration",
+      "ok": true,
+      "at": "2026-12-23T20:48:07.121Z",
+      "result": "Found. authorization_endpoint=https://accounts.spotify.com/oauth2/v2/auth"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://accounts.spotify.com/authorize",
+      "ok": true,
+      "result": "HTTP 303: redirects to accounts.spotify.com (endpoint is live)",
+      "at": "2026-12-23T20:48:06.724Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://accounts.spotify.com/api/token",
+      "ok": true,
+      "at": "2026-12-23T20:48:06.720Z",
+      "result": "HTTP 400: OAuth error \"invalid_client\" (endpoint is live)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://accounts.spotify.com/oauth2/v2/auth",
+      "ok": true,
+      "result": "HTTP 400: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-23T20:48:07.272Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/scopes.md",
+      "title": "https://developer.spotify.com/personal/documentation/web-api/concepts/scopes.md",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/scopes",
+      "title": "Scopes | Spotify for Developers",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developer.spotify.com/business/documentation/web-api/concepts/authorization.md",
+      "title": "https://developer.spotify.com/business/documentation/web-api/concepts/authorization.md",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://developer.spotify.com/compliance-tips",
+      "title": "Compliance Tips | Spotify for Developers",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://developer.spotify.com/documentation/general/guides/authorization",
+      "title": "Authorization | Spotify for Developers",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://apis.io/scopes/spotify/spotify-scopes",
+      "title": "Spotify OAuth Scopes | APIs.io",
+      "official": false
+    }
+  ]
+}

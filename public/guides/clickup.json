@@ -1,0 +1,347 @@
+{
+  "slug": "clickup",
+  "app": "ClickUp",
+  "website": "clickup.com",
+  "kind": "auto",
+  "generated_at": "2026-12-24T09:20:44.240Z",
+  "duration_s": 9,
+  "found": true,
+  "found_reason": "Source 1 and Source 2 describe ClickUp OAuth app creation and flow for the exact app ClickUp",
+  "summary": "Easy. Approval wait: None. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Computed from confirmed facts: confirmed steps are all self-serve and no confirmed quote mentions a review.",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "None",
+    "notes": "",
+    "cite": {
+      "s": 1,
+      "quote": "Only Workspace owners or admins can create OAuth apps."
+    },
+    "ev": "sourced",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://app.clickup.com/api",
+    "token_url": "https://api.clickup.com/api/v2/oauth/token",
+    "console_url": "https://app.clickup.com/settings/apps",
+    "cite": {
+      "s": 2,
+      "quote": "Authorization URL: `https://app.clickup.com/api` Access Token URL: `https://api.clickup.com/api/v2/oauth/token`"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Access to Workspaces and resources the authorizing user can see",
+      "scopes": [],
+      "tier": "basic",
+      "effect": "Permissions are derived from the user’s account rather than a scope list",
+      "cite": {
+        "s": 3,
+        "quote": "ClickUp's OAuth implementation grants an app access to the Workspaces the authorizing user selects... there is no scope string to negotiate"
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Can be used immediately by the developer’s own workspace; no provider review needed",
+      "steps": [
+        {
+          "title": "Create OAuth app in ClickUp",
+          "detail": "Log in, go to Settings → Apps, click Create new app, enter name and redirect URL, save client_id and secret",
+          "owner": "you",
+          "url": "https://app.clickup.com/settings/apps",
+          "cite": {
+            "s": 1,
+            "quote": "Step 1: Create an OAuth app ... 5. Click \\Create new app\\. 6. Name the app and add a redirect URL. You'll receive a `client_id` and `secret`."
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Build authorization URL",
+          "detail": "Redirect users to `https://app.clickup.com/api?client_id={client_id}&redirect_uri={redirect_uri}` (optionally add state)",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "Send users to this URL to connect their ClickUp account: `https://app.clickup.com/api?client_id={client_id}&redirect_uri={redirect_uri}`"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Exchange authorization code for access token",
+          "detail": "POST to `https://api.clickup.com/api/v2/oauth/token` with client_id, client_secret, code, redirect_uri",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "Access Token URL: `https://api.clickup.com/api/v2/oauth/token`"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Use token to call ClickUp API",
+          "detail": "Include `Authorization: Bearer {access_token}` header in API requests",
+          "owner": "agent",
+          "cite": {
+            "s": 2,
+            "quote": "Include the token in the **Authorization** header of your requests."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Create OAuth app in production ClickUp workspace",
+          "detail": "Same as testing: admin creates app, records client_id/secret, sets production redirect URL",
+          "owner": "you",
+          "url": "https://app.clickup.com/settings/apps",
+          "cite": {
+            "s": 1,
+            "quote": "Only Workspace owners or admins can create OAuth apps."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Redirect users to authorization URL",
+          "detail": "Use the same URL format as testing, pointing to production redirect URI",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "Send users to this URL to connect their ClickUp account: `https://app.clickup.com/api?client_id={client_id}&redirect_uri={redirect_uri}`"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Exchange code for token and store securely",
+          "detail": "POST to token endpoint, store access (and refresh if provided) securely",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "Access Token URL: `https://api.clickup.com/api/v2/oauth/token`"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Redirect URL (must be HTTPS preferred)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Name the app and add a `redirect URL`."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Workspace owner or admin rights to create app",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Only Workspace owners or admins can create OAuth apps."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Non‑admin users cannot create OAuth apps",
+      "fix": "Have a workspace owner or admin create the app",
+      "cite": {
+        "s": 1,
+        "quote": "Only Workspace owners or admins can create OAuth apps."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Non‑SSL redirect URIs may be unsupported in the future",
+      "fix": "Use HTTPS redirect URLs",
+      "cite": {
+        "s": 1,
+        "quote": "Non-SSL redirect URIs may not be supported in the future."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "not stated",
+      "detail": "The agent could not confirm this on official pages."
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "no",
+      "detail": "No explicit test‑user limits are mentioned; the app works for any workspace once created",
+      "cite": {
+        "s": 1,
+        "quote": "Only Workspace owners or admins can create OAuth apps."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "yes",
+      "detail": "A workspace admin/owner must create the OAuth app",
+      "cite": {
+        "s": 1,
+        "quote": "Only Workspace owners or admins can create OAuth apps."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "not stated",
+      "detail": ""
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "not stated",
+      "detail": ""
+    }
+  ],
+  "uncertain": [
+    "Exact token expiry and refresh token handling details",
+    "Whether ClickUp requires a privacy policy URL for production apps",
+    "Any rate limits or usage quotas for OAuth apps"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 11,
+    "unofficial": 1,
+    "unverified": 2
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Add privacy policy and terms URLs if required",
+      "why": "No source quote given"
+    },
+    {
+      "kind": "Step",
+      "text": "Handle token refresh if applicable",
+      "why": "No source quote given"
+    }
+  ],
+  "confirmed": 11,
+  "confirmed_scopes": [],
+  "guardrails": {
+    "exact_name": "ClickUp",
+    "official_domain": "clickup.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Redirect URL",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      }
+    ],
+    "scope_justification": "",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain how user data from ClickUp will be accessed and used by the AI agent",
+      "Describe data retention period and deletion policy",
+      "Detail security measures for protecting ClickUp data during transmission and storage",
+      "Clarify that the integration only requests the permissions granted by the user and does not request additional data"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://clickup.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-24T09:20:43.693Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://app.clickup.com/api",
+      "ok": null,
+      "result": "HTTP 200: responds with a page (login or error; not conclusive)",
+      "at": "2026-12-24T09:20:41.949Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://api.clickup.com/api/v2/oauth/token",
+      "ok": true,
+      "at": "2026-12-24T09:20:42.227Z",
+      "result": "HTTP 401: OAuth error \"invalid_client\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://app.clickup.com/settings/apps",
+      "ok": true,
+      "at": "2026-12-24T09:20:41.924Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developer.clickup.com/docs/authentication.md",
+      "title": "https://developer.clickup.com/docs/authentication.md",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://clickup.com/api/developer-portal/authentication",
+      "title": "Authentication",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://marceldigital.github.io/Umbraco-Automate-ClickUp/configuration/scopes.html",
+      "title": "OAuth scopes | Umbraco Automate ClickUp",
+      "official": false
+    },
+    {
+      "id": 4,
+      "url": "https://developers.make.com/white-label-documentation/install-and-configure-apps/clickup-oauth-credentials/steps-in-clickup",
+      "title": "Steps in ClickUp | White Label Documentation | Make Developer Hub",
+      "official": false
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "slug": "pipedrive",
+  "app": "Pipedrive",
+  "website": "pipedrive.com",
+  "kind": "auto",
+  "generated_at": "2026-12-24T09:18:04.609Z",
+  "duration_s": 13,
+  "found": true,
+  "found_reason": "Sources 1, 2, and 3 describe OAuth setup for Pipedrive, the exact app name.",
+  "summary": "Easy. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "easy",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (basic).",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 2,
+      "quote": "Public: goes through Marketplace review, which can take up to 21 business days."
+    },
+    "ev": "unofficial",
+    "ev_match": "exact",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://oauth.pipedrive.com/oauth/authorize",
+    "token_url": "https://oauth.pipedrive.com/oauth/token",
+    "cite": {
+      "s": 3,
+      "quote": "Authorization URL  https://oauth.pipedrive.com/oauth/authorize"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Basic app functionality (e.g., read basic data)",
+      "scopes": [
+        "basic"
+      ],
+      "tier": "basic",
+      "effect": "No special review; works for private apps.",
+      "cite": {
+        "s": 1,
+        "quote": "For now, it is sufficient to have only the **basic scope**."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Private app can be installed by users in the same Pipedrive company without review.",
+      "steps": [
+        {
+          "title": "Create a developer sandbox account",
+          "detail": "Sign up for a sandbox account to access the Developer Hub.",
+          "owner": "you",
+          "cite": {
+            "s": 2,
+            "quote": "Open the Developer Hub from a developer sandbox account and create an app"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Create a new app (choose Private)",
+          "detail": "In the Developer Hub, click “Create app”, select **private** type (cannot be changed later).",
+          "owner": "you",
+          "cite": {
+            "s": 2,
+            "quote": "Pick **private** or **public**. You can't change the type later"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Set callback URL and scopes",
+          "detail": "Enter the callback URL (e.g., https://yourapp.com/auth/pipedrive/callback) and select the basic scope.",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "We need that to specify **the callback URL** during app registration"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Save Client ID and Secret",
+          "detail": "Copy the generated Client ID and Secret for use in your app’s configuration.",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "Copy the Client ID, Secret, and callback URL details and provide them in the `.env` file."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Test authorization flow",
+          "detail": "Direct a test user to `https://oauth.pipedrive.com/oauth/authorize` and exchange the code at `/oauth/token`.",
+          "owner": "agent",
+          "cite": {
+            "s": 2,
+            "quote": "Send the user to `https://oauth.pipedrive.com/oauth/authorize`, then exchange the code at `/oauth/token`"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Decide app type (Public if you need Marketplace listing)",
+          "detail": "If you want the app available to any Pipedrive company, create a **public** app.",
+          "owner": "you",
+          "cite": {
+            "s": 2,
+            "quote": "Public: goes through Marketplace review, which can take up to 21 business days."
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Submit app for Marketplace review",
+          "detail": "Provide required assets (description, screenshots, privacy policy) and submit.",
+          "owner": "provider",
+          "cite": {
+            "s": 2,
+            "quote": "Public: goes through Marketplace review, which can take up to 21 business days."
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Handle token refresh logic",
+          "detail": "Refresh access tokens every hour; note refresh token expires after 60 days of inactivity.",
+          "owner": "agent",
+          "cite": {
+            "s": 2,
+            "quote": "Access token lasts 60 minutes. Refresh token expires after 60 days without use"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Deploy app to production environment",
+          "detail": "Update the callback URL to the production domain and redeploy.",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "Remember the live URL that we noted down in the previous step? We need that to specify **the callback URL**"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Monitor usage and handle rate limits",
+          "detail": "Observe burst limits (Lite 80, Ultimate 480) and daily token budget.",
+          "owner": "agent",
+          "cite": {
+            "s": 2,
+            "quote": "OAuth gets 4 times the burst limit"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Callback URL matching the app registration",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "We need that to specify **the callback URL** during app registration"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Client ID and Client Secret from the Developer Hub",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Copy the Client ID, Secret, and callback URL details and provide them in the `.env` file."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Selection of scopes (basic for simple apps)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "For now, it is sufficient to have only the **basic scope**."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "App type cannot be changed after creation",
+      "fix": "Choose private or public correctly the first time.",
+      "cite": {
+        "s": 2,
+        "quote": "You can't change the type later"
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Refresh token expires after 60 days of inactivity",
+      "fix": "Ensure your app refreshes tokens regularly or re‑authorizes users.",
+      "cite": {
+        "s": 2,
+        "quote": "Refresh token expires after 60 days without use"
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "not stated",
+      "detail": "Sources do not mention any fees for creating or publishing a Pipedrive OAuth app."
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "yes",
+      "detail": "Private apps can be installed by users in the same company without review; public apps need review.",
+      "cite": {
+        "s": 2,
+        "quote": "Private: installed through a direct, unlisted link, with no review."
+      },
+      "ev": "unofficial"
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "not stated",
+      "detail": "Sources do not specify whether a customer's admin can block the app."
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Access tokens last 60 minutes; refresh tokens expire after 60 days of inactivity.",
+      "cite": {
+        "s": 2,
+        "quote": "Access token lasts 60 minutes. Refresh token expires after 60 days without use"
+      },
+      "ev": "unofficial"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "not stated",
+      "detail": "Sources do not list exact assets needed for Marketplace review (e.g., privacy policy, screenshots)."
+    }
+  ],
+  "uncertain": [
+    "Exact list of all 30 available scopes and which tier each belongs to",
+    "Cost or paid plan requirements for public Marketplace listing",
+    "Whether a customer's admin can block installation of a public app",
+    "Specific documentation URLs for privacy policy or screenshot requirements for review"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 7,
+    "unofficial": 9,
+    "unverified": 0
+  },
+  "unconfirmed": [],
+  "confirmed": 7,
+  "confirmed_scopes": [
+    "basic"
+  ],
+  "guardrails": {
+    "exact_name": "Pipedrive",
+    "official_domain": "pipedrive.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scope",
+        "value": "basic"
+      }
+    ],
+    "scope_justification": "The \"basic\" scope grants read access to the user's Pipedrive data, which is necessary for the AI agent to analyze and act on pipeline information. This minimal scope ensures the user’s privacy while enabling the core functionality of the integration.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain what data is accessed and how it is used",
+      "Describe how data is stored, protected, and for how long",
+      "Outline user rights to revoke access or delete data",
+      "Provide contact information for privacy inquiries"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://pipedrive.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-24T09:18:03.420Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://oauth.pipedrive.com/oauth/authorize",
+      "ok": false,
+      "result": "HTTP 401: responds with a page (login or error; not conclusive)",
+      "at": "2026-12-24T09:17:58.032Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://oauth.pipedrive.com/oauth/token",
+      "ok": true,
+      "at": "2026-12-24T09:17:57.965Z",
+      "result": "HTTP 400: OAuth error \"invalid_client\" (endpoint is live)"
+    },
+    {
+      "what": "Skipped console URL",
+      "url": "https://pipedrive.readme.io/docs/developer-hub",
+      "ok": null,
+      "at": "2026-12-24T09:17:57.541Z",
+      "result": "Not on the provider's official domain, so it was not called"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developers.pipedrive.com/tutorials/building-cti-phone-solutions-pipedrive-app",
+      "title": "Pipedrive API Tutorials: ➤ Building a Twilio Pipedrive CTI App",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://pipehand.com/guides/pipedrive-oauth-vs-api-token",
+      "title": "Pipedrive OAuth vs API token: limits, scopes, which to use",
+      "official": false
+    },
+    {
+      "id": 3,
+      "url": "https://apis.io/scopes/pipedrive/pipedrive-scopes",
+      "title": "Pipedrive OAuth Scopes | APIs.io",
+      "official": false
+    }
+  ]
+}

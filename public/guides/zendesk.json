@@ -1,0 +1,376 @@
+{
+  "slug": "zendesk",
+  "app": "Zendesk",
+  "website": "zendesk.com",
+  "kind": "auto",
+  "generated_at": "2026-12-23T20:46:57.409Z",
+  "duration_s": 9,
+  "found": true,
+  "found_reason": "Sources 1-5 describe OAuth client creation and flow for Zendesk",
+  "summary": "Medium. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is basic (users:read); a confirmed quote mentions verification or review.",
+    "computed": true,
+    "model_suggested": "easy"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 1,
+      "quote": "For the Name and Identifier fields, provide any name and identifier you want."
+    },
+    "ev": "unverified",
+    "ev_why": "Quote is real but does not mention this claim",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "authorize_url": "https://{your_subdomain}.zendesk.com/oauth/authorizations/new?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&state=RANDOM_STRING",
+    "token_url": "https://{your_subdomain}.zendesk.com/oauth/tokens",
+    "cite": {
+      "s": 4,
+      "quote": "Redirect the user to the Zendesk authorization endpoint to start the OAuth flow. https://{your_subdomain}.zendesk.com/oauth/authorizations/new?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&state=RANDOM_STRING"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Read user profile",
+      "scopes": [
+        "users:read"
+      ],
+      "tier": "basic",
+      "effect": "No additional review; basic read scopes are allowed for any app",
+      "cite": {
+        "s": 1,
+        "quote": "Optional... select \"users:read\". If you leave this blank, the client can request any available scope."
+      },
+      "ev": "sourced",
+      "ev_match": "partial"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "Works for a single Zendesk instance and for test users you control.",
+      "steps": [
+        {
+          "title": "Configure client details",
+          "detail": "Set Client kind to Confidential, add Redirect URL (e.g., http://localhost:3000/zendesk/oauth/callback), optionally select scopes such as users:read.",
+          "owner": "you",
+          "url": "https://developer.zendesk.com/documentation/authentication/using-oauth-to-authenticate-zendesk-api-requests-in-a-web-app",
+          "cite": {
+            "s": 1,
+            "quote": "For the Redirect URLs field, specify http://localhost:3000/zendesk/oauth/callback... For the Client kind field, select Confidential."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Save client ID and secret",
+          "detail": "After creation, note the displayed client ID and secret for later use.",
+          "owner": "you",
+          "url": "https://developer.zendesk.com/rest_api/docs/chat/auth",
+          "cite": {
+            "s": 3,
+            "quote": "Upon successful creation, a dialog will appear displaying the client id and client secret."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Implement OAuth flow in your app",
+          "detail": "Redirect users to the authorize URL, handle the callback to exchange the code for an access token.",
+          "owner": "agent",
+          "url": "https://developer.zendesk.com/documentation/api-basics/authentication/api-tokens-to-oauth",
+          "cite": {
+            "s": 4,
+            "quote": "Redirect the user to the Zendesk authorization endpoint to start the OAuth flow."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Test API calls with the access token",
+          "detail": "Use the token to call a Zendesk endpoint (e.g., /api/v2/users/me.json) and verify the response.",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "The app then uses the access token to authenticate a request to the Zendesk API."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Add production Redirect URL",
+          "detail": "Update the OAuth client in Zendesk with the real HTTPS callback URL for your production environment.",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "For the Redirect URLs field, specify http://localhost:3000/zendesk/oauth/callback. You'll create this URL later in the tutorial."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Request any additional scopes needed",
+          "detail": "Edit the client to include scopes required for production features (e.g., tickets:read).",
+          "owner": "you",
+          "cite": {
+            "s": 1,
+            "quote": "Optional... select the scopes this client is permitted to request."
+          },
+          "ev": "sourced",
+          "ev_match": "partial"
+        },
+        {
+          "title": "Deploy app and monitor token refresh",
+          "detail": "Implement fallback to redirect users to re‑authorize if refresh fails, as described in the docs.",
+          "owner": "agent",
+          "url": "https://developer.zendesk.com/documentation/authentication/using-oauth-to-authenticate-zendesk-api-requests-in-a-web-app",
+          "cite": {
+            "s": 1,
+            "quote": "If the access token expires or encounters an error, the app should refresh it. If the refresh process fails... redirect the user to https://{subdomain}.zendesk.com/oauth/authorizations/new"
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Publish as a Marketplace integration (optional)",
+          "detail": "If you want to make the app public for many Zendesk customers, request a global OAuth client and follow Marketplace publishing steps.",
+          "owner": "you",
+          "url": "https://developer.zendesk.com/apps/docs/publish/partner_program_intro",
+          "cite": {
+            "s": 2,
+            "quote": "To request a global OAuth client that works with multiple Zendesk instances, see Set up a global OAuth client."
+          },
+          "ev": "sourced",
+          "ev_why": "Model cited source 6; quote found on source 2 (citation corrected)",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Monitor usage and renew client secret if compromised",
+          "detail": "Rotate the client secret periodically and update your production configuration.",
+          "owner": "you",
+          "cite": {
+            "s": 3,
+            "quote": "Save the client secret somewhere safe."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Client name and unique identifier",
+      "when": "Testing",
+      "cite": {
+        "s": 1,
+        "quote": "For the Name and Identifier fields, provide any name and identifier you want."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Redirect URL (http://localhost for testing, HTTPS for production)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "For the Redirect URLs field, specify http://localhost:3000/zendesk/oauth/callback."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Client secret (kept confidential)",
+      "when": "Testing",
+      "cite": {
+        "s": 3,
+        "quote": "Save the client secret somewhere safe."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Requested scopes (e.g., users:read, tickets:read)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 1,
+        "quote": "Optional... select the scopes this client is permitted to request."
+      },
+      "ev": "sourced",
+      "ev_match": "partial"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Using a public client for server‑side flow",
+      "fix": "Set Client kind to Confidential so the secret can be kept secure.",
+      "cite": {
+        "s": 1,
+        "quote": "For the Client kind field, select Confidential."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Token refresh fails and no fallback implemented",
+      "fix": "Detect refresh errors and redirect the user to re‑authorize via https://{subdomain}.zendesk.com/oauth/authorizations/new.",
+      "cite": {
+        "s": 2,
+        "quote": "If the refresh process fails... you must redirect the user to https://{subdomain}.zendesk.com/oauth/authorizations/new"
+      },
+      "ev": "sourced",
+      "ev_why": "Model cited source 1; quote found on source 2 (citation corrected)",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact URL of the Zendesk admin console page for creating OAuth clients",
+    "Whether any provider‑side approval is required for public Marketplace apps",
+    "Details on configuring token expiration values via API"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 16,
+    "unofficial": 0,
+    "unverified": 2
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Open Zendesk admin and create a new OAuth client",
+      "why": "Quote is real but does not mention this claim"
+    },
+    {
+      "kind": "Blocker",
+      "text": "Missing or mismatched redirect URI",
+      "why": "Quote is real but does not mention this claim"
+    }
+  ],
+  "confirmed": 16,
+  "confirmed_scopes": [
+    "users:read"
+  ],
+  "guardrails": {
+    "exact_name": "Zendesk",
+    "official_domain": "zendesk.com",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client name",
+        "value": "Your AI Agent"
+      },
+      {
+        "field": "Client identifier",
+        "value": "composio-zendesk-agent"
+      },
+      {
+        "field": "Redirect URL",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Client secret",
+        "value": "<your-client-secret>"
+      },
+      {
+        "field": "Requested scopes",
+        "value": "users:read"
+      }
+    ],
+    "scope_justification": "The AI agent needs to read user information from Zendesk to personalize interactions and provide context-aware assistance. Access to the users:read scope allows the agent to retrieve user profiles, email addresses, and other non-sensitive data necessary for its functionality.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain what Zendesk data the agent will access and why",
+      "Describe how the data will be stored, processed, and protected",
+      "Outline user rights to revoke access or delete their data",
+      "Provide contact information for privacy inquiries"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://zendesk.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T20:46:56.794Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://{your_subdomain}.zendesk.com/oauth/authorizations/new?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&state=RANDOM_STRING",
+      "ok": false,
+      "result": "Not reachable: TypeError",
+      "at": "2026-12-23T20:46:53.063Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://{your_subdomain}.zendesk.com/oauth/tokens",
+      "ok": false,
+      "result": "Not reachable: TypeError",
+      "at": "2026-12-23T20:46:53.078Z"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://developer.zendesk.com/documentation/authentication/using-oauth-to-authenticate-zendesk-api-requests-in-a-web-app",
+      "title": "Using OAuth to authenticate Zendesk API requests in a web app | Zendesk Developer Docs",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://developer.zendesk.com/documentation/api-basics/authentication/using-oauth-to-authenticate-zendesk-api-requests-in-a-web-app",
+      "title": "Using OAuth to authenticate Zendesk API requests in a web app | Zendesk Developer Docs",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://developer.zendesk.com/rest_api/docs/chat/auth",
+      "title": "OAuth Authentication | Zendesk Developer Docs",
+      "official": true
+    },
+    {
+      "id": 4,
+      "url": "https://developer.zendesk.com/documentation/api-basics/authentication/api-tokens-to-oauth",
+      "title": "Using OAuth to authenticate API requests | Zendesk Developer Docs",
+      "official": true
+    },
+    {
+      "id": 5,
+      "url": "https://developer.zendesk.com/documentation/api-basics/authentication/creating-and-using-oauth-tokens-with-the-api",
+      "title": "Creating and using OAuth access tokens with the API | Zendesk Developer Docs",
+      "official": true
+    },
+    {
+      "id": 6,
+      "url": "https://developer.zendesk.com/apps/docs/publish/partner_program_intro",
+      "title": "Zendesk Marketplace | Zendesk Developer Docs",
+      "official": true
+    }
+  ]
+}

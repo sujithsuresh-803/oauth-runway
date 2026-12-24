@@ -1,0 +1,305 @@
+{
+  "run_at": "2026-12-23T12:20:33.125Z",
+  "results": {
+    "github": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://github.com/.well-known/openid-configuration",
+        "ok": false,
+        "at": "2026-12-23T12:20:24.151Z",
+        "result": "No discovery document (normal for many providers; endpoints come from docs)"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://github.com/login/oauth/authorize",
+        "ok": true,
+        "result": "HTTP 302: redirects to github.com (endpoint is live)",
+        "at": "2026-12-23T12:20:24.198Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://github.com/login/oauth/access_token",
+        "ok": false,
+        "at": "2026-12-23T12:20:24.244Z",
+        "result": "HTTP 404: OAuth error \"Not Found\""
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://github.com/settings/developers",
+        "ok": true,
+        "at": "2026-12-23T12:20:24.029Z",
+        "result": "HTTP 302: redirects to github.com (login needed)"
+      }
+    ],
+    "notion": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://notion.com/.well-known/openid-configuration",
+        "ok": false,
+        "at": "2026-12-23T12:20:24.464Z",
+        "result": "No discovery document (normal for many providers; endpoints come from docs)"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://api.notion.com/v1/oauth/authorize",
+        "ok": true,
+        "result": "HTTP 302: redirects to app.notion.com (endpoint is live)",
+        "at": "2026-12-23T12:20:24.604Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://api.notion.com/v1/oauth/token",
+        "ok": true,
+        "at": "2026-12-23T12:20:24.590Z",
+        "result": "HTTP 401: OAuth error \"invalid_client\" (endpoint is live)"
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://www.notion.so/profile/integrations",
+        "ok": true,
+        "at": "2026-12-23T12:20:24.367Z",
+        "result": "HTTP 307: redirects to app.notion.com (login needed)"
+      }
+    ],
+    "linear": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://linear.app/.well-known/openid-configuration",
+        "ok": false,
+        "at": "2026-12-23T12:20:25.576Z",
+        "result": "No discovery document (normal for many providers; endpoints come from docs)"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://linear.app/oauth/authorize",
+        "ok": null,
+        "result": "HTTP 200: responds with a page (login or error; not conclusive)",
+        "at": "2026-12-23T12:20:24.726Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://api.linear.app/oauth/token",
+        "ok": true,
+        "at": "2026-12-23T12:20:25.968Z",
+        "result": "HTTP 400: OAuth error \"invalid_client\" (endpoint is live)"
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://linear.app/settings/api/applications/new",
+        "ok": true,
+        "at": "2026-12-23T12:20:24.710Z",
+        "result": "HTTP 200: page loads"
+      }
+    ],
+    "airtable": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://airtable.com/.well-known/oauth-authorization-server",
+        "ok": true,
+        "at": "2026-12-23T12:20:26.821Z",
+        "result": "Found. authorization_endpoint=https://airtable.com/oauth2/v1/authorize"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://airtable.com/oauth2/v1/authorize",
+        "ok": true,
+        "result": "HTTP 302: redirects to a login page (endpoint is live)",
+        "at": "2026-12-23T12:20:26.323Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://airtable.com/oauth2/v1/token",
+        "ok": true,
+        "at": "2026-12-23T12:20:26.324Z",
+        "result": "HTTP 401: OAuth error \"invalid_client\" (endpoint is live)"
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://airtable.com/create/oauth",
+        "ok": true,
+        "at": "2026-12-23T12:20:26.325Z",
+        "result": "HTTP 302: redirects to a login page (login needed)"
+      }
+    ],
+    "slack": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://slack.com/.well-known/openid-configuration",
+        "ok": true,
+        "at": "2026-12-23T12:20:27.146Z",
+        "result": "Found. authorization_endpoint=https://slack.com/openid/connect/authorize"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://slack.com/oauth/v2/authorize",
+        "ok": true,
+        "result": "HTTP 200: rejects the fake client_id (OAuth server is live)",
+        "at": "2026-12-23T12:20:27.139Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://slack.com/api/oauth.v2.access",
+        "ok": true,
+        "at": "2026-12-23T12:20:27.168Z",
+        "result": "HTTP 200: OAuth error \"invalid_code\" (endpoint is live)"
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://api.slack.com/apps",
+        "ok": true,
+        "at": "2026-12-23T12:20:27.248Z",
+        "result": "HTTP 200: page loads"
+      }
+    ],
+    "hubspot": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://hubspot.com/.well-known/openid-configuration",
+        "ok": false,
+        "at": "2026-12-23T12:20:27.424Z",
+        "result": "No discovery document (normal for many providers; endpoints come from docs)"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://app.hubspot.com/oauth/authorize",
+        "ok": true,
+        "result": "HTTP 200: rejects the fake client_id (OAuth server is live)",
+        "at": "2026-12-23T12:20:27.608Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://api.hubapi.com/oauth/v3/token",
+        "ok": true,
+        "at": "2026-12-23T12:20:27.630Z",
+        "result": "HTTP 400: OAuth error \"invalid_request\" (endpoint is live)"
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://developers.hubspot.com/",
+        "ok": true,
+        "at": "2026-12-23T12:20:27.416Z",
+        "result": "HTTP 200: page loads"
+      }
+    ],
+    "salesforce": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://salesforce.com/.well-known/openid-configuration",
+        "ok": false,
+        "at": "2026-12-23T12:20:28.526Z",
+        "result": "No discovery document (normal for many providers; endpoints come from docs)"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://login.salesforce.com/services/oauth2/authorize",
+        "ok": true,
+        "result": "HTTP 400: rejects the fake client_id (OAuth server is live)",
+        "at": "2026-12-23T12:20:27.733Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://login.salesforce.com/services/oauth2/token",
+        "ok": true,
+        "at": "2026-12-23T12:20:31.101Z",
+        "result": "HTTP 400: OAuth error \"invalid_client_id\" (endpoint is live)"
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://login.salesforce.com/",
+        "ok": true,
+        "at": "2026-12-23T12:20:27.767Z",
+        "result": "HTTP 200: page loads"
+      }
+    ],
+    "google": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://accounts.google.com/.well-known/openid-configuration",
+        "ok": true,
+        "at": "2026-12-23T12:20:31.671Z",
+        "result": "Found. authorization_endpoint=https://accounts.google.com/o/oauth2/v2/auth"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://accounts.google.com/o/oauth2/v2/auth",
+        "ok": true,
+        "result": "HTTP 302: redirects to accounts.google.com (endpoint is live)",
+        "at": "2026-12-23T12:20:31.307Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://oauth2.googleapis.com/token",
+        "ok": true,
+        "at": "2026-12-23T12:20:31.282Z",
+        "result": "HTTP 401: OAuth error \"invalid_client\" (endpoint is live)"
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://console.cloud.google.com/auth/overview",
+        "ok": true,
+        "at": "2026-12-23T12:20:31.252Z",
+        "result": "HTTP 302: redirects to accounts.google.com (login needed)"
+      }
+    ],
+    "outlook": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration",
+        "ok": true,
+        "at": "2026-12-23T12:20:31.843Z",
+        "result": "Found. authorization_endpoint=https://login.microsoftonline.com/common/oauth2/v2.0/authorize"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        "ok": null,
+        "result": "HTTP 200: responds with a page (login or error; not conclusive)",
+        "at": "2026-12-23T12:20:31.922Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+        "ok": true,
+        "at": "2026-12-23T12:20:31.929Z",
+        "result": "HTTP 400: OAuth error \"invalid_grant\" (endpoint is live)"
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://entra.microsoft.com/",
+        "ok": true,
+        "at": "2026-12-23T12:20:31.815Z",
+        "result": "HTTP 200: page loads"
+      }
+    ],
+    "x": [
+      {
+        "what": "OAuth discovery document",
+        "url": "https://x.com/.well-known/openid-configuration",
+        "ok": false,
+        "at": "2026-12-23T12:20:33.125Z",
+        "result": "No discovery document (normal for many providers; endpoints come from docs)"
+      },
+      {
+        "what": "Authorize endpoint (fake client_id)",
+        "url": "https://x.com/i/oauth2/authorize",
+        "ok": null,
+        "result": "HTTP 200: responds with a page (login or error; not conclusive)",
+        "at": "2026-12-23T12:20:32.322Z"
+      },
+      {
+        "what": "Token endpoint (fake code)",
+        "url": "https://api.x.com/2/oauth2/token",
+        "ok": true,
+        "at": "2026-12-23T12:20:32.264Z",
+        "result": "HTTP 400: OAuth error \"invalid_request\" (endpoint is live)"
+      },
+      {
+        "what": "Developer console page",
+        "url": "https://console.x.com",
+        "ok": true,
+        "at": "2026-12-23T12:20:32.985Z",
+        "result": "HTTP 200: page loads"
+      }
+    ]
+  }
+}

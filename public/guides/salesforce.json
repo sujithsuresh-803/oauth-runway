@@ -1,0 +1,323 @@
+{
+  "slug": "salesforce",
+  "app": "Salesforce",
+  "website": "https://www.salesforce.com",
+  "kind": "reviewed",
+  "reviewed_by": "Sujith",
+  "reviewed_on": "2026-12-24",
+  "review_note": "Checked on 24 Dec 2026: the rating and the key claim behind it, against the official pages listed under Sources.",
+  "checked_on": "2026-12-23",
+  "summary": "Hard. New connected apps can no longer be created (Spring '26). External Client Apps are local to your org by default; to serve other companies' orgs you must package and install them (managed package), or have each customer create their own app.",
+  "difficulty": {
+    "level": "hard",
+    "why": "New connected apps can no longer be created (Spring '26). External Client Apps are local to your org by default; to serve other companies' orgs you must package and install them (managed package), or have each customer create their own app."
+  },
+  "time": {
+    "hands_on": "1-3 hours (more if packaging)",
+    "hands_on_is_estimate": true,
+    "approval_wait": "None (no Salesforce review to connect; customer admins may need to approve)",
+    "notes": "Setup effort is our estimate for filling in the forms; approval wait is what the provider's docs state."
+  },
+  "scope_tiers": [
+    {
+      "need": "Call Salesforce APIs for the user",
+      "scopes": [
+        "api"
+      ],
+      "tier": "basic",
+      "effect": "No Salesforce review",
+      "ev": "advice"
+    },
+    {
+      "need": "Stay connected (refresh tokens)",
+      "scopes": [
+        "refresh_token",
+        "offline_access"
+      ],
+      "tier": "basic",
+      "effect": "Customer admins control refresh-token policies",
+      "ev": "advice"
+    },
+    {
+      "need": "Connect other companies' orgs",
+      "scopes": [
+        "(packaged External Client App)"
+      ],
+      "tier": "partner",
+      "effect": "Needs a managed package installed in each customer org, or a per-customer app",
+      "cite": {
+        "s": 3,
+        "quote": "Only packaged apps can be deployed to other orgs."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "A local External Client App works only in the org that created it, which is fine for your own Developer Edition org.",
+      "steps": [
+        {
+          "title": "Get a free Developer Edition org",
+          "owner": "you",
+          "detail": "Sign up for a Developer Edition org to build and test.",
+          "ev": "advice"
+        },
+        {
+          "title": "Create an External Client App (not a connected app)",
+          "owner": "you",
+          "detail": "Setup > External Client App Manager > New. Enable OAuth, set the callback URL and scopes (api, refresh_token).",
+          "cite": {
+            "s": 1,
+            "quote": "no new connected apps can be created with the Spring ‘26 release unless enabled by Salesforce Support."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Retry if the first login fails",
+          "owner": "you",
+          "detail": "New app settings can take a short while to take effect in your org; if the first authorization fails, wait and try again.",
+          "ev": "advice"
+        },
+        {
+          "title": "Prepare the authorize URL",
+          "owner": "agent",
+          "url": "https://login.salesforce.com/services/oauth2/authorize",
+          "detail": "Production: login.salesforce.com; sandboxes: test.salesforce.com; orgs with My Domain may need their own domain.",
+          "ev": "tested",
+          "ev_why": "The live probe of this endpoint passed (see Live tests)."
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Choose how customers connect",
+          "owner": "you",
+          "detail": "Option A: package the External Client App (Distribution State: Packaged) in a managed package and have customers install it. Option B: each customer creates their own app and gives you its client ID and secret (Composio's custom-instance case).",
+          "cite": {
+            "s": 2,
+            "quote": "While connected apps are globally available by default, external client apps are secure and local by default."
+          },
+          "ev": "sourced"
+        },
+        {
+          "title": "Customer admin sets access policies",
+          "owner": "you",
+          "detail": "Admins choose who may use the app; with 'Admin approved users are pre-authorized' only assigned profiles or permission sets get in.",
+          "cite": {
+            "s": 4,
+            "quote": "Admin approved users are pre-authorized—Allows only users with the associated profile or permission set to access the app without first authorizing it."
+          },
+          "ev": "sourced"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Callback URL and OAuth scopes on the External Client App",
+      "when": "Testing & Production",
+      "ev": "advice"
+    },
+    {
+      "item": "Managed package (2GP with a Dev Hub) to distribute to other orgs",
+      "when": "Production",
+      "ev": "advice"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Old tutorials say 'create a connected app' and the button is missing",
+      "fix": "Create an External Client App instead; connected app creation is disabled from Spring '26.",
+      "ev": "advice"
+    },
+    {
+      "problem": "Users from another company's org cannot log in",
+      "fix": "Local apps only work in their own org. Package and install the app, or use a per-customer app.",
+      "ev": "advice"
+    },
+    {
+      "problem": "Deleting the app in the source org breaks customers",
+      "fix": "Subscriber orgs depend on the source org's OAuth settings. Never delete it.",
+      "cite": {
+        "s": 3,
+        "quote": "If you delete the external client app from the source org, the subscriber org’s external client app breaks."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "checklist": [
+    {
+      "key": "cost",
+      "q": "Do you need a paid plan or pay fees?",
+      "answer": "not stated",
+      "detail": "No fee is stated, but the customer's edition matters: Group Edition can't manage user access with profiles.",
+      "cite": {
+        "s": 4,
+        "quote": "In a Group Edition org, you can’t manage individual user access with profiles."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "test_limits",
+      "q": "Is the app limited until it is approved?",
+      "answer": "yes",
+      "detail": "External client apps only work in your own org until you package them.",
+      "cite": {
+        "s": 2,
+        "quote": "While connected apps are globally available by default, external client apps are secure and local by default."
+      },
+      "ev": "sourced",
+      "ev_why": "Quote found on source [2], not the one first cited."
+    },
+    {
+      "key": "admin",
+      "q": "Can a customer's admin block or need to approve it?",
+      "answer": "yes",
+      "detail": "Customer admins decide who can use third-party apps and what data they reach.",
+      "cite": {
+        "s": 2,
+        "quote": "Admins can also define who can use the third-party app."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "token_expiry",
+      "q": "Do tokens expire (so the agent must refresh)?",
+      "answer": "yes",
+      "detail": "Access lasts for the session timeout; each customer admin sets how long refresh tokens stay valid.",
+      "cite": {
+        "s": 4,
+        "quote": "Select a Refresh Token Policy to determine how long a refresh token is valid for."
+      },
+      "ev": "sourced"
+    },
+    {
+      "key": "review_prep",
+      "q": "Do you need to prepare anything to go live?",
+      "answer": "yes",
+      "detail": "To serve other companies' orgs you must package the app and have it installed there.",
+      "cite": {
+        "s": 3,
+        "quote": "Only packaged apps can be deployed to other orgs."
+      },
+      "ev": "sourced"
+    }
+  ],
+  "uncertain": [
+    "AppExchange security review time and fee were not confirmed (only needed if you list on AppExchange).",
+    "Whether Composio's own Salesforce docs already reflect the External Client App change."
+  ],
+  "composio": {
+    "managed": true,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs. Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Redirect / callback URI",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "Scopes that need no review",
+        "value": "api refresh_token offline_access"
+      }
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://salesforce.com/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T12:20:28.526Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Authorize endpoint (fake client_id)",
+      "url": "https://login.salesforce.com/services/oauth2/authorize",
+      "ok": true,
+      "result": "HTTP 400: rejects the fake client_id (OAuth server is live)",
+      "at": "2026-12-23T12:20:27.733Z"
+    },
+    {
+      "what": "Token endpoint (fake code)",
+      "url": "https://login.salesforce.com/services/oauth2/token",
+      "ok": true,
+      "at": "2026-12-23T12:20:31.101Z",
+      "result": "HTTP 400: OAuth error \"invalid_client_id\" (endpoint is live)"
+    },
+    {
+      "what": "Developer console page loads (not a test of registration)",
+      "url": "https://login.salesforce.com/",
+      "ok": true,
+      "at": "2026-12-23T12:20:27.767Z",
+      "result": "HTTP 200: page loads"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1",
+      "title": "Connected app creation disabled: migrate to External Client Apps",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 2,
+      "url": "https://trailhead.salesforce.com/content/learn/modules/external-client-app-basics/use-external-client-apps-when-connected-apps-wont-do",
+      "title": "External Client App basics (Trailhead)",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 3,
+      "url": "https://help.salesforce.com/s/articleView?id=xcloud.configure_packageable_external_client_apps.htm&language=en&type=5",
+      "title": "Package an External Client App",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 4,
+      "url": "https://help.salesforce.com/s/articleView?id=sf.connected_app_manage_oauth.htm&language=en_US&type=5",
+      "title": "Manage OAuth access policies",
+      "official": true,
+      "fetched": true
+    },
+    {
+      "id": 5,
+      "url": "https://help.salesforce.com/s/articleView?id=000389001&language=en_US&type=1",
+      "title": "Create a connected app (knowledge article)",
+      "official": true,
+      "fetched": true
+    }
+  ],
+  "evidence_counts": {
+    "advice": 8,
+    "sourced": 10,
+    "tested": 1
+  },
+  "quote_check": {
+    "cited": 10,
+    "found": 10
+  },
+  "agent_draft": {
+    "level": "medium",
+    "approval_wait": "Not stated in official docs",
+    "removed": 3,
+    "confirmed": 16,
+    "sources": 6,
+    "generated_at": "2026-12-23T12:21:50.332Z"
+  }
+}

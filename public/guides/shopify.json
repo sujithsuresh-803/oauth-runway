@@ -1,0 +1,332 @@
+{
+  "slug": "shopify",
+  "app": "Shopify",
+  "website": "shopify.dev",
+  "kind": "auto",
+  "generated_at": "2026-12-23T21:01:09.185Z",
+  "duration_s": 6,
+  "found": true,
+  "found_reason": "Sources 1, 2, and 3 describe Shopify OAuth app creation, scopes, and review process",
+  "summary": "Medium. Approval wait: Not stated in official docs. Built only from facts confirmed on official pages or by live tests.",
+  "difficulty": {
+    "level": "medium",
+    "why": "Computed from confirmed facts: highest confirmed scope tier is sensitive (read_marketplace_fulfillment_orders).",
+    "computed": true,
+    "model_suggested": "medium"
+  },
+  "time": {
+    "hands_on": "15-30 min",
+    "approval_wait": "Not stated in official docs",
+    "notes": "The agent could not confirm a review time from official pages.",
+    "cite": {
+      "s": 3,
+      "quote": "The process may take a few days."
+    },
+    "ev": "unverified",
+    "ev_why": "Quote is real but does not mention this claim",
+    "hands_on_is_estimate": true
+  },
+  "endpoints": {
+    "console_url": "https://shopify.dev",
+    "cite": {
+      "s": 1,
+      "quote": "Official provider page"
+    }
+  },
+  "scope_tiers": [
+    {
+      "need": "Basic profile information from Shop users",
+      "scopes": [
+        "shop_app:oauth"
+      ],
+      "tier": "basic",
+      "effect": "Allows the app to request basic profile info during installation",
+      "cite": {
+        "s": 2,
+        "quote": "Selecting `shop_app:oauth` enables your app to request basic profile information from Shop users."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "need": "Read marketplace fulfillment orders",
+      "scopes": [
+        "read_marketplace_fulfillment_orders"
+      ],
+      "tier": "sensitive",
+      "effect": "Requires Shopify approval before the scope can be declared",
+      "cite": {
+        "s": 1,
+        "quote": "`read_marketplace_fulfillment_orders` Shopify approval required"
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    }
+  ],
+  "tracks": {
+    "today": {
+      "title": "Build and test now",
+      "limits": "You can install the app in your own development store and test all declared scopes without any review.",
+      "steps": [
+        {
+          "title": "Create a new app in the Shopify Dev Dashboard",
+          "detail": "Log into the Shopify Partners dashboard and click **Create app**.",
+          "owner": "you",
+          "url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
+          "cite": {
+            "s": 2,
+            "quote": "Create an app in the Dev Dashboard."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Release a version and select scopes",
+          "detail": "In **Versions**, click **Release**, then under Access select **Shop App** and choose needed scopes (e.g., `shop_app:oauth`).",
+          "owner": "you",
+          "url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
+          "cite": {
+            "s": 2,
+            "quote": "Click **Release**... Select the scopes you need from the list."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Add redirect URLs",
+          "detail": "Enter fully‑qualified HTTPS URLs where Shopify will send the user after authentication.",
+          "owner": "you",
+          "url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
+          "cite": {
+            "s": 2,
+            "quote": "In the **Redirect URLs** section, add the URLs that you want to redirect back to after authentication."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        },
+        {
+          "title": "Save and test the OAuth flow",
+          "detail": "Install the app on a development store; merchants will see the consent screen for the declared scopes.",
+          "owner": "agent",
+          "cite": {
+            "s": 1,
+            "quote": "Merchants approve the scopes when they install it."
+          },
+          "ev": "sourced",
+          "ev_match": "exact"
+        }
+      ]
+    },
+    "production": {
+      "title": "Go live for any user",
+      "steps": [
+        {
+          "title": "Publish the app",
+          "detail": "After approval, make the app publicly available in the Shopify App Store.",
+          "owner": "you",
+          "cite": {
+            "s": 3,
+            "quote": "Shopify requires your app to pass a review process"
+          },
+          "ev": "unofficial",
+          "ev_match": "exact"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    {
+      "item": "Client ID and client secret",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 2,
+        "quote": "Retrieve your client ID and client secret."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "Redirect URLs (HTTPS)",
+      "when": "Testing & Production",
+      "cite": {
+        "s": 2,
+        "quote": "Only fully-qualified `https` URLs are supported."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "item": "App description, branding, and privacy policy",
+      "when": "Production",
+      "cite": {
+        "s": 3,
+        "quote": "Ensure your app follows Shopify’s branding and security guidelines."
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    }
+  ],
+  "blockers": [
+    {
+      "problem": "Using a scope that requires Shopify approval without having it approved",
+      "fix": "Request approval for the scope via Shopify’s approval process before declaring it.",
+      "cite": {
+        "s": 1,
+        "quote": "Shopify approval required Shopify has to approve your app for the scope before you can declare it."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "Missing or mismatched redirect URLs",
+      "fix": "Add exact HTTPS redirect URLs in the app settings; they must match the URLs used in the OAuth request.",
+      "cite": {
+        "s": 2,
+        "quote": "Only fully-qualified `https` URLs are supported."
+      },
+      "ev": "sourced",
+      "ev_match": "exact"
+    },
+    {
+      "problem": "App fails public review due to branding or security issues",
+      "fix": "Follow Shopify’s branding and security guidelines before submitting for review.",
+      "cite": {
+        "s": 3,
+        "quote": "Ensure your app follows Shopify’s branding and security guidelines."
+      },
+      "ev": "unofficial",
+      "ev_match": "exact"
+    }
+  ],
+  "uncertain": [
+    "Exact authorize and token endpoint URLs (not provided in sources)",
+    "Whether a separate partner account is required for public apps",
+    "Specific time limits for test‑store installations before review"
+  ],
+  "evidence_counts": {
+    "tested": 0,
+    "sourced": 10,
+    "unofficial": 3,
+    "unverified": 3
+  },
+  "unconfirmed": [
+    {
+      "kind": "Step",
+      "text": "Complete App Setup for public distribution",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Submit the app for Shopify review",
+      "why": "Quote not found on any fetched page"
+    },
+    {
+      "kind": "Step",
+      "text": "Wait for Shopify approval",
+      "why": "Quote is real but does not mention this claim"
+    }
+  ],
+  "confirmed": 10,
+  "confirmed_scopes": [
+    "shop_app:oauth",
+    "read_marketplace_fulfillment_orders"
+  ],
+  "guardrails": {
+    "exact_name": "Shopify",
+    "official_domain": "shopify.dev",
+    "min_confirmed": 4
+  },
+  "composio": {
+    "managed": false,
+    "own_app_when": [
+      "Your app name on the consent screen instead of Composio's",
+      "Dedicated provider rate limits (the managed app is shared across Composio customers)",
+      "Scopes outside the set Composio's app requests",
+      "Faster polling triggers",
+      "Connecting to a custom instance (for example a private Salesforce domain)"
+    ],
+    "callback": {
+      "current": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+      "legacy": "https://backend.composio.dev/api/v1/auth-apps/add",
+      "note": "Composio's docs list both URLs (the Google page uses the legacy one). Use the exact redirect URI your Composio dashboard shows for the toolkit; it must match the provider console character for character."
+    }
+  },
+  "kit": {
+    "form_values": [
+      {
+        "field": "Client ID",
+        "value": "<YOUR_CLIENT_ID>"
+      },
+      {
+        "field": "Client Secret",
+        "value": "<YOUR_CLIENT_SECRET>"
+      },
+      {
+        "field": "Redirect URLs",
+        "value": "https://backend.composio.dev/api/v3/toolkits/auth/callback"
+      },
+      {
+        "field": "App Description",
+        "value": "AI agent that analyzes and acts on your Shopify data"
+      },
+      {
+        "field": "Branding",
+        "value": "Your brand logo and name"
+      },
+      {
+        "field": "Privacy Policy",
+        "value": "URL to your privacy policy"
+      }
+    ],
+    "scope_justification": "The app requests the shop_app:oauth scope to authenticate the user’s Shopify store and the read_marketplace_fulfillment_orders scope to access fulfillment order data. These permissions are essential for the AI agent to analyze order information and provide actionable insights or automation within the store.",
+    "demo_script": "",
+    "privacy_checklist": [
+      "Explain what data the app will access and how it will be used",
+      "Describe how data is stored, protected, and for how long",
+      "Outline user rights to access, modify, or delete their data",
+      "Detail any third‑party sharing or data transfer practices"
+    ]
+  },
+  "tests": [
+    {
+      "what": "OAuth discovery document",
+      "url": "https://shopify.dev/.well-known/openid-configuration",
+      "ok": false,
+      "at": "2026-12-23T21:01:08.512Z",
+      "result": "No discovery document (normal for many providers; endpoints come from docs)"
+    },
+    {
+      "what": "Developer console page",
+      "url": "https://shopify.dev",
+      "ok": true,
+      "at": "2026-12-23T21:01:06.310Z",
+      "result": "HTTP 301: redirects to shopify.dev (login needed)"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://shopify.dev/docs/api/usage/access-scopes",
+      "title": "Shopify API access scopes",
+      "official": true
+    },
+    {
+      "id": 2,
+      "url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
+      "title": "Create an app",
+      "official": true
+    },
+    {
+      "id": 3,
+      "url": "https://community.shopify.com/t/change-app-distribution-from-custom-to-public/385526",
+      "title": "Change App distribution from custom to public",
+      "official": false
+    },
+    {
+      "id": 4,
+      "url": "https://support.ablestar.com/article/239-required-shopify-permissions-access-scopes",
+      "title": "Required Shopify permissions (OAUTH access scopes) - Ablestar Help Center",
+      "official": false
+    }
+  ]
+}
