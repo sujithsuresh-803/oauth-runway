@@ -14,6 +14,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function chatJSON({ system, user, key, model, fallbackModel, maxTokens = 3000, onNote, schema, schemaName = "output" }) {
   const models = [model, fallbackModel].filter(Boolean);
   let lastErr;
+  let limited = 0, tryAgain = "";
   for (const m of models) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const res = await fetch(URL, {
@@ -34,6 +35,11 @@ export async function chatJSON({ system, user, key, model, fallbackModel, maxTok
         }),
       });
       if (res.status === 429) {
+        limited++;
+        const body429 = await res.clone().text().catch(() => "");
+        const hint = body429.match(/try again in ([0-9hms.]+)/i)?.[1] || res.headers.get("x-ratelimit-reset-requests") || "";
+        if (hint) tryAgain = hint.replace(/\.\d+s/, "s");
+        if (/per day|TPD|RPD/i.test(body429)) { lastErr = new Error(`Groq daily limit on ${m}`); break; } // waiting won't help
         const wait = Math.min(Number(res.headers.get("retry-after") || 5), 20);
         onNote?.(`Groq rate limit on ${m}; waiting ${wait}s`);
         lastErr = new Error(`Groq rate limit on ${m}`);
@@ -61,6 +67,11 @@ export async function chatJSON({ system, user, key, model, fallbackModel, maxTok
       }
     }
     if (m !== models[models.length - 1]) onNote?.(`Switching to fallback model ${models[models.length - 1]}`);
+  }
+  // Every model said "rate limited": tell the user plainly, with when to try again.
+  if (limited && /rate limit|daily limit/.test(lastErr?.message || "")) {
+    const e = new Error(`The AI model's free usage limit is used up for now${tryAgain ? ` (Groq says try again in about ${tryAgain})` : ""}. Nothing is wrong with your input. Library guides still work; please try again later.`);
+    e.code = "MODEL_LIMIT"; throw e;
   }
   throw lastErr || new Error("Groq call failed");
 }

@@ -137,7 +137,9 @@ export async function generateGuide(input, env, emit = () => {}) {
   const c = guide.evidence_counts;
   if (guide.confirmed < MIN_CONFIRMED) {
     step("verify", "Checking every claim against its source", "error", `Only ${guide.confirmed} confirmed facts`);
-    throw new Error(`Only ${guide.confirmed} facts about "${app}" could be confirmed on official pages (minimum ${MIN_CONFIRMED}), so no guide was published. Try its developer website, e.g. developers.${officialDomain}.`);
+    const onFallback = facts.model === (env.GROQ_FALLBACK_MODEL || "openai/gpt-oss-20b");
+    throw new Error(`Only ${guide.confirmed} facts about "${app}" could be confirmed on official pages (minimum ${MIN_CONFIRMED}), so no guide was published.` +
+      (onFallback ? ` The main AI model was at its usage limit, so the smaller backup model wrote this attempt; try again later for a better result.` : ` Try its developer website, e.g. developers.${officialDomain}.`));
   }
   step("verify", "Checking every claim against its source", "done",
     `${c.tested} tested, ${c.sourced} sourced, ${c.unofficial} unofficial; ${c.unverified} unconfirmed claims removed`);

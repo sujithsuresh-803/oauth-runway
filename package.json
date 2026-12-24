@@ -9,6 +9,6 @@
     "generate": "node scripts/generate.mjs",
     "probe": "node scripts/probe.mjs",
     "build:library": "node scripts/build-reviewed.mjs && node scripts/build-index.mjs",
-    "test": "node --test tests/verify.test.mjs tests/guardrails.test.mjs"
+    "test": "node --test tests/verify.test.mjs tests/guardrails.test.mjs tests/groq.test.mjs"
   }
 }
