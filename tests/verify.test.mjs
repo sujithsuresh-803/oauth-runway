@@ -174,3 +174,7 @@ test("sources: parent-company docs (QuickBooks -> intuit.com)", () => {
   assert.equal(knownHome("QuickBooks"), "intuit.com");
   assert.equal(isOfficial("https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0", "intuit.com"), true);
 });
+
+test("sources: help-forum questions are not official", () => {
+  assert.equal(isOfficial("https://help.developer.intuit.com/s/question/0D54R00008dE9UZSA0/we-can-no-longer-connect", "intuit.com"), false);
+});

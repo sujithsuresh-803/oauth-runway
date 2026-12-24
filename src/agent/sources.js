@@ -112,7 +112,7 @@ export function isOfficial(url, officialDomain) {
   // User forums on the brand's own domain are not documentation.
   if (/^(community|forums?|discuss(ion)?|answers|stackoverflow)\./.test(h)) return false;
   // User-written posts that live on the brand's own domain (LinkedIn articles, posts, profiles).
-  try { if (/^\/(pulse|posts|feed|in|groups)\//.test(new URL(url).pathname)) return false; } catch { /* ignore */ }
+  try { if (/^\/(pulse|posts|feed|in|groups|s\/question|questions|t)\//.test(new URL(url).pathname)) return false; } catch { /* ignore */ }
   if (onHome(url, officialDomain)) return true;
   // Same brand on a sibling domain, e.g. slack.com -> slack.dev, x.com -> twitter.com handled via token.
   const tok = brandToken(officialDomain);
