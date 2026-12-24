@@ -188,8 +188,20 @@ async function pageLive(input) {
     }
     throw new Error("The agent stopped before finishing. Try again.");
   } catch (e) {
+    // After a refusal: go back, or try again with a website (prefilled with a guess).
+    const guess = /\./.test(input) ? input : `${input.toLowerCase().replace(/\s+/g, "")}.com`;
     document.getElementById("live-out").innerHTML = `<div class="error-box" style="margin-top:12px">${esc(e.message)}</div>
-      <p class="small">Library guides still work: <a href="#/">browse the library</a>.</p>`;
+      <form class="row retry" id="retry-form" style="margin-top:12px;gap:8px;flex-wrap:wrap">
+        <input id="retry-input" value="${esc(guess)}" aria-label="App name or website" style="flex:1;min-width:220px">
+        <button type="submit">Try again</button>
+        <a class="btn ghost" href="#/">Back to the library</a>
+      </form>
+      <p class="small muted">Tip: a website (for example ${esc(guess)}) makes the agent search only that site.</p>`;
+    document.getElementById("retry-form").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const v = document.getElementById("retry-input").value.trim();
+      if (v) location.hash = `#/live/${encodeURIComponent(v)}`;
+    });
   }
 }
 
