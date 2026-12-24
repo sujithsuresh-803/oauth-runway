@@ -49,7 +49,8 @@ export async function generateGuide(input, env, emit = () => {}) {
   const officialDomain = pickOfficialDomain(flat, website, app);
   const notFound = () => {
     step("sources", "Picking official sources", "error", "No official developer docs found");
-    throw new Error(`Couldn't find official developer docs for ${app}. It may not offer public OAuth apps (common for consumer apps such as ride-hailing, food delivery or banking). If it does, enter its website instead (for example ${app.toLowerCase().replace(/\s+/g, "")}.com) so the agent searches only that site.`);
+    const guess = `${app.toLowerCase().replace(/\s+/g, "")}.com`;
+    throw new Error(`We searched the web for "${app}" OAuth developer docs${website ? ` on ${website}` : ""} and found ${flat.length} result${flat.length === 1 ? "" : "s"} naming "${app}" exactly, but no official developer docs. ${app} may not offer OAuth apps (common for consumer apps such as browsers, ride-hailing or banking). If you meant a different product, or ${app} does offer OAuth apps, enter its website (for example ${guess}) so the agent searches only that site.`);
   };
   if (!flat.length || !officialDomain) notFound();
   let sources = chooseSources(flat, officialDomain);
@@ -96,7 +97,7 @@ export async function generateGuide(input, env, emit = () => {}) {
     const ownPages = sources.some((x) => x.official);
     step("write", "Writing the guide (gpt-oss on Groq)", "error", ownPages ? "Official pages don't describe OAuth apps" : "Sources are about a different product");
     throw new Error(ownPages
-      ? `${app}'s own pages (${officialDomain}) don't describe any OAuth app setup for developers, so ${app} probably doesn't offer OAuth apps. No guide was made rather than guess.${guide.found_reason ? ` Agent's note: ${guide.found_reason}` : ""}`
+      ? `We searched ${officialDomain} for "${app}" and read ${sources.filter((x) => x.official).length} of its official pages. None describe OAuth app setup for developers, so ${app} probably doesn't offer OAuth apps; no guide was made rather than guess. If you meant a different product named "${app}", enter that product's website instead.${guide.found_reason ? ` Agent's note: ${guide.found_reason}` : ""}`
       : `The pages found are about a different product, not "${app}"${guide.found_reason ? ` (${guide.found_reason})` : ""}. If "${app}" offers OAuth apps, enter its website instead.`);
   }
   step("write", "Writing the guide (gpt-oss on Groq)", "done", `model ${facts.model}`);
