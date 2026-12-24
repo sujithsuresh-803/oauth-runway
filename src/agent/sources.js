@@ -37,6 +37,10 @@ const BRAND_HOME = [
   [/^(x|twitter|x ?\(twitter\))$/, "x.com"],
   [/^(instagram|whatsapp|facebook|messenger|meta)$/, "facebook.com"],
   [/^linkedin( api)?$/, "linkedin.com"],
+  // Products whose developer docs live on the parent company's site.
+  [/^(quickbooks( online)?|qbo|intuit|turbotax)$/, "intuit.com"],
+  [/^(power ?bi|dynamics( 365)?|bing)$/, "microsoft.com"],
+  [/^(google (drive|calendar|sheets|docs|analytics|ads)|gcp|firebase)$/, "google.com"],
 ];
 // Extra domains that count as official for a home domain.
 const SIBLINGS = { "x.com": ["twitter.com"], "google.com": ["googleapis.com"], "facebook.com": ["meta.com"], "microsoft.com": ["microsoftonline.com", "live.com", "azure.com"], "linkedin.com": ["learn.microsoft.com"] };

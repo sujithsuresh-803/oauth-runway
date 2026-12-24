@@ -169,3 +169,8 @@ test("sources: user posts on the brand's domain are not official (LinkedIn pulse
   assert.equal(isOfficial("https://www.linkedin.com/posts/some-company_the-linkedin-api-activity-1", "linkedin.com"), false);
   assert.equal(isOfficial("https://www.linkedin.com/developers/apps", "linkedin.com"), true);
 });
+
+test("sources: parent-company docs (QuickBooks -> intuit.com)", () => {
+  assert.equal(knownHome("QuickBooks"), "intuit.com");
+  assert.equal(isOfficial("https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0", "intuit.com"), true);
+});
