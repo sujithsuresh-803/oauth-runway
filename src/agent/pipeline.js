@@ -92,8 +92,12 @@ export async function generateGuide(input, env, emit = () => {}) {
   const guide = normalizeFacts(facts.json);
   // Guardrail: the model itself says the sources are not about this app.
   if (!guide.found) {
-    step("write", "Writing the guide (gpt-oss on Groq)", "error", "Sources are about a different product");
-    throw new Error(`The pages found are about a different product, not "${app}"${guide.found_reason ? ` (${guide.found_reason})` : ""}. If "${app}" offers OAuth apps, enter its website instead.`);
+    // Two cases: the pages are the provider's own (so it likely has no OAuth apps), or they are about something else.
+    const ownPages = sources.some((x) => x.official);
+    step("write", "Writing the guide (gpt-oss on Groq)", "error", ownPages ? "Official pages don't describe OAuth apps" : "Sources are about a different product");
+    throw new Error(ownPages
+      ? `${app}'s own pages (${officialDomain}) don't describe any OAuth app setup for developers, so ${app} probably doesn't offer OAuth apps. No guide was made rather than guess.${guide.found_reason ? ` Agent's note: ${guide.found_reason}` : ""}`
+      : `The pages found are about a different product, not "${app}"${guide.found_reason ? ` (${guide.found_reason})` : ""}. If "${app}" offers OAuth apps, enter its website instead.`);
   }
   step("write", "Writing the guide (gpt-oss on Groq)", "done", `model ${facts.model}`);
 
