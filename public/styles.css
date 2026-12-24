@@ -162,3 +162,7 @@ footer { color: var(--muted); font-size: 13px; padding: 40px 0; }
 .ans-yes { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
 .ans-no { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
 .ans-ns { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+
+.back-nav { margin-bottom: 14px; }
+.back-nav a { color: var(--muted, #9aa); text-decoration: none; }
+.back-nav a:hover { color: var(--ink); text-decoration: underline; }

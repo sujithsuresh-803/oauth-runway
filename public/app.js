@@ -109,6 +109,10 @@ async function pageHome() {
     const v = document.getElementById("live-input").value.trim();
     if (v) location.hash = `#/live/${encodeURIComponent(v)}`;
   });
+  if (sessionStorage.getItem("focusSearch")) {
+    sessionStorage.removeItem("focusSearch");
+    const inp = document.getElementById("live-input"); inp.scrollIntoView({ block: "center" }); inp.focus();
+  }
 
   let lib = [];
   try { lib = await getJSON("/guides/index.json"); } catch { lib = []; }
@@ -215,6 +219,7 @@ function renderGuide(g, opts = {}) {
 
   $app.innerHTML = `
     <section class="g-head">
+      <nav class="back-nav small"><a href="#/">&larr; Back to the library</a> <span class="muted">&middot;</span> <a href="#/" data-focus-search>Try another app</a></nav>
       <div class="row">${kind(g.kind, g)}<span class="small muted">${when}</span>${opts.cached ? `<span class="small muted">(cached copy)</span>` : ""}</div>
       <h1 style="margin-top:8px">${esc(g.app)} OAuth app</h1>
       <p class="summary">${esc(g.summary)}</p>
@@ -443,3 +448,8 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 route();
+
+// "Try another app" on guide pages: go home and put the cursor in the search box.
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-focus-search]")) sessionStorage.setItem("focusSearch", "1");
+});
