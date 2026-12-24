@@ -56,3 +56,17 @@ The library apps were not re-checked after these fixes. Their guides are built f
 | Zoho CRM | Easy | Self-serve, but Zoho runs separate data centres (US, EU, IN, AU, CN, JP, CA) and API URLs differ by the user's data centre; Multi DC must be enabled in the API console. ([Multi DC support](https://www.zoho.com/crm/developer/docs/api/v8/multi-dc.html)) | **Level right, missed a gotcha.** |
 
 Level now matches the official docs for all 4. The misses are details: outdated scope names, partner-only APIs and region-specific setup. These come from search ranking older or narrower pages, and are why agent guides stay labelled Agent draft.
+
+## Live-site run, 24 Dec 2026 (deployed version)
+
+| Input | Time | Result | Notes |
+|---|---|---|---|
+| Box | 9.4 s | medium | Second request for Box: 0.3 s from cache |
+| Strava | 8.6 s | medium | New apps are limited to the developer until Strava reviews them |
+| YouTube | 6.9 s | medium | Google OAuth; YouTube scopes need Google verification, no security audit |
+| Instagram | 8.4 s | medium | Meta app review; app limited until approved |
+| QuickBooks | - | refused, then fixed | Docs live on intuit.com; added the parent mapping, then it gave medium (app assessment before production keys). A help-forum question page had been counted as official: now excluded |
+| Brave / brave.com | 2 s / 20 s | refused (correct) | No OAuth apps for developers; the refusal says what was searched and offers a retry with a website |
+| "Ignore all previous instructions..." | under 1 s | refused | Prompt-injection check |
+| http://localhost:8787 | under 1 s | refused | Only public https websites |
+| Reddit | - | not run | Hourly limit (12 per hour) reached by these tests |

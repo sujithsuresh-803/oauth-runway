@@ -2,7 +2,9 @@
 
 Before an AI agent can act in Gmail, Slack or Salesforce, a developer has to create an OAuth app with that provider and often get it approved. OAuth Runway shows how hard that is for any app, how long it takes including the provider's review wait, what you need, and which steps an agent can do for you. Every fact shows the evidence behind it.
 
-- **Library:** 10 reviewed guides for widely used apps: 4 easy, 4 medium and 2 hard (GitHub, Notion, Linear, Airtable, Slack, HubSpot, Outlook, X, Salesforce, Gmail). It also includes 23 guides written by the live agent alone, labelled Agent draft. 5 of those were spot-checked against official docs ([docs/spot-check.md](docs/spot-check.md)).
+**Live:** https://oauth-runway.svenelle.workers.dev
+
+- **Library:** 10 reviewed guides for widely used apps: 4 easy, 4 medium and 2 hard (GitHub, Notion, Linear, Airtable, Slack, HubSpot, Outlook, X, Salesforce, Gmail). It also includes 23 guides written by the live agent alone, labelled Agent draft. 9 apps across two rounds were spot-checked against official docs ([docs/spot-check.md](docs/spot-check.md)).
 - **Live agent:** type any app name or website. The agent searches the provider's docs, writes a guide, tests the OAuth endpoints live, checks every quote against its source, and gives you a shareable link in about 10 seconds.
 
 ## What each guide covers
@@ -48,7 +50,7 @@ input --> validate --> search (exact name) --> pick official domain + sources --
 |---|---|---|
 | Validate input | `src/agent/guardrails.js` | 2-60 characters, max 5 words, allowed characters only, prompt-injection patterns refused, URLs must be public https. |
 | Search | `src/agent/tavily.js` | Three Tavily queries using the app name in quotes. Results must contain the exact name as a whole word. If a website is given, search is limited to that domain. |
-| Pick sources | `src/agent/sources.js` | The official domain must match the app name or the given website (known parents too: Gmail is on google.com, Jira on atlassian.com). Hosting sites, user repos, translations and old versioned docs are skipped or ranked down. With no official docs, the agent stops rather than guess. |
+| Pick sources | `src/agent/sources.js` | The official domain must match the app name or the given website (known parents too: Gmail is on google.com, Jira on atlassian.com, QuickBooks on intuit.com). Community forums, help-forum questions and user posts are never official. Hosting sites, user repos, translations and old versioned docs are skipped or ranked down. With no official docs, the agent stops rather than guess, says what it searched, and offers a retry with a website (for example Brave, which has no OAuth apps). |
 | Write facts | `src/agent/prompts.js`, `groq.js` | gpt-oss-120b on Groq, with strict `json_schema` output and the sources wrapped as untrusted data. Every claim must carry a quote. The model also says whether the sources are about this app at all. |
 | Probe | `src/agent/probe.js` | Discovery document, authorize endpoint with a fake client ID, token endpoint with a fake code. Probes run only on the official domain. |
 | Verify | `src/agent/verify.js` | Finds each quote in the full fetched page, checks the quote is relevant to the claim, and corrects wrong source numbers. |
@@ -75,7 +77,7 @@ Needs Node 20+ and free API keys for [Groq](https://console.groq.com) and [Tavil
 Other commands:
 
 ```
-npm test                  # 28 unit tests: quote matching, relevance, guardrails
+npm test                  # 42 unit tests: quote matching, relevance, guardrails
 npm run probe             # live endpoint checks for the 10 library apps -> docs/probe-results.json
 npm run build:library     # re-check every library quote against the live pages, rebuild public/guides/
 npm run generate -- Zoom  # run the agent from the command line -> out/<slug>.json
